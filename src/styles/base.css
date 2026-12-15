@@ -2,13 +2,14 @@
 
 /* ==== 1 tokens ==== */
 /* 水木研智 · 图版年表 — design tokens (kit v1)
-   Palette by printing era: each colour is named for the year its way of making pictures began.
+   Palette by era: each colour is named for the year its way of making pictures began; purple, for the year colour first came out of a laboratory.
    Contrast ratios (WCAG) measured against paper #F4F1EA / white / night #141413.
    Fonts: see fonts.md. Rules: see README.md. */
 
 :root {
-  /* ---- colour: the eight brand colours ---------------------------------------------------- */
-  --ink:          #1F1D1A;  /* 墨 Ink · 1092 — mark, text, the one primary action. 14.91 on paper, 16.81 on white */
+  /* ---- colour: the nine brand colours ----------------------------------------------------- */
+  --purple:       #4C3F60;  /* 紫 Purple · 1856 — the brand colour: the mark, the one primary action, at most one accent line; never a ground, never body text. The purple of Research Cosmos (oklch .395 .058 302); 1856 is Perkin's mauve, the first colour made in a laboratory. 8.51 on paper, 9.60 on white */
+  --ink:          #1F1D1A;  /* 墨 Ink · 1092 — text, headings, the lines of the plates. 14.91 on paper, 16.81 on white */
   --copper:       #9A5B3A;  /* 铜 Copper · 1665 — print and imagery only (foil, letterpress, plate tone); never UI text or buttons. 4.74 on paper */
   --silver-1895:  #5F5B54;  /* 银·次墨 · 1895 — secondary text, captions, credits. 5.98 on paper, 6.75 on white */
   --silver-mid:   #ABA59A;  /* 银·中 — guide lines (work in progress), disabled, placeholders, leaders. 2.17 on paper: never body text */
@@ -25,6 +26,7 @@
   --night-silver: #A7A196;  /* secondary text on night. 7.18 */
   --night-rule:   #3A3833;  /* rules on night */
   --copper-night: #C98B66;  /* copper on night (print/imagery only). 6.47 */
+  --purple-night: #B8A9D1;  /* purple on night: the accent line only; the mark reverses to paper, the primary button stays night-ink. 8.46 */
 
   /* ---- colour: status (product UI only; never on printed matter, never in the mark) -------- */
   /* Line style carries the state first (cut line = verified, guide line = in progress); colour only repeats it. */
@@ -44,8 +46,9 @@
   --text-2:       var(--silver-1895);
   --rule:         var(--silver-light);
   --guide:        var(--silver-mid);
-  --primary-bg:   var(--ink);
+  --primary-bg:   var(--purple);
   --primary-fg:   var(--paper);
+  --accent:       var(--purple);   /* one accent line per screen, e.g. the second line of a title */
   --focus:        var(--ink);
 
   /* ---- type --------------------------------------------------------------------------------- */
@@ -87,7 +90,7 @@
   --stagger: 80ms;          /* plates enter in date order, left to right; each 0.8 of the one before */
 }
 
-:where([data-theme="dark"]) {
+[data-theme="dark"] {   /* as specific as :root and after it, so it wins; v1.4 wrote :where(), which has no weight and never applied */
   --bg:         var(--night);
   --surface:    var(--night-2);
   --text:       var(--night-ink);
@@ -96,6 +99,7 @@
   --guide:      #6E6960;
   --primary-bg: var(--night-ink);
   --primary-fg: var(--ink);
+  --accent:     var(--purple-night);
   --focus:      var(--night-ink);
   --verified: var(--verified-night); --working: var(--working-night);
   --attention: var(--attention-night); --failed: var(--failed-night);

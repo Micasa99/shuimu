@@ -38,7 +38,7 @@ function main() {
 <p class="tx">每张图都在这里，点开就是文件本身。整套下载：<a href="https://github.com/Micasa99/shuimu/tree/main/public/kit">仓库里的 public/kit</a>。规矩见页尾，或 <a href="${url('/kit/README.md')}">README.md</a>、<a href="${url('/kit/tokens.css')}">tokens.css</a>、<a href="${url('/kit/fonts.md')}">fonts.md</a>。</p>
 <nav class="kn">${nav.map(([id, t]) => html`<a href="#${id}">${t}</a>`)}</nav></header>
 
-${sec('logo', '标志', '默认横版；要英文用双语版；居中的封面、证书用竖排的 stacked；书脊、道旗用竖版。浅底用墨色，深底用 <code>-reverse</code>，单色印刷用 <code>-black</code>，烫铜、专色用 <code>-copper</code>。24 px 和更小换小标志。', html`
+${sec('logo', '标志', '默认横版；要英文用双语版；居中的封面、证书用竖排的 stacked；书脊、道旗用竖版。浅底用紫色（#4C3F60），深底用 <code>-reverse</code>，单色印刷用 <code>-black</code>，烫铜、专色用 <code>-copper</code>。24 px 和更小换小标志。', html`
 ${sheet(base.map((f) => tile('logo/' + f, { cls: WIDE.test(f) ? 'wide' : '' })), 4)}
 ${sheet(variants.map((f) => tile('logo/' + f, { dark: dark(f), cls: WIDE.test(f) ? 'wide' : '' })), 6, 'small')}
 ${sheet([tile('logo/app-icon.svg'), tile('logo/app-icon-reverse.svg', { dark: true }), tile('logo/favicon.svg'), tile('logo/mark-animated.svg', { cap: 'mark-animated.svg · 动画' }), tile('logo/lockup-animated.svg', { cls: 'wide', cap: 'lockup-animated.svg · 动画' }), tile('logo/lockup-animated-reverse.svg', { dark: true, cls: 'wide' })], 6, 'small')}
@@ -61,7 +61,7 @@ ${sheet(ls('graphics/numerals', /\.svg$/).map((f) => tile('graphics/numerals/' +
 ${sec('chronology', '年表', '排好的成品，纸色底，图注已排：横条给长墙、腰封、屏幕；6×3 给海报、幻灯；9×2 给横幅；3×6 给竖版、道旗、手机；最后六张从黑洞到空版。', html`
 ${sheet(ls('graphics/chronology', /\.jpg$/).map((f) => tile('graphics/chronology/' + f, { dark: /night/.test(f) })), 3, 'photo')}`)}
 
-${sec('colour', '颜色', '墨、纸、银做九成；铜只在印刷和影像里，界面里不用；淡彩只在图版里；状态色只给产品界面。对比度是对纸色量的。', html`
+${sec('colour', '颜色', '品牌色是紫 #4C3F60，和 Research Cosmos 同一个紫，只上标志、主按钮和一行点睛的字。墨、纸、银做九成；铜只在印刷和影像里，界面里不用；淡彩只在图版里；状态色只给产品界面。对比度是对纸色量的。', html`
 <table class="tok">${tokens.map((t) => html`<tr><td><span class="chip" style="${raw('background:' + t.h)}"></span></td><td><code>--${t.n}</code></td><td><code>${t.h}</code></td><td>${t.c}</td></tr>`)}</table>`)}
 
 ${sec('type', '字体', '', html`<div class="md">${raw(fonts)}</div>`)}

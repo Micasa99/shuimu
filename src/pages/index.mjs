@@ -65,7 +65,7 @@ function body(ctx) {
   proofs.sort((a, b) => order.indexOf(a.n) - order.indexOf(b.n));
   const st = [['引线', '题目刚发布，只有要走的线。'], ['起刀', '第一批结果经过验证。'], ['过半', '主体刻实，边上还是虚的。'], ['收边', '只差最后几条线。'], ['刻完', '成为一张有编号的图版。']];
   const sw = [['#F4F1EA', '#1F1D1A', 40, '纸', '空版'], ['#D6D0C4', '#1F1D1A', 12, '银 · 浅', '细线、版框'], ['#ABA59A', '#1F1D1A', 9, '银 · 中', '引线'], ['#5F5B54', '#F4F1EA', 10, '银', '1895 · 次要文字'],
-    ['#1F1D1A', '#F4F1EA', 17, '墨', '1092 · 文字、主操作'], ['#9A5B3A', '#F4F1EA', 7, '铜', '1665'], ['#B9C8CF', '#1F1D1A', 7, '淡彩', '2026']];
+    ['#1F1D1A', '#F4F1EA', 14, '墨', '1092 · 文字'], ['#4C3F60', '#F4F1EA', 7, '紫', '1856 · 标志、主操作'], ['#9A5B3A', '#F4F1EA', 7, '铜', '1665'], ['#B9C8CF', '#1F1D1A', 7, '淡彩', '2026']];
   const x = seq.find((p) => p.n === 'X');
   const files = [['/manual/', '品牌手册', '73 页：标志、图版、编号、色彩、字体、版式、影像、动效、应用'], ['/kit/', '素材库', '标志、色值、图版、样张、图注、编号、版框'],
     ['/print/', '印刷物料', '14 件，平面稿与实景'], ['/space/', '空间与活动', '12 件：校园、会场、长廊、周边'], ['/digital/', '数字', '网页示意、社交、幻灯片、动效、短片'], ['/docs/', '上下文', '水木研智、产品设计、品牌的来历、清单、做法、待定']];
@@ -89,7 +89,7 @@ ${chapter(2, '四张图版，围着一张空的。', '<p>从左边逆时针数�
 ${chapter(3, '编号，年份，名字。<br>每张图都这样署名。', '<p>罗马数字往后接着排，同一个号不给两样东西。赛题发布后占 XVIII 至 XXVII，空版顺延到 XXVIII。</p>',
   html`<div class="one"><img src="${url(G + 'plates/plate-10.jpg')}" alt="${x.zh}" loading="lazy"><div class="c"><span class="n">X</span><span class="y">1919</span>
 <p class="t">日食：光线弯了</p><p class="m">戴森、爱丁顿、戴维森。玻璃底版。<br>Dyson, Eddington &amp; Davidson / ESO，CC BY 4.0</p></div></div>`)}
-${chapter(4, '颜色按印刷的年代排。', '<p>墨、纸和银占九成。铜只出现在印刷和影像里，淡彩只铺在刻实的部分。</p>',
+${chapter(4, '颜色按年代排。<br>品牌色是紫。', '<p>紫只上标志、主按钮和一行点睛的字，和 Research Cosmos 是同一个紫。墨、纸和银占九成。铜只出现在印刷和影像里，淡彩只铺在刻实的部分。</p>',
   html`<div class="swatch">${sw.map(([h, c, w, n, r]) => html`<div style="${raw(`background:${h};color:${c};flex:${w} ${w} 0`)}"><span>${n}</span><code>${h}</code><span style="opacity:.78">${r}</span></div>`)}</div>`)}
 ${chapter(5, '宋体读名字，罗马数字记编号。', '',
   html`<div class="ty"><dl><dt>标题、主张</dt><dd class="d1">科研一线还没攻下的问题</dd><dt>编号、英文</dt><dd class="d2">XIV&ensp;XV&ensp;XVI&ensp;XVII&ensp;XVIII</dd>
