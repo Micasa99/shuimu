@@ -1,0 +1,141 @@
+/* 竞赛：竞赛中心和首届科学智能开放挑战赛。.tz-ch 是首页“竞赛”画廊里的那一块（teaser），和这里共用榜和赛程线。 */
+.p-challenges .c-head+.wrap>.ch-sec:first-child{border-top:0}
+.p-challenges .ch-sec .say{color:var(--text-2)}
+
+/* the events running or open: one list, the school's challenge first */
+.p-challenges .evs{border-top:1.5px solid var(--text)}
+.p-challenges .evs>li{display:grid;grid-template-columns:88px minmax(0,1fr) 120px 128px;gap:0 32px;align-items:baseline;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
+.p-challenges .evs .kind{font-size:13px;color:var(--text-2);white-space:nowrap}
+.p-challenges .evs .tt{font:400 23px/1.45 var(--font-display);letter-spacing:.02em}
+.p-challenges .evs .ti .link{border:0;padding:0}
+.p-challenges .evs .ti a:hover .tt{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.p-challenges .evs .ti p{font-size:15px;color:var(--text-2);margin-top:4px;max-width:44em}
+.p-challenges .evs .cnt{font-size:14px;color:var(--text-2);text-align:right;white-space:nowrap}
+.p-challenges .evs .cnt b{font:400 26px/1 var(--font-data);color:var(--text);letter-spacing:-.02em}
+.p-challenges .evs>li>a:last-child{justify-self:end;font-size:15px;white-space:nowrap}
+.p-challenges .evs .go{border-bottom:1.5px solid var(--text);padding-bottom:2px}
+.p-challenges .ev-main{padding:28px 0 32px!important}
+.p-challenges .ev-main .tt{font-size:31px;letter-spacing:.03em}
+.p-challenges .ev-main .st{margin-top:22px}
+
+/* the four stages, short: a line the length of a sentence */
+:is(.p-challenges,.tz-ch) .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:600px}
+:is(.p-challenges,.tz-ch) .st li{position:relative;padding:10px 12px 0 0;border-top:1px dashed var(--guide)}
+:is(.p-challenges,.tz-ch) .st li.cut{border-top:1.5px solid var(--text)}
+:is(.p-challenges,.tz-ch) .st li.now::before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;background:var(--text)}
+:is(.p-challenges,.tz-ch) .st b{font:500 16px/1.4 var(--font-display);letter-spacing:.08em}
+:is(.p-challenges,.tz-ch) .st .yr{display:block;font:400 12.5px/1.6 var(--font-ui);color:var(--text-2)}
+
+/* how a competition runs here: six stations on one line, cut where it works today */
+.p-challenges .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.p-challenges .flow li{position:relative;padding:22px 22px 0 0;border-top:1px dashed var(--guide)}
+.p-challenges .flow li.cut{border-top:1.5px solid var(--text)}
+.p-challenges .flow li::before{content:"";position:absolute;left:0;top:-7px;height:13px;border-left:1px dashed var(--guide)}
+.p-challenges .flow li.cut::before{border-left:1.5px solid var(--text)}
+.p-challenges .flow b{font:500 19px/1.4 var(--font-display);letter-spacing:.04em}
+.p-challenges .flow li:not(.cut) b{color:var(--text-2)}
+.p-challenges .flow p{font-size:14px;line-height:1.7;color:var(--text-2);margin-top:8px}
+
+/* public board / private board: one control, the second still being built */
+.p-challenges .seg{display:inline-flex;margin-bottom:22px;font-size:14px;border:1px solid var(--text);border-radius:var(--r-1)}
+.p-challenges .seg span{padding:5px 16px}
+.p-challenges .seg .on{background:var(--text);color:var(--bg)}
+.p-challenges .seg .off{color:var(--text-2);border:1px dashed var(--guide);margin:-1px -1px -1px 0;border-radius:0 var(--r-1) var(--r-1) 0}
+
+/* the standing: rank, route, a bar from the best known (score 1), the score, the three lengths, how often it was recomputed, the check */
+:is(.p-challenges,.tz-ch) .lb{--lbc:36px minmax(0,1.35fr) minmax(140px,1.6fr) 80px repeat(3,46px) 48px 64px}
+:is(.p-challenges,.tz-ch) :is(.lb-h,.lb-ref,.lb li){display:grid;grid-template-columns:var(--lbc);gap:0 16px;align-items:center}
+:is(.p-challenges,.tz-ch) .lb-h{font-size:12px;color:var(--text-2);padding-bottom:8px;border-bottom:1.5px solid var(--text)}
+:is(.p-challenges,.tz-ch) .lb-h .c-bar{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}
+:is(.p-challenges,.tz-ch) .lb-h .c-bar span:first-child{text-align:right}
+:is(.p-challenges,.tz-ch) .lb-h .c-bar span:nth-child(2){color:var(--text)}
+:is(.p-challenges,.tz-ch) .lb-ref{height:38px;font-size:13px;color:var(--text-2);border-bottom:1px dashed var(--guide)}
+:is(.p-challenges,.tz-ch) .lb li{height:46px;border-bottom:1px solid var(--rule)}
+:is(.p-challenges,.tz-ch) .lb .rk{font:400 15px/1 var(--font-data);text-align:right}
+:is(.p-challenges,.tz-ch) .lb li:first-child .rk{font-size:19px}
+:is(.p-challenges,.tz-ch) .lb .rt{font:400 14px/1.3 var(--font-data);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(.p-challenges,.tz-ch) .lb .bar{position:relative;align-self:stretch}
+:is(.p-challenges,.tz-ch) .lb-ref .bar::before,:is(.p-challenges,.tz-ch) .lb li .bar::before{content:"";position:absolute;left:50%;top:0;bottom:-1px;border-left:1px dashed var(--guide)}
+:is(.p-challenges,.tz-ch) .lb .bar i{position:absolute;top:50%;height:12px;margin-top:-6px}
+:is(.p-challenges,.tz-ch) .lb .bar i.up{left:50%;background:var(--text)}
+:is(.p-challenges,.tz-ch) .lb .bar i.dn{right:50%;background:var(--guide)}
+:is(.p-challenges,.tz-ch) .lb .c-sc{font:400 16px/1 var(--font-data);text-align:right;letter-spacing:-.01em}
+:is(.p-challenges,.tz-ch) .lb-h .c-sc,:is(.p-challenges,.tz-ch) .lb-h .n{font:400 12px/1.5 var(--font-ui)}
+:is(.p-challenges,.tz-ch) .lb .n{font:400 14px/1 var(--font-data);text-align:right;color:var(--text-2)}
+:is(.p-challenges,.tz-ch) .lb .n.up{color:var(--text);text-decoration:underline 1.5px;text-underline-offset:5px}
+:is(.p-challenges,.tz-ch) .lb .c-e{font-size:13px;color:var(--text-2);text-align:right;white-space:nowrap}
+:is(.p-challenges,.tz-ch) .lb .c-j{font:400 13px/1 var(--font-data);text-align:right;color:var(--text-2)}
+:is(.p-challenges,.tz-ch) .lb a.c-j:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.p-challenges .lb-f{margin-top:16px;font-size:13px}
+
+/* the challenge's own page */
+.p-challenges.ch-open .crumb{padding-top:20px}
+.p-challenges .lock{margin-top:28px}
+.p-challenges .lock img{height:40px;width:auto}
+.p-challenges .ch-hero h1{margin-top:18px}
+.p-challenges .ch-row .now{margin-right:4px}
+.p-challenges.ch-open .tabs{position:sticky;top:0;z-index:3;margin-top:104px;background:var(--bg)}
+.p-challenges.ch-open .tabs a:hover{color:var(--text)}
+.p-challenges.ch-open .tabs+.ch-sec{border-top:0}
+.p-challenges.ch-open .ch-sec{scroll-margin-top:40px}
+.p-challenges .tpl{border-top:1.5px solid var(--text)}
+.p-challenges .tpl li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font:400 21px/1.5 var(--font-display);letter-spacing:.01em}
+.p-challenges .tpl .k{font:400 14px/1 var(--font-data);color:var(--text-2)}
+.p-challenges .chan{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;margin-top:30px}
+.p-challenges .chan p{font-size:16px;max-width:34em}
+.p-challenges .chan b{font-weight:500}
+.p-challenges #submit .note{margin-top:22px;max-width:60em;font-size:13px}
+.p-challenges #team .seats{margin-top:0}
+.p-challenges .seats i:nth-child(7){margin-left:36px}
+.p-challenges .seats i.adv{color:var(--text-2)}
+.p-challenges .facts-l{margin-top:28px}
+.p-challenges .facts-l li{position:relative;padding:0 0 10px 34px;font-size:16px;line-height:1.75}
+.p-challenges .facts-l li::before{content:"";position:absolute;left:0;top:.86em;width:20px;border-top:1.5px solid var(--text)}
+.p-challenges .go-l{margin-top:16px}
+.p-challenges .weights em{display:block;font-style:normal;font-size:13px;line-height:1.6;color:var(--text-2);margin-top:6px;padding-right:14px}
+.p-challenges .aw-f{margin-top:14px}
+.p-challenges #who .say .lk{height:24px;width:auto;margin-top:6px}
+.p-challenges .note.src{padding:0 0 96px;border-top:1px solid var(--rule);padding-top:20px}
+
+/* the home page's block: the challenge on the left, the top of the standing on the right */
+.tz-ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(40px,5vw,88px);align-items:start}
+.tz-ch .kind{display:flex;gap:12px;align-items:baseline;font:500 15px/1.5 var(--font-display);letter-spacing:.04em}
+.tz-ch .kind span{font:400 13px/1 var(--font-ui);letter-spacing:0;color:var(--text-2)}
+.tz-ch .tz-ev .kind{font:400 13px/1.5 var(--font-ui);color:var(--text-2);letter-spacing:0}
+.tz-ch .ti{display:block;margin:4px 0 22px;font:300 clamp(26px,2.1vw,36px)/1.3 var(--font-display);letter-spacing:.03em}
+.tz-ch .ti:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.tz-ch .tz-ev .note{margin-top:14px}
+.tz-ch .lb{--lbc:28px minmax(0,1.2fr) minmax(100px,1.3fr) 68px repeat(3,40px);margin-top:14px}
+.tz-ch .lb :is(.c-e,.c-j){display:none}
+.tz-ch .lb li{height:42px}
+.tz-ch .more{display:inline-block;margin-top:16px;font-size:15px;border-bottom:1.5px solid var(--text);padding-bottom:2px}
+
+@media (max-width:1099px){
+  .p-challenges .evs>li{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:20px 0}
+  .p-challenges .evs .kind{grid-column:1/-1}
+  .p-challenges .evs .ti{grid-column:1/-1}
+  .p-challenges .evs .cnt{text-align:left}
+  .p-challenges .ev-main .tt{font-size:26px}
+  :is(.p-challenges,.tz-ch) .st li{padding-right:6px}
+  .p-challenges .flow{grid-template-columns:1fr}
+  .p-challenges .flow li{border-top:0!important;border-left:1px dashed var(--guide);padding:0 0 22px 20px}
+  .p-challenges .flow li.cut{border-left:1.5px solid var(--text)}
+  .p-challenges .flow li::before{display:none}
+  :is(.p-challenges,.tz-ch) .lb{--lbc:22px minmax(0,1fr) 76px 58px;margin-top:0}
+  :is(.p-challenges,.tz-ch) .lb :is(.n,.c-e,.c-j){display:none}
+  :is(.p-challenges,.tz-ch) :is(.lb-h,.lb-ref,.lb li){gap:0 10px}
+  :is(.p-challenges,.tz-ch) .lb-h .c-bar span:not(:nth-child(2)){display:none}
+  :is(.p-challenges,.tz-ch) .lb-h .c-bar{display:block;text-align:center}
+  :is(.p-challenges,.tz-ch) .lb .rt{font-size:13px}
+  :is(.p-challenges,.tz-ch) .lb .c-sc{font-size:14px}
+  .p-challenges .lock img{height:28px}
+  .p-challenges.ch-open .tabs{margin-top:48px}
+  .p-challenges .tpl li{grid-template-columns:28px minmax(0,1fr);font-size:18px}
+  .p-challenges .chan{display:block}
+  .p-challenges .chan .btn{width:100%;margin-top:18px}
+  .p-challenges .seats i:nth-child(7){margin-left:0}
+  .p-challenges .weights em{grid-column:1/-1;margin:0;padding:0}
+  .p-challenges .note.src{padding-bottom:56px}
+  .p-challenges #who .tbl>div{grid-template-columns:1fr}
+  .tz-ch{grid-template-columns:1fr;gap:40px}
+}

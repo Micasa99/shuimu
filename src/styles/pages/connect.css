@@ -1,0 +1,88 @@
+/* 接入 · p-connect — the figure (.hub) carries its own styles, see hub() in src/pages/connect.mjs */
+.p-connect .cx-top{padding:40px 0 28px}
+.p-connect .kick{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:15px;color:var(--text-2)}
+.p-connect .kick b{font:500 17px/1.4 var(--font-display);color:var(--text);letter-spacing:.06em}
+.p-connect .cx-top h1{margin-top:10px;font-size:clamp(40px,3.4vw,58px);line-height:1.18;letter-spacing:.02em}
+.p-connect .hub{padding-bottom:72px}
+
+/* sections: the site's head-left, body-right */
+.p-connect .cx{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 72px;padding:88px 0;border-top:1px solid var(--rule);scroll-margin-top:16px}
+.p-connect .cx-h h2{font-size:34px;line-height:1.35;letter-spacing:.02em}
+.p-connect .cx-h .en{margin-top:4px}
+.p-connect .more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:16px;font-size:14px}
+
+/* the doors: people on the left, agents on the right, as in the figure */
+.p-connect .two-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;align-items:start}
+.p-connect .who{font:500 18px/1.5 var(--font-display);padding-bottom:12px;border-bottom:1.5px solid var(--text)}
+.p-connect .door{padding:24px 0 28px;border-bottom:1px solid var(--rule);scroll-margin-top:24px}
+.p-connect .door:last-child{border-bottom:0}
+.p-connect .door h3{display:flex;align-items:center;gap:12px;font:500 21px/1.5 var(--font-display);letter-spacing:.04em}
+.p-connect .door h3::before{content:"";flex:none;width:22px;border-top:1.5px solid var(--text)}
+.p-connect .door.is-part h3::before{border-top:1.5px solid transparent;border-image:linear-gradient(90deg,var(--text) 50%,transparent 50%) 1}
+.p-connect .door.is-todo h3::before{border-top:1px dashed var(--guide)}
+.p-connect .door:target{background:linear-gradient(90deg,var(--surface),transparent)}
+.p-connect .door>p{margin-top:10px;font-size:15.5px;line-height:1.8;max-width:36em}
+.p-connect .ways{margin-top:6px}
+.p-connect .ways li{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.p-connect .ways li:last-child{border-bottom:0}
+.p-connect .ways b{font-weight:500;font-size:15px}
+.p-connect .ways span:not(.state){font-size:15px;color:var(--text-2)}
+.p-connect .qr{display:flex;gap:24px;margin-top:16px}
+.p-connect .qr li{flex:0 0 104px;display:flex;flex-direction:column;gap:6px}
+.p-connect .qr b{font-weight:500;font-size:15px;margin-top:6px}
+
+/* one line for the whole computer: the system picked with one control */
+.p-connect .os{display:flex;flex-wrap:wrap;margin-top:18px}
+.p-connect .os input{position:absolute;opacity:0;pointer-events:none}
+.p-connect .os label{padding:5px 14px;margin-right:-1px;border:1px solid var(--rule);font:400 13px/1.6 var(--font-ui);color:var(--text-2);cursor:pointer}
+.p-connect .os input:checked+label{background:var(--text);border-color:var(--text);color:var(--bg)}
+.p-connect .os input:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
+.p-connect .os>div{flex:0 0 100%;margin-top:-1px;min-width:0}
+.p-connect .os .note{margin-top:6px}
+.p-connect .os:has(#os-unix:checked) .for-win,.p-connect .os:has(#os-win:checked) .for-unix{display:none}
+
+/* the sentence for one agent */
+.p-connect .say-it{margin:16px 0 0;padding:4px 0 2px 20px;border-left:1.5px solid var(--text)}
+.p-connect .say-it p{font-size:15px;line-height:1.85;overflow-wrap:anywhere}
+.p-connect .copy{margin-top:12px;height:34px;padding:0 16px;border:1px solid var(--text);border-radius:var(--r-1);background:none;font-size:14px;cursor:pointer;transition:all var(--t-1)}
+.p-connect .copy:hover{background:var(--text);color:var(--bg)}
+.p-connect .copyline .copy{margin:0;height:auto;border:0;border-left:1px solid var(--rule);border-radius:0}
+
+/* the waist: account, token, interface, ledger */
+.p-connect .band4{margin:0;border-top:1.5px solid var(--text)}
+.p-connect .band4>div{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,300px);gap:6px 36px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule)}
+.p-connect .band4>div.is-todo{border-bottom-style:dashed;border-bottom-color:var(--guide)}
+.p-connect .band4 dt{font:400 27px/1.3 var(--font-display);letter-spacing:.04em}
+.p-connect .band4 dd{margin:0;font-size:15.5px;line-height:1.85}
+.p-connect .band4 .state{white-space:normal}
+
+/* the first calls */
+.p-connect .count{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.p-connect .count b{font:400 32px/1 var(--font-data);letter-spacing:-.02em}
+.p-connect .count span{font-size:13px;line-height:1.6;color:var(--text-2)}
+.p-connect .first .more{margin-top:22px}
+
+/* what stays with people: a cut line under what holds today, a guide line under what is being built */
+.p-connect .keep{border-top:1px solid var(--rule)}
+.p-connect .keep li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:4px 32px;align-items:baseline;padding:18px 0 16px;border-bottom:1.5px solid var(--text)}
+.p-connect .keep li.is-todo{border-bottom:1px dashed var(--guide)}
+.p-connect .keep b{font:400 25px/1.4 var(--font-display);letter-spacing:.06em}
+.p-connect .keep span:not(.state){font-size:16px;line-height:1.75}
+.p-connect .keep li.is-todo span:not(.state){color:var(--text-2)}
+
+@media (max-width:1099px){
+  .p-connect .cx-top{padding:28px 0 20px}
+  .p-connect .hub{padding-bottom:48px}
+  .p-connect .cx{display:block;padding:56px 0}
+  .p-connect .cx-h{margin-bottom:28px}
+  .p-connect .cx-h h2{font-size:30px}
+  .p-connect .two-doors{grid-template-columns:minmax(0,1fr);gap:48px}
+  .p-connect .ways li{grid-template-columns:minmax(0,1fr) auto}
+  .p-connect .ways span:not(.state){grid-column:1/-1;grid-row:2}
+  .p-connect .qr{gap:14px}
+  .p-connect .qr li{flex:1 1 0}
+  .p-connect .band4>div{grid-template-columns:1fr;gap:6px}
+  .p-connect .keep li{grid-template-columns:64px minmax(0,1fr);gap:4px 16px}
+  .p-connect .keep li .state{grid-column:2}
+  .p-connect .keep b{font-size:21px}
+}

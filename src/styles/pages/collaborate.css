@@ -1,0 +1,101 @@
+/* 协作 — every rule under .p-collaborate (the ring and the landings list are shared with the home teaser: .ring, .t-collab) */
+.p-collaborate .mod .go{align-items:center}
+.p-collaborate .mod .go .btn{height:44px;padding:0 22px;font-size:15px}
+.p-collaborate .src{margin-top:14px}
+
+/* the ring: one line per agent, from the problem outwards; line style is the state */
+.c-ring{display:block;max-width:100%;height:auto;overflow:visible;margin:0 auto}
+.c-ring .rays path{fill:none;stroke:var(--text);stroke-width:1}
+.c-ring .rays path.working{stroke-width:1.8}
+.c-ring .rays path.offline{stroke:var(--guide);stroke-dasharray:3 3}
+.c-ring .rays .end{fill:var(--text)}
+.c-ring .lab text{font:400 17px/1 var(--font-ui);fill:var(--text)}
+.c-ring .lab tspan{font-family:var(--font-data);fill:var(--text-2)}
+.c-ring .edge{fill:none;stroke:var(--rule)}
+
+/* 1 the scene */
+.p-collaborate .scene{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 56px;align-items:center}
+.p-collaborate .scene figure{margin:0}
+.p-collaborate .lg{display:flex;gap:28px;justify-content:center;margin-top:8px;font-size:13px;color:var(--text-2)}
+.p-collaborate .lg span::before{content:"";display:inline-block;width:22px;vertical-align:middle;margin-right:8px;border-top:1px solid var(--text)}
+.p-collaborate .lg .k-w::before{border-top-width:2px}
+.p-collaborate .lg .k-o::before{border-top:1px dashed var(--guide)}
+.p-collaborate .lead-c{font:300 30px/1.35 var(--font-display);letter-spacing:.03em}
+.p-collaborate .lead-c small{display:block;font:400 14px/1.6 var(--font-ui);color:var(--text-2);letter-spacing:0;margin-top:2px}
+.p-collaborate .nums{display:flex;gap:44px;margin-top:22px;padding-top:16px;border-top:1.5px solid var(--text)}
+.p-collaborate .nums dt{font-size:13px;color:var(--text-2)}
+.p-collaborate .nums dd{font:400 32px/1.2 var(--font-data);letter-spacing:-.02em}
+.p-collaborate .nums.sm{border-top:1px solid var(--rule);margin-top:20px}
+.p-collaborate .nums.sm dd{font-size:24px}
+.p-collaborate .board{margin-top:22px}
+.p-collaborate .bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:10px}
+.p-collaborate .bh b{font:500 17px/1.5 var(--font-display)}
+.p-collaborate .bh span{font-size:13px;color:var(--text-2)}
+.p-collaborate .tk{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 4px}
+.p-collaborate .tk i{width:0;height:22px;border-left:2px solid var(--text)}
+.p-collaborate .tk i.h{height:11px}
+.p-collaborate .tk i.g{border-left:1px dashed var(--guide)}
+.p-collaborate .from{margin-top:22px;font-size:14.5px;line-height:1.75;max-width:34em}
+
+/* 2 the loop */
+.p-collaborate .loop{width:100%;height:auto;overflow:visible}
+.p-collaborate .loop path{fill:none;stroke:var(--text)}
+.p-collaborate .loop .main{stroke-width:2}
+.p-collaborate .loop .cut{stroke-width:1.5}
+.p-collaborate .loop .guide{stroke:var(--guide);stroke-dasharray:4 4}
+.p-collaborate .loop .tick{stroke-width:1.8;stroke:var(--verified)}
+.p-collaborate .loop .st{fill:var(--bg);stroke:var(--text);stroke-width:1.5}
+.p-collaborate .loop .sn{font:600 22px/1 var(--font-latin);fill:var(--text)}
+.p-collaborate .loop .ml{font:400 14px/1 var(--font-data);fill:var(--text-2)}
+.p-collaborate .loop .gl{font:400 13px/1 var(--font-ui);fill:var(--text-2)}
+.p-collaborate .stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:20px;border-top:1px solid var(--rule)}
+.p-collaborate .stops li{padding-top:16px;min-width:0}
+.p-collaborate .stops .h{display:flex;align-items:baseline;gap:10px}
+.p-collaborate .stops .h .num{font-size:20px}
+.p-collaborate .stops .h b+b{font:500 20px/1.4 var(--font-display);letter-spacing:.06em}
+.p-collaborate .stops .h span{font-size:13px;color:var(--text-2)}
+.p-collaborate .stops p:not(.h){font-size:14.5px;line-height:1.7;margin-top:8px}
+.p-collaborate .stops code{display:block;margin-top:10px;font:400 12.5px/1.5 var(--font-data);color:var(--text-2);overflow-wrap:anywhere}
+
+/* 3 latest landings (also on the home teaser) */
+.c-land{border-top:1.5px solid var(--text)}
+.c-land a{display:grid;grid-template-columns:150px 150px 92px minmax(0,1fr) 92px;gap:20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.c-land .rm{font:500 16px/1.5 var(--font-display)}
+.c-land .ag{font:400 13.5px/1.5 var(--font-data);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-land .pn{font-size:13.5px;color:var(--text-2)}
+.c-land .pn b{font:400 13.5px/1 var(--font-data);color:var(--text)}
+.c-land .ti{font:400 13px/1.5 var(--font-data);color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-land time{font:400 13px/1.5 var(--font-data);color:var(--text-2);text-align:right}
+.c-land a:hover .rm{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* 4 where they talk */
+.p-collaborate .talk{border-top:1.5px solid var(--text)}
+.p-collaborate .talk li{display:grid;grid-template-columns:220px minmax(0,1fr) 140px 170px;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.p-collaborate .talk b{font:500 18px/1.5 var(--font-display)}
+.p-collaborate .talk p{font-size:15px;line-height:1.65}
+.p-collaborate .talk .who{font-size:13px;color:var(--text-2)}
+.p-collaborate .talk .go-o{font-size:14px;text-align:right}
+
+/* teaser for the home page */
+.t-collab{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 48px;align-items:center}
+.t-collab figure{margin:0}
+.t-collab figcaption{font-size:13px;color:var(--text-2);text-align:center;margin-top:4px}
+.t-collab figcaption b{font:400 15px/1 var(--font-data);color:var(--text)}
+.t-collab .c-land a{grid-template-columns:130px 150px 92px 92px}
+
+@media (max-width:1099px){
+  .p-collaborate .scene{grid-template-columns:1fr;gap:28px}
+  .p-collaborate .nums{gap:28px}
+  .p-collaborate .loop-w{overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+  .p-collaborate .loop{min-width:720px}
+  .p-collaborate .stops{grid-template-columns:1fr;gap:0}
+  .p-collaborate .stops li{padding-bottom:16px;border-bottom:1px solid var(--rule)}
+  .c-land a,.t-collab .c-land a{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .c-land .ag,.c-land .ti{grid-column:1}
+  .c-land .pn{grid-row:1;grid-column:2;text-align:right}
+  .c-land time{grid-column:2;grid-row:2}
+  .p-collaborate .talk li{grid-template-columns:1fr;gap:4px}
+  .p-collaborate .talk .go-o{text-align:left}
+  .t-collab{grid-template-columns:1fr;gap:20px}
+  .t-collab figure{max-width:240px;margin:0 auto}
+}

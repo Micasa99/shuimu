@@ -1,0 +1,13 @@
+{
+  "name": "shuimu-portal",
+  "private": true,
+  "type": "module",
+  "description": "水木研智门户网站：清华大学计算机系 CoAI 实验室研究平台",
+  "scripts": {
+    "dev": "node build.mjs --serve 4100",
+    "build": "node build.mjs",
+    "data": "for f in scripts/data-*.mjs; do node \"$f\" || exit 1; done",
+    "fonts": "node build.mjs && python3 scripts/fonts.py && node build.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
