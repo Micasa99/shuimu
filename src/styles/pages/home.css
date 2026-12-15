@@ -1,0 +1,86 @@
+/* 首页 */
+/* the empty plate: the five sentences on the left, the next plate and the question on the right */
+.p-home .hole .say{position:absolute;inset:0;padding:2.4cqw 3.4cqw 2.4cqw 4cqw;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:4.4cqw;align-items:center}
+.p-home .five{display:grid;grid-template-columns:max-content max-content;column-gap:1.4cqw}
+.p-home .five li,.p-home .five a{display:contents}
+.p-home .five .t{font:300 2.36cqw/1.4 var(--font-display);letter-spacing:.03em;white-space:nowrap;transition:color var(--t-1)}
+.p-home .five .c{align-self:center;font-size:max(12px,.9cqw);color:var(--text-2);padding-top:.3cqw;transition:color var(--t-1)}
+.p-home .five a:hover .t{color:var(--text-2)}
+.p-home .five a:hover .c{color:var(--text)}
+.p-home .next{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding:.6cqw 0 .2cqw 3.4cqw;border-left:1px dashed var(--guide)}
+.p-home .next .k{display:flex;align-items:baseline;gap:.6cqw}
+.p-home .next .k .num{font-size:max(16px,1.6cqw)}
+.p-home .next .k .yr{font-size:max(11px,.85cqw)}
+.p-home .next .nx{margin-top:.5cqw;font:300 max(17px,1.7cqw)/1.4 var(--font-display);letter-spacing:.03em}
+.p-home .hole .ask{position:static;inset:auto;padding:0;display:block;margin-top:auto;animation:none}
+.p-home .ask input{display:block;width:100%;margin-top:2cqw;border:0;border-bottom:1.5px solid var(--text);border-radius:0;background:none;padding:.2em 0 .35em;font:400 max(16px,1.36cqw)/1.4 var(--font-display);outline:none}
+.p-home .ask input::placeholder{color:var(--silver-1895);opacity:1}
+:where([data-theme="dark"]) .p-home .ask input::placeholder{color:var(--night-silver)}
+.p-home .ask .btn{display:flex;width:100%;height:auto;min-height:max(40px,3.2cqw);margin-top:1.2cqw;font-size:max(14px,1.08cqw)}
+
+/* phone: the five lines, the empty plate as the form, then the plates running back in time */
+.p-home .m-hero .k{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--text-2)}
+.p-home .m-hero .k .num{font-size:19px;color:var(--text)}
+.p-home .m-hero .five{display:block;margin-top:14px}
+.p-home .m-hero .five a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0}
+.p-home .m-hero .five .t{font:300 clamp(24px,6.6vw,34px)/1.42 var(--font-display);letter-spacing:.02em}
+.p-home .m-hero .five .c{font-size:13px;color:var(--text-2)}
+.p-home .m-form{display:block}
+.p-home .m-form input{display:block;width:100%;border:0;border-bottom:1.5px solid var(--text);border-radius:0;background:none;font:400 20px/1.5 var(--font-display);padding:8px 0;outline:none}
+.p-home .m-form input::placeholder{color:var(--text-2);opacity:1}
+.p-home .m-form .btn{width:100%;margin-top:18px}
+
+/* the five galleries: a plate opens each, the centre's own block follows */
+.p-home .door{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0 clamp(40px,5vw,96px);padding:96px 0;border-top:1px solid var(--rule)}
+.p-home .door:first-of-type{border-top:0}
+.p-home .door-pl .plate{position:sticky;top:32px}
+.p-home .door-b>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 32px;margin-bottom:40px}
+.p-home .door .kick{grid-column:1/-1;display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--text-2)}
+.p-home .door .kick b{font:500 17px/1.4 var(--font-display);color:var(--text);letter-spacing:.06em}
+.p-home .door h2{font-size:clamp(36px,3.3vw,60px);line-height:1.2;letter-spacing:.03em}
+.p-home .door .go{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.p-home .door .more{font-size:16px;border-bottom:1.5px solid var(--text);padding-bottom:2px}
+
+/* who comes in where: one control, one route */
+.p-home .who{padding:112px 0;border-top:1px solid var(--rule)}
+.p-home .who-c{margin-top:40px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 36px}
+.p-home .who-c input{position:absolute;opacity:0;pointer-events:none}
+.p-home .who-c label{position:relative;padding:6px 0 10px;font:300 clamp(24px,2vw,34px)/1.3 var(--font-display);color:var(--text-2);cursor:pointer;transition:color var(--t-1)}
+.p-home .who-c label:hover{color:var(--text)}
+.p-home .who-c input:checked+label{color:var(--text)}
+.p-home .who-c input:checked+label::after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:1.5px solid var(--text)}
+.p-home .who-c input:focus-visible+label{outline:2px solid var(--focus);outline-offset:4px}
+.p-home .routes{flex:0 0 100%;margin-top:28px;border-top:1px solid var(--rule);padding-top:36px}
+.p-home .routes .r{display:none;grid-template-columns:minmax(0,1fr) auto;gap:28px 64px;align-items:end}
+#who-ug:checked~.routes .r-ug,#who-pg:checked~.routes .r-pg,#who-lab:checked~.routes .r-lab,#who-dept:checked~.routes .r-dept{display:grid}
+.p-home .says{grid-column:1/-1;font:300 clamp(26px,2.4vw,42px)/1.35 var(--font-display);letter-spacing:.02em}
+.p-home .doors{display:flex;align-items:flex-end;gap:28px}
+.p-home .wd{display:flex;align-items:flex-end;gap:16px}
+.p-home .wd .plate{width:96px;flex:none}
+.p-home .wd.big .plate{width:168px}
+.p-home .wd span{display:flex;flex-direction:column;gap:2px;padding-bottom:2px}
+.p-home .wd b{font:500 18px/1.4 var(--font-display)}
+.p-home .wd.big b{font-size:24px}
+.p-home .wd i{font-style:normal;font-size:14px;color:var(--text-2)}
+.p-home .wd:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.p-home .first{font-size:16px;justify-self:end;white-space:nowrap}
+
+/* people and agents */
+.p-home .join{padding:112px 0 128px;border-top:1px solid var(--rule)}
+.p-home .tell-agent{display:grid;grid-template-columns:auto minmax(0,560px) auto;gap:16px 28px;align-items:center;justify-content:center;margin-top:48px}
+.p-home .tell-agent p{font:400 18px/1.5 var(--font-display)}
+
+@media (max-width:1099px){
+  .p-home .door{grid-template-columns:minmax(0,1fr);padding:56px 0}
+  .p-home .door-b{min-width:0}
+  .p-home .door-pl .plate{position:static;width:140px;margin-bottom:24px}
+  .p-home .door-b>header{grid-template-columns:1fr;margin-bottom:28px}
+  .p-home .door .go{align-items:flex-start}
+  .p-home .who,.p-home .join{padding:64px 0}
+  .p-home .who-c{gap:0 22px}
+  .p-home .routes .r{grid-template-columns:1fr}
+  .p-home .doors{flex-wrap:wrap}
+  .p-home .wd.big .plate{width:120px}.p-home .wd .plate{width:72px}
+  .p-home .first{justify-self:start;white-space:normal}
+  .p-home .tell-agent{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+}
