@@ -1,0 +1,48 @@
+/* 素材库. Everything hangs under .p-kit. */
+.p-kit .kh{padding:72px 0 8px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px}
+.p-kit .kh .lb{grid-column:1/-1;margin:0;color:var(--silver-1895);font-size:14px}
+.p-kit .kh h1{grid-column:1/span 8;margin:0;font:300 clamp(32px,3.2vw,60px)/1.36 var(--font-display);letter-spacing:.03em}
+.p-kit .kh .tx{grid-column:9/-1;align-self:end;margin:0;color:var(--silver-1895);font-size:15px}
+.p-kit .kh a,.p-kit .ks header a{text-decoration:none;border-bottom:1px solid var(--silver-mid)}
+.p-kit .kn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:28px;padding:14px 0;border-block:1px solid var(--silver-light);font-size:14px;position:sticky;top:0;background:var(--paper);z-index:5}
+.p-kit .kn a{text-decoration:none;color:var(--silver-1895)}.p-kit .kn a:hover{color:var(--ink)}
+.p-kit .ks{padding-top:72px;scroll-margin-top:52px}
+.p-kit .ks header{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;margin-bottom:28px;align-items:end}
+.p-kit .ks h2{grid-column:1/span 4;margin:0;font:300 clamp(28px,2.4vw,44px)/1.3 var(--font-display);letter-spacing:.03em}
+.p-kit .ks header p{grid-column:5/-1;margin:0;max-width:52em;color:var(--silver-1895);font-size:15px;line-height:1.75}
+.p-kit code{font:400 .9em var(--font-data)}
+/* a contact sheet: files on hairlines, no boxes */
+.p-kit .sheet{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1px;background:var(--silver-light);border:1px solid var(--silver-light);margin-bottom:12px}
+.p-kit .tile{display:flex;flex-direction:column;background:var(--paper);text-decoration:none;color:var(--silver-1895);min-width:0}
+.p-kit .tile .pic{flex:1;display:grid;place-items:center;padding:28px;min-height:150px}
+.p-kit .tile img{max-height:120px;width:auto;max-width:100%}
+.p-kit .tile.wide .pic img{max-height:64px}
+.p-kit .tile .nm{padding:8px 12px 10px;font:400 12px/1.45 var(--font-data);border-top:1px solid var(--silver-light);overflow-wrap:anywhere}
+.p-kit .tile.dark{background:var(--night);color:var(--night-silver)}.p-kit .tile.dark .nm{border-color:var(--night-rule)}
+.p-kit .tile:hover .nm{color:var(--ink)}.p-kit .tile.dark:hover .nm{color:var(--night-ink)}
+.p-kit .sheet.small .pic{min-height:104px;padding:20px}.p-kit .sheet.small img{max-height:64px}.p-kit .sheet.small .wide img{max-height:40px}
+.p-kit .sheet.caps .pic{padding:16px 14px}.p-kit .sheet.caps img{max-height:none;width:100%}
+.p-kit .sheet.nums .pic{min-height:72px;padding:12px}.p-kit .sheet.nums img{max-height:30px}
+.p-kit .sheet.photo .pic{padding:0;min-height:0}.p-kit .sheet.photo img{max-height:none;width:100%}
+.p-kit .sheet:has(.tile:only-child),.p-kit .sheet[style="--cols:2"] .pic{min-height:180px}
+/* plates */
+.p-kit .plates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 24px}
+.p-kit .plates a{text-decoration:none;color:inherit}
+.p-kit .plates img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--silver-light)}
+.p-kit .plates .cp{display:block;padding-top:10px;font-size:14px;line-height:1.55}
+.p-kit .plates .n{font:600 17px var(--font-latin);letter-spacing:.04em}.p-kit .plates .y{font:400 12px var(--font-data);margin-left:.6em;color:var(--silver-1895)}
+.p-kit .plates small{display:block;margin-top:2px;font-size:12px;color:var(--silver-1895);line-height:1.45}
+/* tokens */
+.p-kit .tok{border-collapse:collapse;width:100%;font-size:14px}
+.p-kit .tok td{padding:9px 16px 9px 0;border-bottom:1px solid var(--silver-light);vertical-align:middle}
+.p-kit .tok td:nth-child(2){white-space:nowrap}.p-kit .tok td:nth-child(4){color:var(--silver-1895)}
+.p-kit .chip{display:block;width:56px;height:28px;border:1px solid rgba(31,29,26,.14)}
+.p-kit .ks .md{max-width:820px}
+@media (max-width:1100px){.p-kit .plates{grid-template-columns:repeat(4,minmax(0,1fr))}.p-kit .sheet{--cols:3!important}.p-kit .sheet.nums{--cols:6!important}}
+@media (max-width:720px){
+  .p-kit .kh h1,.p-kit .kh .tx,.p-kit .ks h2,.p-kit .ks header p{grid-column:1/-1}.p-kit .ks header p{margin-top:12px}
+  .p-kit .plates{grid-template-columns:repeat(2,minmax(0,1fr))}.p-kit .sheet{--cols:2!important}.p-kit .sheet.nums{--cols:5!important}
+  .p-kit .tok td:nth-child(4){display:none}
+}
+.p-kit .sheet.photo{background:none;border:0;gap:18px;align-items:start;--cols:2!important}.p-kit .sheet.photo .tile .nm{border:0;padding-left:0}.p-kit .sheet.photo .tile.dark{background:none;color:var(--silver-1895)}
+@media (max-width:720px){.p-kit .sheet.photo{--cols:1!important}}

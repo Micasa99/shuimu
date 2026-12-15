@@ -1,0 +1,30 @@
+/* 图版 plate — the one component every page uses. Needs ../tokens.css and the fonts in ../fonts.md.
+
+<figure class="plate">                         add .is-proof (half cut) or .is-empty (the empty plate)
+  <span class="plate-im"><img src="plates/900/plate-05.jpg" alt="跳蚤"></span>
+  <figcaption><b>V</b><i>1665</i><span>跳蚤</span></figcaption>      number · year · name; add <em>铜版</em> for the manner
+</figure>
+Row of plates: <div class="plates" style="--cols:6"> … </div>   date order, left to right, never shuffled */
+.plates{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:calc(var(--gutter,24px)*1.1) var(--gutter,24px)}
+.plate{margin:0;min-width:0}
+.plate-im{position:relative;display:block;aspect-ratio:1;background:var(--paper);overflow:hidden}
+.plate-im img,.plate-im svg{display:block;width:100%;height:100%;object-fit:cover}
+/* plates printed on our paper need an edge; photographs carry their own */
+.plate:not(.is-photo)>.plate-im::after{content:"";position:absolute;inset:0;border:1px solid var(--silver-light);pointer-events:none}
+.plate figcaption{display:grid;grid-template-columns:auto auto 1fr;column-gap:.5em;align-items:baseline;margin-top:.6em;font:400 13px/1.5 var(--font-ui);color:var(--text)}
+.plate figcaption b{font:600 1.3em/1.2 var(--font-latin);letter-spacing:.04em}
+.plate figcaption i{font:400 .86em/1 var(--font-data);font-style:normal;color:var(--text-2)}
+.plate figcaption em{grid-column:3;justify-self:end;font-style:normal;font-size:.9em;color:var(--text-2);white-space:nowrap}
+.plate figcaption span{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the empty plate: a pressed edge, nothing inside but the sentence */
+.plate.is-empty>.plate-im{background:var(--paper)}
+.plate.is-empty>.plate-im::before{content:"";position:absolute;inset:8.5%;border-radius:1.4%;border:1px solid;border-color:#CFC8BB #fff #fff #CFC8BB}
+.plate.is-empty .plate-say{position:absolute;inset:17% 12% auto 17%;font:300 clamp(13px,9cqw,40px)/1.45 var(--font-display);letter-spacing:.05em;color:var(--ink)}
+.plate.is-empty>.plate-im{container-type:inline-size}
+/* what is verified and what is still being worked, as engraver's lines: one short line per claim, never a percentage.
+   <span class="cuts"><i></i><i></i><i></i><i class="g"></i><i class="g"></i></span> 3 条刻好，2 条还是引线 */
+.cuts{display:inline-flex;gap:3px;align-items:center;vertical-align:middle}
+.cuts i{width:14px;height:0;border-top:1.5px solid var(--ink)}
+.cuts i.g{border-top:1px dashed var(--guide)}
+:where([data-theme="dark"]) .cuts i{border-top-color:var(--night-ink)}
+:where([data-theme="dark"]) .cuts i.g{border-top-color:var(--guide)}

@@ -1,0 +1,18 @@
+/* Written by scripts/columns.py: above 1310 px the page stops growing and stays centred. */
+.sb-col{max-width:1310px;margin:0 auto}
+@media screen and (min-width:1311px){
+:root{--ink:#1F1D1A;--s:#5F5B54;--mid:#ABA59A;--rule:#D6D0C4;--paper:#F4F1EA;--pad:clamp(24px,65.5px,120px)}
+.top{padding:clamp(72px,117.9px,150px) var(--pad) clamp(40px,65.5px,84px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 78.6px;align-items:end}
+h1{font:300 clamp(44px,73.4px,104px)/1.16 S3,"Noto Serif SC",serif;letter-spacing:.02em}
+.top p{font:400 clamp(17px,16.4px,23px)/1.85 S4,"Noto Serif SC",serif}
+section{padding:0 0 clamp(96px,131.0px,190px);scroll-margin-top:24px}
+.say{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:18px 52.4px;margin-bottom:clamp(28px,39.3px,52px);border-top:1px solid var(--ink);margin-left:var(--pad);margin-right:var(--pad);padding:22px 0 0}
+h2{font:300 clamp(27px,30.1px,42px)/1.35 S3,"Noto Serif SC",serif;letter-spacing:.02em}
+.why{font:400 clamp(17px,15.7px,21px)/1.85 S4,"Noto Serif SC",serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,18.3px,28px);padding:0 var(--pad);margin-top:clamp(12px,18.3px,28px)}
+.flats{display:flex;gap:clamp(12px,21.0px,36px);padding:clamp(32px,52.4px,72px) var(--pad) 0;align-items:flex-start}
+.pairs{gap:clamp(20px,44.5px,72px)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.36fr);gap:clamp(20px,52.4px,90px);padding:0 var(--pad);align-items:end}
+.mix{display:grid;grid-template-columns:minmax(0,.667fr) minmax(0,1.5fr);gap:clamp(12px,18.3px,28px);padding:0 var(--pad);align-items:start}
+footer{border-top:1px solid var(--ink);margin:0 var(--pad);padding:28px 0 90px;font-size:14px;color:var(--s);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 52.4px}
+}

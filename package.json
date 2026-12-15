@@ -1,0 +1,15 @@
+{
+  "name": "shuimu",
+  "private": true,
+  "type": "module",
+  "description": "水木研智 · 图版年表：品牌手册、素材库、物料与上下文",
+  "scripts": {
+    "dev": "node build.mjs --serve 4100",
+    "build": "node build.mjs",
+    "test": "node src/lib/md.check.mjs",
+    "fonts": "node build.mjs && python3 scripts/fonts.py && node build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
