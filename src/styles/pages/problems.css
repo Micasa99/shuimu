@@ -1,0 +1,122 @@
+/* 问题中心 — every rule under .p-problems */
+.p-problems .mod .go{align-items:center}
+.p-problems .src{margin-top:14px}
+.p-problems .mod h4{margin:0;font:500 20px/1.4 var(--font-display);letter-spacing:.04em}
+
+/* 1 fields × kinds of work: a ledger, numbers in the data face; an empty cell is room for a problem */
+.p-problems .fx-wrap{overflow-x:auto}
+.p-problems .fx{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed;border-top:1.5px solid var(--text)}
+.p-problems .fx th,.p-problems .fx td{padding:0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.p-problems .fx thead th{border-bottom:1.5px solid var(--text)}
+.p-problems .fx th a,.p-problems .fx td a{display:flex;flex-direction:column;gap:2px;padding:14px 14px 14px 0;min-height:100%}
+.p-problems .fx thead a span,.p-problems .fx tbody th a span{font:500 16px/1.4 var(--font-display);letter-spacing:.04em;color:var(--text)}
+.p-problems .fx thead a b,.p-problems .fx tbody th a b{font:400 15px/1.3 var(--font-data);color:var(--text-2)}
+.p-problems .fx .corner{width:13%}
+.p-problems .fx .corner b{display:block;font:400 32px/1 var(--font-data);letter-spacing:-.02em;padding-top:12px}
+.p-problems .fx .corner span{font-size:13px;color:var(--text-2)}
+.p-problems .fx td a b{font:400 26px/1.1 var(--font-data);letter-spacing:-.02em}
+.p-problems .fx td a span{font-size:13px;color:var(--text-2)}
+.p-problems .fx td a:hover b,.p-problems .fx th a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.p-problems .fx td.e{padding:8px 10px 8px 0}
+.p-problems .fx td.e a{justify-content:center;align-items:center;height:56px;padding:0;border:1px dashed var(--guide);font-size:13px;color:var(--text-2);opacity:.75;transition:opacity var(--t-1)}
+.p-problems .fx td.e a:hover{opacity:1;color:var(--text);border-color:var(--text)}
+.p-problems .fx-only{display:flex;flex-wrap:wrap;gap:12px 36px}
+.p-problems .fx-only a{display:flex;align-items:baseline;gap:8px}
+.p-problems .fx-only b{font:400 26px/1 var(--font-data)}
+
+/* 2 the Millennium collection: grouped rows */
+.p-problems .mil-cover{margin-top:24px}
+.p-problems .mil-cover img{width:100%;height:auto;aspect-ratio:1200/570;object-fit:cover}
+.p-problems .mil-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;padding-bottom:12px;border-bottom:1.5px solid var(--text)}
+.p-problems .mil-g .gn{padding:18px 0 4px;font-size:13px;color:var(--text-2);letter-spacing:.04em}
+.p-problems .mil li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr) minmax(0,1.8fr) 88px;gap:20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.p-problems .mil .t{display:flex;flex-direction:column}
+.p-problems .mil .t b{font:500 19px/1.4 var(--font-display);letter-spacing:.03em}
+.p-problems .mil .t span{font-size:13px;color:var(--text-2)}
+.p-problems .mil .t:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.p-problems .mil .lean{font-size:14px;line-height:1.5}
+.p-problems .mil .lean i{font:400 12px/1 var(--font-data);font-style:normal;color:var(--text-2);margin-right:8px}
+.p-problems .mil .lean small{display:block;font:400 12.5px/1.5 var(--font-data);color:var(--text-2)}
+.p-problems .mil .pc small,.p-problems .mil .aw small{display:block;font-size:12.5px;color:var(--text-2);margin-top:4px}
+.p-problems .mil .aw b{font:400 24px/1 var(--font-data)}
+.p-problems .tk{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 3px;max-width:100%}
+.p-problems .tk i{width:0;height:16px;border-left:1.5px solid var(--text)}
+.p-problems .tk i.h{height:8px}
+.p-problems .tk i.g{border-left:1px dashed var(--guide)}
+
+/* 3 a few problems: a list, the poster at the head of each row */
+.p-problems .shelf{border-top:1.5px solid var(--text)}
+.p-problems .shelf a{display:grid;grid-template-columns:168px minmax(0,1fr) 168px 112px 200px;gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
+.p-problems .shelf .im{display:block;aspect-ratio:960/456;overflow:hidden;background:var(--silk)}
+.p-problems .shelf .im img{width:100%;height:100%;object-fit:cover}
+.p-problems .shelf .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-width:0}
+.p-problems .shelf .t b{font:500 19px/1.4 var(--font-display);letter-spacing:.03em}
+.p-problems .shelf .t .f{font-size:13px;color:var(--text-2)}
+.p-problems .shelf .t small{flex-basis:100%;font-size:13px;line-height:1.55;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-problems .shelf a:hover .t b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.p-problems .shelf .pu small,.p-problems .shelf .n small{display:block;font-size:12.5px;color:var(--text-2);margin-top:4px;white-space:nowrap}
+.p-problems .shelf .n b{font:400 24px/1 var(--font-data)}
+.p-problems .shelf .n b.z{color:var(--text-2)}
+.p-problems .pulse{width:100%;height:26px;overflow:visible}
+.p-problems .pulse g{fill:var(--text)}
+.p-problems .pulse .z{fill:var(--guide)}
+
+/* 4 one problem as a repository: a header, its places, the files on the left, what it says about itself on the right */
+.p-problems .repo{border-top:1.5px solid var(--text)}
+.p-problems .rh{padding:18px 0 0}
+.p-problems .rh .who{display:flex;gap:8px;font:400 15px/1.4 var(--font-data);color:var(--text-2)}
+.p-problems .rh .who b{font-weight:400;color:var(--text)}
+.p-problems .rh h4{margin-top:8px}
+.p-problems .rh .d{font-size:14px;color:var(--text-2);margin-top:4px;max-width:52em}
+.p-problems .rt{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px;border-bottom:1px solid var(--rule);font-size:15px}
+.p-problems .rt a{display:flex;align-items:baseline;gap:7px;padding:8px 0 10px;margin-bottom:-1px;border-bottom:1.5px solid transparent;color:var(--text-2)}
+.p-problems .rt a.on,.p-problems .rt a:hover{color:var(--text);border-color:var(--text)}
+.p-problems .rt b{font:400 13px/1 var(--font-data)}
+.p-problems .rb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;margin-top:6px}
+.p-problems .tree li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.p-problems .tree code{font:400 14px/1.5 var(--font-data)}
+.p-problems .tree li.dir code::before{content:"";display:inline-block;width:10px;height:8px;margin-right:9px;border:1.5px solid var(--text);border-top-width:3px}
+.p-problems .tree li.file code::before{content:"";display:inline-block;width:8px;height:10px;margin-right:11px;margin-left:1px;border:1px solid var(--text-2)}
+.p-problems .tree span{color:var(--text-2)}
+.p-problems .about>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.p-problems .about dt{font:500 15px/1.6 var(--font-display)}
+.p-problems .about dd{font-size:14px;line-height:1.65}
+.p-problems .about dd p+p{margin-top:4px}
+.p-problems .about code{font:400 13px/1.5 var(--font-data);margin-right:8px}
+.p-problems .about em{font-style:normal;font-size:12px;margin-left:8px;padding:0 5px;border:1px solid var(--text);border-radius:var(--r-1)}
+.p-problems .about .ok{margin-left:10px;font-size:13px;color:var(--verified)}
+.p-problems .about b{font:400 15px/1 var(--font-data)}
+
+/* 5 bring one: the empty plate, then the road */
+.p-problems .bring{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 48px;align-items:start}
+.p-problems .bring .line{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+.p-problems .bring .line b{font-size:22px}
+.p-problems .bring .line p{font-size:14.5px;color:var(--text-2)}
+.p-problems .mod .go .btn{height:44px;padding:0 22px;font-size:15px}
+
+/* teaser for the home page */
+.t-problems{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0 48px;align-items:end}
+.t-problems .tf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--text)}
+.t-problems .tf a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}
+.t-problems .tf span{font:500 15px/1.4 var(--font-display)}
+.t-problems .tf b{font:400 20px/1 var(--font-data)}
+.t-problems .tp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.t-problems .tp .im{display:block;aspect-ratio:960/456;overflow:hidden;background:var(--silk)}
+.t-problems .tp img{width:100%;height:100%;object-fit:cover}
+.t-problems .tp b{display:block;margin-top:8px;font:500 16px/1.4 var(--font-display)}
+.t-problems .tp small{font-size:12.5px;color:var(--text-2)}
+
+@media (max-width:1099px){
+  .p-problems .mil li{grid-template-columns:minmax(0,1fr) 64px;gap:6px 12px}
+  .p-problems .mil .lean,.p-problems .mil .pc{grid-column:1/-1}
+  .p-problems .mil .aw{grid-row:1;grid-column:2;text-align:right}
+  .p-problems .shelf a{grid-template-columns:112px minmax(0,1fr);gap:10px 16px}
+  .p-problems .shelf .pu,.p-problems .shelf .n{grid-column:2}
+  .p-problems .shelf .n small{display:inline;margin-left:6px}
+  .p-problems .rb{grid-template-columns:1fr}
+  .p-problems .tree li{grid-template-columns:1fr;gap:2px}
+  .p-problems .bring{grid-template-columns:1fr}
+  .p-problems .bring .plate{max-width:180px;margin-bottom:28px}
+  .t-problems{grid-template-columns:1fr;gap:24px}
+  .t-problems .tf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
