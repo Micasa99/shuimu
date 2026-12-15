@@ -1,0 +1,99 @@
+/* 水木研智 · 图版年表 — design tokens (kit v1)
+   Palette by printing era: each colour is named for the year its way of making pictures began.
+   Contrast ratios (WCAG) measured against paper #F4F1EA / white / night #141413.
+   Fonts: see fonts.md. Rules: see README.md. */
+
+:root {
+  /* ---- colour: the eight brand colours ---------------------------------------------------- */
+  --ink:          #1F1D1A;  /* 墨 Ink · 1092 — mark, text, the one primary action. 14.91 on paper, 16.81 on white */
+  --copper:       #9A5B3A;  /* 铜 Copper · 1665 — print and imagery only (foil, letterpress, plate tone); never UI text or buttons. 4.74 on paper */
+  --silver-1895:  #5F5B54;  /* 银·次墨 · 1895 — secondary text, captions, credits. 5.98 on paper, 6.75 on white */
+  --silver-mid:   #ABA59A;  /* 银·中 — guide lines (work in progress), disabled, placeholders, leaders. 2.17 on paper: never body text */
+  --silver-light: #D6D0C4;  /* 银·浅 — rules, table lines, plate borders on paper */
+  --wash:         #B9C8CF;  /* 淡彩 Wash · 2026 — the one wash on the platform's own plates; imagery and large fills only */
+  --paper:        #F4F1EA;  /* 纸·空版 Paper — ground of printed matter, brand pages, the empty plate */
+  --night:        #141413;  /* 夜·玻璃底版 Night — dark ground (the glass negative) */
+
+  /* ---- colour: supporting values ------------------------------------------------------------ */
+  --white:        #FFFFFF;  /* raised surfaces in dense product UI (inputs, tables) on a paper page */
+  --silk:         #EAE5DA;  /* a second paper: plate mounts, table heads, the band behind a caption. ink 13.39 on it */
+  --night-2:      #1E1D1B;  /* raised surface on night */
+  --night-ink:    #ECE7DC;  /* text and primary button on night. 14.95 on night */
+  --night-silver: #A7A196;  /* secondary text on night. 7.18 */
+  --night-rule:   #3A3833;  /* rules on night */
+  --copper-night: #C98B66;  /* copper on night (print/imagery only). 6.47 */
+
+  /* ---- colour: status (product UI only; never on printed matter, never in the mark) -------- */
+  /* Line style carries the state first (cut line = verified, guide line = in progress); colour only repeats it. */
+  --verified:     #3D6B57;  /* 铜绿 verdigris — verified, passed, done. 5.41 on paper */
+  --working:      #3F6476;  /* 底片蓝 — in progress, info. 5.65 on paper */
+  --attention:    #8A6418;  /* 赭 ochre — needs a person, warning. 4.75 on paper */
+  --failed:       #A33A35;  /* 茜 madder — failed, error, destructive. 5.79 on paper */
+  --verified-night:  #7FB39A;  /* 7.74 on night */
+  --working-night:   #8DB4C6;  /* 8.32 */
+  --attention-night: #D8AE5E;  /* 8.90 */
+  --failed-night:    #E58A7F;  /* 7.26 */
+
+  /* ---- colour: roles (light) ---------------------------------------------------------------- */
+  --bg:           var(--paper);
+  --surface:      var(--white);
+  --text:         var(--ink);
+  --text-2:       var(--silver-1895);
+  --rule:         var(--silver-light);
+  --guide:        var(--silver-mid);
+  --primary-bg:   var(--ink);
+  --primary-fg:   var(--paper);
+  --focus:        var(--ink);
+
+  /* ---- type --------------------------------------------------------------------------------- */
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;      /* 300 display, 400 reading, 500 heads & wordmark */
+  --font-latin:   "Cormorant Garamond", "EB Garamond", Georgia, serif;           /* 600: Roman plate numbers, Latin caps (+0.17em) */
+  --font-ui:      "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;  /* 400 UI text, 500 labels & buttons */
+  --font-data:    "Google Sans Code", ui-monospace, "SF Mono", Menlo, monospace; /* 400: years, numbers, data, code */
+  --w-light: 300; --w-regular: 400; --w-medium: 500; --w-numeral: 600;
+  /* scale (px) — ratio 1.25 from 16; display steps for print are in README */
+  --fs-caption: 12px; --fs-small: 14px; --fs-body: 16px; --fs-lead: 20px;
+  --fs-h3: 25px; --fs-h2: 31px; --fs-h1: 39px; --fs-display: 61px; --fs-hero: 96px;
+  --lh-tight: 1.2; --lh-head: 1.35; --lh-body: 1.75; --lh-caption: 1.5;
+  --track-caps: 0.17em;     /* Latin caps (SHUIMU YANZHI, plate heads) */
+  --track-zh-display: 0.08em;
+
+  /* ---- space (4 px base) --------------------------------------------------------------------- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --gutter: 24px;           /* between plates in a grid = 0.06 of a plate side at 400 px, as in the mark */
+
+  /* ---- plates ----------------------------------------------------------------------------------- */
+  --plate-ratio: 1 / 1;     /* the plate image is square */
+  --plate-margin: 6%;       /* paper margin round the image inside a plate card */
+  --platemark: 1px solid var(--silver-light);  /* the pressed edge of the copperplate, inset 3% */
+  --cut-line: 1.5px solid var(--ink);          /* verified */
+  --guide-line: 1px dashed var(--silver-mid);  /* still being worked; dash 4 / gap 4 */
+
+  /* ---- radii: plates are cut square ------------------------------------------------------------ */
+  --r-0: 0;                 /* plates, images, cards, posters */
+  --r-1: 2px;               /* buttons, inputs, tags */
+  --r-icon: 22.5%;          /* app icon tile only */
+
+  /* ---- motion: a burin cut — starts at once, slows as it settles -------------------------------- */
+  --ease-cut: cubic-bezier(.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --t-1: 120ms;             /* hover, press */
+  --t-2: 240ms;             /* panels, a plate turning over */
+  --t-3: 480ms;             /* entrance of one plate */
+  --stagger: 80ms;          /* plates enter in date order, left to right; each 0.8 of the one before */
+}
+
+:where([data-theme="dark"]) {
+  --bg:         var(--night);
+  --surface:    var(--night-2);
+  --text:       var(--night-ink);
+  --text-2:     var(--night-silver);
+  --rule:       var(--night-rule);
+  --guide:      #6E6960;
+  --primary-bg: var(--night-ink);
+  --primary-fg: var(--ink);
+  --focus:      var(--night-ink);
+  --verified: var(--verified-night); --working: var(--working-night);
+  --attention: var(--attention-night); --failed: var(--failed-night);
+}
