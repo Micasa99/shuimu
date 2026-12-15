@@ -50,7 +50,7 @@ const DIGITAL = () => [
   pic(D + 'scene-laptop.jpg', '网页的样子：十七张图版按年代绕一圈，中间空着的第 XVIII 张是输入框。示意，网页前端另行设计。', 'full'),
   row([pic(D + 'scene-monitor.jpg', '一页研究结果，深色：每条结论写着和文献差多少，没算完的写“还没算”。'), pic(D + 'scene-phone-campus.jpg', '手机上。')], 'w21 even'),
   row([vid(M + 'logo-animation.mp4', M + 'logo-animation-end.jpg', '标志动画：四张图版依次刻成，中间那张一直空着。'), vid(M + 'logo-animation-night.mp4', M + 'logo-animation-night-end.jpg', '深色。')], 'even'),
-  row([pic(D + 'social-xiaohongshu-1.jpg', '小红书：一张图版，一个问题。'), pic(D + 'social-xiaohongshu-2.jpg', ''), pic(D + 'social-xiaohongshu-3.jpg', '最后一张问你。')], 'even'),
+  row([pic(D + 'social-xiaohongshu-1.jpg', '小红书：一张图版，一个问题。'), pic(D + 'social-xiaohongshu-2.jpg', ''), pic(D + 'social-xiaohongshu-3.jpg', '最后一张征集问题。')], 'even'),
   row([pic(D + 'scene-lecture.jpg', '组会上的幻灯片。'), pic(D + 'scene-home-screen.jpg', '手机桌面的“今日图版”。')], 'even'),
   row([pic(D + 'slide-1.jpg', '幻灯片模板，可编辑的 PPTX：封面。'), pic(D + 'slide-4.jpg', '正文。'), pic(D + 'slide-5.jpg', '数据。')], 'even'),
   vid(M + 'challenge-film-15s.mp4', M + 'challenge-film-15s.jpg', '挑战赛十五秒短片：从 1092 年的水运仪象台到黑洞，再到还在刻的四张，最后一张空着。', 'full', true),
@@ -71,10 +71,10 @@ function body(ctx) {
     ['/print/', '印刷物料', '14 件，平面稿与实景'], ['/space/', '空间与活动', '12 件：校园、会场、长廊、周边'], ['/digital/', '数字', '网页示意、社交、幻灯片、动效、短片'], ['/docs/', '上下文', '水木研智、产品设计、品牌的来历、清单、做法、待定']];
   return html`
 <div class="hero"><video src="${url(F + 'plate-hero.mp4')}" poster="${url(F + 'plate-hero.jpg')}" autoplay muted loop playsinline></video>
-<div class="in say"><div><h1>下一张图版，<br>是你的。</h1><p class="en">The next plate is yours.</p></div></div></div>
+<div class="in say"><div><p class="who">水木研智 · 清华大学科学智能平台</p><h1>科学发现的年表，<br>在这里续写。</h1><p class="en">Discovery, continued.</p></div></div></div>
 <div class="in">
 <nav class="chx">${CH.map(([id, zh, en], i) => html`<a href="#${id}"><span class="cd">${two(i)}</span><b>${zh}</b><span class="caps">${en}</span></a>`)}</nav>
-${chapter(0, '每一次发现，最后都成了<br>一张编号的图版。', '<p>从 1092 年的水运仪象台、胡克的跳蚤，到 1919 年的日食、2019 年的黑洞。画法随时代在变：木刻、铜版、手彩、底片、计算成像。</p><p>水木研智接着往下排。正在做的问题，是刻到一半的样张；最后一张，总是空着。</p>',
+${chapter(0, '每一次发现，最后都成了<br>一张编号的图版。', '<p>从 1092 年的水运仪象台、胡克的跳蚤，到 1919 年的日食、2019 年的黑洞，画法随时代在变：木刻、铜版、手彩、底片、计算成像，每一张都用了当时最好的办法。这个时代的办法，是人和人工智能一起做研究。</p><p>水木研智是清华大学的科学智能平台，接着往下排：正在做的问题是刻到一半的样张，验证过的成果编号入表，最后一张留给下一次发现。</p>',
   html`<figure class="full"><img src="${url(G + 'chronology/grid-9x2.jpg')}" alt="图版 I 到 XVIII" loading="lazy"><figcaption>图版 I 至 XIII 为历史原件；X：Dyson, Eddington &amp; Davidson / ESO，XIII：EHT Collaboration，均为 CC BY 4.0。XIV 至 XVII 为示意样张。</figcaption></figure>`)}
 ${chapter(1, '刻实的线，是验证过的。<br>虚线，还在做。', '<p>进度不用百分比，也不用对号。一张图版刻到哪里，问题就做到哪里，外行也看得懂还差多少。</p>',
   html`<div class="pf">${proofs.map((p) => html`<figure><img src="${url(G + 'proofs/' + p.file)}" loading="lazy" alt="${p.zh}"><figcaption><span class="n">${p.n}</span>&ensp;${p.zh}<span class="fd">${field[p.name]}</span></figcaption></figure>`)}</div>

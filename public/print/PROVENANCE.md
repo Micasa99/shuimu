@@ -1,6 +1,6 @@
 # Provenance · 水木研智 · 图版年表 · 印刷物料 (vi-plate-print)
 
-Composited against kit v1.2 (`../../vi-plate-core/kit`): marks, colours, plates I–XVIII, vector proofs, sequence.json.
+Composited against kit v1.4 (`../../vi-plate-core/kit`): marks, colours, plates I–XVIII, vector proofs, sequence.json.
 
 ## Historical plates printed here
 Originals and cropping: `../../vi-plate-core/kit/graphics/plates/sequence.json` (credit, licence and URL of each). Credits are printed on every piece that carries a plate.

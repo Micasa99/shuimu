@@ -5,7 +5,7 @@ export const url = (p = '/') => BASE + String(p).replace(/^\//, '');
 
 export const NAME = '水木研智';
 export const BRAND = '图版年表';
-export const DESC = '清华大学计算机系 CoAI 实验室研究平台';
+export const DESC = '清华大学科学智能平台';
 export const REPO = 'https://github.com/Micasa99/shuimu';
 
 /** The sections of the site, in the bar's order. Folders under public/ are pages made by the brand's lanes, copied as they are. */

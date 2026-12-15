@@ -168,7 +168,7 @@ img,svg,video{display:block;max-width:100%}
 .md a{text-decoration:none;border-bottom:1px solid var(--silver-mid)}
 .md a:hover{border-color:var(--ink)}
 .md hr{border:0;border-top:1px solid var(--silver-light);margin:40px 0}
-@media (max-width:900px){.doc{grid-template-columns:1fr;padding-top:32px}.doc .toc{position:static;margin-bottom:28px}}
+@media (max-width:900px){.doc{grid-template-columns:minmax(0,1fr);padding-top:32px}.doc .toc{position:static;margin-bottom:28px}}
 .md td code{overflow-wrap:anywhere}
 @media (max-width:720px){.md table{display:block;overflow-x:auto}}
 .md td a{white-space:nowrap}

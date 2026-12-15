@@ -1,8 +1,9 @@
 # 水木研智 · 图版年表
 
-水木研智，清华大学计算机系 CoAI 实验室研究平台。这个仓库放它的品牌「图版年表」：品牌手册、素材库、印刷与空间物料、数字物料、影片，和用这套品牌时要知道的上下文。水木研智的门户前端以后另行设计，在那之前，这里的站点就是品牌本身的展示。
+水木研智，清华大学的科学智能（AI for Science）平台。这个仓库放它的品牌「图版年表」：品牌手册、素材库、印刷与空间物料、数字物料、影片，和用这套品牌时要知道的上下文。水木研智的门户前端以后另行设计，在那之前，这里的站点就是品牌本身的展示。
 
-> 每一次发现，最后都成了一张编号的图版。水木研智接着往下排，最后一张空着。下一张图版，是你的。
+> 每一次发现，最后都成了一张编号的图版。水木研智接着往下排：人和人工智能一起做的研究是刻到一半的样张，验证过的成果编号入表，最后一张留给下一次发现。
+> **科学发现的年表，在这里续写。**
 
 ## 在哪里
 
@@ -10,7 +11,7 @@
 |---|---|
 | [`docs/`](docs/README.md) | 上下文：[水木研智](docs/shuimu.md)、[图版年表](docs/brand.md)、[物料清单](docs/applications.md)、[怎么做的](docs/making.md)、[出处与许可](docs/provenance.md)、[待定](docs/open.md) |
 | [`public/manual/`](public/manual/) | 品牌手册，73 页网页版和 PDF |
-| [`public/kit/`](public/kit/) | 素材库 v1.3：标志、图版、半刻样张、图注、编号、版框、空版、年表、`tokens.css`。规矩在 [`kit/README.md`](public/kit/README.md) |
+| [`public/kit/`](public/kit/) | 素材库 v1.4：标志、图版、半刻样张、图注、编号、版框、空版、年表、`tokens.css`。规矩在 [`kit/README.md`](public/kit/README.md) |
 | [`public/print/`](public/print/) | 印刷物料 14 件：实景、平面稿、规格 |
 | [`public/space/`](public/space/) | 空间、活动与周边 12 件 |
 | [`public/digital/`](public/digital/) | 数字：网页示意、社交、幻灯片模板（PPTX）、邮件签名、动效、短片 |
