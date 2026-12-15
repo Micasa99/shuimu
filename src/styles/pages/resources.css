@@ -1,0 +1,60 @@
+/* 资源中心 */
+.p-resources .mod h2,.p-resources .cat h2{font-size:39px;line-height:1.25;letter-spacing:.06em}
+
+/* 价目表：一行一样东西，名称、规格、做什么、怎么计、今天；线型就是状态（实线今天有，虚线在接） */
+.p-resources .cat{padding:88px 0 96px}
+.p-resources .cat-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:36px}
+.p-resources .cat-h>p{font-size:15px;color:var(--text-2);max-width:32em}
+:is(.p-home,.p-resources) .price{width:100%;border-collapse:collapse;border-top:1.5px solid var(--text)}
+:is(.p-home,.p-resources) .price thead th{font:400 13px/1.5 var(--font-ui);color:var(--text-2);text-align:left;padding:12px 24px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+:is(.p-home,.p-resources) .price tbody th{font:500 21px/1.45 var(--font-display);text-align:left;white-space:nowrap;padding-right:32px;letter-spacing:.02em}
+:is(.p-home,.p-resources) .price tbody th,:is(.p-home,.p-resources) .price td{padding-top:19px;padding-bottom:19px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+:is(.p-home,.p-resources) .price tr.is-todo>*{border-bottom:1px dashed var(--guide)}
+:is(.p-home,.p-resources) .price td{padding-right:28px;font-size:16px;line-height:1.6}
+:is(.p-home,.p-resources) .price .spec{font-size:16px;white-space:nowrap}
+:is(.p-home,.p-resources) .price .spec.is-num{font:400 18px/1.5 var(--font-data);letter-spacing:-.01em}
+:is(.p-home,.p-resources) .price .use{color:var(--text-2)}
+:is(.p-home,.p-resources) .price .unit{font-size:15px;white-space:nowrap}
+:is(.p-home,.p-resources) .price .now{padding-right:0;width:1%;white-space:nowrap}
+:is(.p-home,.p-resources) .price tr.is-todo th,:is(.p-home,.p-resources) .price tr.is-todo .spec{color:var(--text-2)}
+.p-resources .price tr:has(+tr.cmdrow)>*{border-bottom:0;padding-bottom:10px}
+.p-resources .price tr.cmdrow td{padding-top:0;padding-bottom:22px}
+.p-resources .price .copyline{max-width:560px}
+:is(.p-home,.p-resources) .price.is-compact tbody th{font-size:18px}
+:is(.p-home,.p-resources) .price.is-compact tbody th,:is(.p-home,.p-resources) .price.is-compact td{padding-top:12px;padding-bottom:12px}
+:is(.p-home,.p-resources) .price.is-compact .spec.is-num{font-size:15px}
+:is(.p-home,.p-resources) .rs-more{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:15px}
+
+/* 账本：三个数，登录前空着 */
+.p-resources .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+.p-resources .three>div{padding-top:20px;border-top:1.5px solid var(--text)}
+.p-resources .three>div.is-todo{border-top:1px dashed var(--guide)}
+.p-resources .three dt{font:500 18px/1.5 var(--font-display)}
+.p-resources .three .v{font:400 32px/1.2 var(--font-data);margin-top:14px;color:var(--text-2)}
+.p-resources .three .v small{font:400 13px/1 var(--font-ui);margin-left:6px}
+.p-resources .three .who{font-size:15px;margin:14px 0 10px}
+
+/* 院系和学校：三件事一排，线型是今天的状态 */
+.p-resources #schools .line{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.p-resources #schools .line li{padding-right:0}
+.p-resources #schools .line .yr{margin-top:6px}
+.p-resources #schools .line p+p{margin-top:10px}
+
+@media (max-width:1099px){
+  .p-resources .mod h2,.p-resources .cat h2{font-size:32px}
+  .p-resources .cat{padding:56px 0}
+  .p-resources .cat-h{margin-bottom:24px}
+  :is(.p-home,.p-resources) .price,:is(.p-home,.p-resources) .price tbody,:is(.p-home,.p-resources) .price tr,:is(.p-home,.p-resources) .price th,:is(.p-home,.p-resources) .price td{display:block}
+  :is(.p-home,.p-resources) .price thead{display:none}
+  :is(.p-home,.p-resources) .price tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+  :is(.p-home,.p-resources) .price tbody tr.is-todo{border-bottom:1px dashed var(--guide)}
+  :is(.p-home,.p-resources) .price tbody th,:is(.p-home,.p-resources) .price td{padding:0!important;border:0!important;width:auto}
+  :is(.p-home,.p-resources) .price .spec,:is(.p-home,.p-resources) .price .spec.is-num{font-size:15px;white-space:normal}
+  :is(.p-home,.p-resources) .price .use,:is(.p-home,.p-resources) .price .unit,:is(.p-home,.p-resources) .price .now{grid-column:1/-1}
+  :is(.p-home,.p-resources) .price .unit{font-size:14px;color:var(--text-2)}
+  .p-resources .price tr:has(+tr.cmdrow){border-bottom:0;padding-bottom:6px}
+  .p-resources .price tr.cmdrow{display:block;padding:0 0 18px}
+  .p-resources .price tr.cmdrow td:first-child{display:none}
+  .p-resources .three{grid-template-columns:1fr;gap:28px}
+  .p-resources #schools .line{grid-template-columns:1fr}
+}

@@ -1,0 +1,98 @@
+/* 自动研究 */
+.p-research .mod h2{font-size:39px;line-height:1.25;letter-spacing:.06em}
+.p-research .mod .go{align-items:center}
+
+/* 问题：空版里刻着问题，右边是输入框或“交给谁” */
+.p-research .ask{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0 clamp(48px,6vw,112px);align-items:center;padding:72px 0 96px}
+.p-research .slab .im{position:relative;display:block;aspect-ratio:1;overflow:hidden;container-type:inline-size;background:var(--paper)}
+.p-research .slab img{width:100%;height:100%;object-fit:cover}
+/* the pressed rectangle of plate XVIII sits at 12–86 % across, 13–67 % down: the question is written inside it, in ink, on paper in either theme */
+.p-research .slab .say{position:absolute;left:17%;right:18%;top:16%;height:48%;display:flex;align-items:center;font:300 7.6cqw/1.42 var(--font-display);letter-spacing:.04em;color:var(--ink);text-wrap:balance;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.p-research .slab .say.l{font-size:5.6cqw;line-height:1.5}
+.p-research .slab .say.xl{font-size:4.3cqw;line-height:1.55;letter-spacing:.02em}
+.p-research .slab figcaption{display:flex;align-items:baseline;gap:10px;margin-top:14px;font-size:15px;color:var(--text-2)}
+.p-research .slab figcaption .num{font-size:22px;color:var(--text)}
+.p-research .slab figcaption .yr{font-size:13px}
+.p-research .edit{margin-left:auto;border:0;background:none;padding:0 0 1px;border-bottom:1px solid var(--guide);font-size:14px;color:var(--text-2);cursor:pointer}
+.p-research .edit:hover{color:var(--text);border-color:currentColor}
+
+.p-research .pick form{display:flex;align-items:flex-end;gap:24px}
+.p-research .pick input{flex:1;min-width:0;border:0;border-bottom:1.5px solid var(--text);border-radius:0;background:none;padding:8px 0 10px;font:300 32px/1.4 var(--font-display);outline:none}
+.p-research .pick input::placeholder{color:var(--text-2);opacity:1}
+.p-research .eg{margin-top:44px;border-top:1px solid var(--rule)}
+.p-research .eg a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule);transition:color var(--t-1)}
+.p-research .eg span{font:400 19px/1.55 var(--font-display)}
+.p-research .eg i{font-style:normal;font-size:13px;color:var(--text-2);white-space:nowrap}
+.p-research .eg a:hover span{color:var(--text-2)}
+
+.p-research .hand{display:none}
+.p-research .ask[data-q] .pick{display:none}
+.p-research .ask[data-q] .hand{display:block}
+.p-research .hand .k{font-size:15px;color:var(--text-2)}
+.p-research .seg{display:flex;gap:36px;margin-top:10px;border-bottom:1px solid var(--rule)}
+.p-research .seg input{position:absolute;opacity:0;pointer-events:none}
+.p-research .seg label{padding:10px 0 12px;margin-bottom:-1px;border-bottom:1.5px solid transparent;font:400 20px/1.4 var(--font-display);color:var(--text-2);cursor:pointer;white-space:nowrap;transition:color var(--t-1)}
+.p-research .seg label:hover{color:var(--text)}
+.p-research .seg input:checked+label{color:var(--text);border-color:var(--text)}
+.p-research .seg input:focus-visible+label{outline:2px solid var(--focus);outline-offset:3px}
+.p-research .pane{display:none;margin-top:32px}
+.p-research .hand:has(#to-rc:checked) .p-rc,.p-research .hand:has(#to-me:checked) .p-me,.p-research .hand:has(#to-cloud:checked) .p-cloud{display:block}
+.p-research .steps{display:flex;flex-wrap:wrap;align-items:center;gap:12px 0;margin-bottom:22px}
+.p-research .steps li{display:flex;align-items:center}
+.p-research .steps li+li::before{content:"";width:40px;border-top:1px solid var(--guide);margin:0 14px}
+.p-research .steps span{font-size:15px;color:var(--text-2)}
+.p-research .p-me .copyline code{white-space:normal;font-size:15px;line-height:1.7;padding:14px 18px}
+.p-research .who{font-size:15px;color:var(--text-2);margin:14px 0 18px}
+.p-research .p-cloud .who{font:300 24px/1.55 var(--font-display);color:var(--text);margin:0 0 20px;max-width:22em}
+.p-research .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;font-size:15px}
+
+/* 工作台截图：罗马数字标在图上，图下对着念 */
+.p-research .desk figure{min-width:0}
+.p-research .desk .im{position:relative;display:block;background:var(--paper)}
+.p-research .desk .im img{width:100%;height:auto}
+.p-research .desk .key{font-style:normal}
+.p-research .keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px;margin-top:22px}
+.p-research .keys li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:baseline;font-size:15px;line-height:1.65}
+.p-research .keys .num{font-size:19px}
+
+/* 起步模板 */
+.p-research .tpl{width:100%;border-collapse:collapse;border-top:1.5px solid var(--text)}
+.p-research .tpl thead th{font:400 13px/1.5 var(--font-ui);color:var(--text-2);text-align:left;padding:12px 28px 10px 0;border-bottom:1px solid var(--rule)}
+.p-research .tpl tbody th{font:500 20px/1.5 var(--font-display);text-align:left;white-space:nowrap;padding-right:40px}
+.p-research .tpl tbody th,.p-research .tpl td{padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.p-research .tpl td{padding-right:32px;font-size:16px;line-height:1.7}
+.p-research .tpl td:last-child{padding-right:0;color:var(--text-2)}
+
+/* 首页画廊里的一块（teaser）：五态一排，下面一行交给谁 */
+:is(.p-home,.p-research) .rt-states figcaption b{font-size:16px}
+:is(.p-home,.p-research) .rt-states figcaption span{font-size:13px}
+:is(.p-home,.p-research) .rt-to{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;font-size:15px}
+:is(.p-home,.p-research) .rt-to>span:first-child{color:var(--text-2)}
+:is(.p-home,.p-research) .rt-to .sep{width:1px;height:14px;background:var(--rule);margin:0 8px}
+
+@media (max-width:1099px){
+  .p-research .mod h2{font-size:32px}
+  .p-research .ask{grid-template-columns:1fr;padding:32px 0 56px;gap:28px}
+  .p-research .pick form{flex-direction:column;align-items:stretch;gap:16px}
+  .p-research .pick input{font-size:24px}
+  .p-research .pick .btn{width:100%}
+  .p-research .eg{margin-top:28px}
+  .p-research .eg a{grid-template-columns:1fr;gap:2px}
+  .p-research .eg span{font-size:17px}
+  .p-research .seg{gap:22px}
+  .p-research .seg label{font-size:17px}
+  .p-research .steps{display:block}
+  .p-research .steps li{display:block}
+  .p-research .steps li+li{margin-top:12px}
+  .p-research .steps li+li::before{display:none}
+  .p-research .steps .btn{width:100%}
+  .p-research .p-cloud .who{font-size:20px}
+  .p-research .desk .key{width:22px;height:22px;font-size:14px}
+  .p-research .keys{grid-template-columns:1fr}
+  .p-research .tpl,.p-research .tpl tbody,.p-research .tpl tr,.p-research .tpl th,.p-research .tpl td{display:block}
+  .p-research .tpl thead{display:none}
+  .p-research .tpl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .p-research .tpl tbody th,.p-research .tpl td{padding:0;border:0}
+  .p-research .tpl td{margin-top:6px;font-size:15px}
+  :is(.p-home,.p-research) .rt-to .sep{display:none}
+}
