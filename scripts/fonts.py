@@ -1,4 +1,4 @@
-"""Cut the display fonts down to the characters the built site uses -> public/fonts/*.woff2 (and dist/fonts/ when dist exists).
+"""Cut the display fonts down to the characters the site's own pages use -> public/fonts/*.woff2 (and dist/fonts/ when dist exists).
 Run after `node build.mjs`, then build again (or run `npm run fonts`, which does both).
   FONTS=<folder with the source fonts> python3 scripts/fonts.py
 Source files (all SIL Open Font License 1.1, from github.com/google/fonts): NotoSerifSC[wght].ttf, CormorantGaramond[wght].ttf,
@@ -16,6 +16,8 @@ if not os.path.isdir(DIST):
 
 text = ''
 for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True) + glob.glob(os.path.join(DIST, '**', '*.txt'), recursive=True):
+    if os.path.exists(os.path.join(ROOT, 'public', os.path.relpath(f, DIST))):
+        continue   # pages copied from public/ (the manual, the galleries) bring their own fonts
     s = open(f, encoding='utf-8').read()
     s = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', s, flags=re.S)
     text += re.sub(r'<[^>]+>', ' ', s) + ' '.join(re.findall(r'(?:alt|aria-label|placeholder|title|content)="([^"]*)"', s))

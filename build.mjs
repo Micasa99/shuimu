@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 水木研智 portal: renders src/pages/*.mjs into a static site. No dependencies, Node 20 or later.
+// 水木研智 · 图版年表 brand site: renders src/pages/*.mjs into a static site, beside the folders in public/. No dependencies, Node 20 or later.
 //   node build.mjs                   the whole site into dist/
 //   node build.mjs --serve 4100      development: every page is rendered again when it is opened
 //   BASE=/shuimu/ node build.mjs     when the site does not sit at the root of its domain (a GitHub Pages project page)
@@ -19,14 +19,14 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 
 async function data() {
   const dir = join(ROOT, 'src/data'), out = {};
-  for (const f of (await readdir(dir)).filter((f) => f.endsWith('.json')).sort()) out[f.slice(0, -5)] = JSON.parse(await readFile(join(dir, f), 'utf8'));
+  for (const f of (await readdir(dir).catch(() => [])).filter((f) => f.endsWith(".json")).sort()) out[f.slice(0, -5)] = JSON.parse(await readFile(join(dir, f), 'utf8'));
   return out;
 }
 
 async function css() {
   const dir = join(ROOT, 'src/styles/pages');
   const parts = (await readdir(dir).catch(() => [])).filter((f) => f.endsWith('.css')).sort();
-  return [await readFile(join(ROOT, 'src/styles/base.css'), 'utf8'), ...await Promise.all(parts.map(async (f) => `\n/* ==== ${f} ==== */\n` + await readFile(join(dir, f), 'utf8')))].join('');
+  return [await readFile(join(ROOT, 'src/styles/bar.css'), 'utf8'), await readFile(join(ROOT, 'src/styles/base.css'), 'utf8'), ...await Promise.all(parts.map(async (f) => `\n/* ==== ${f} ==== */\n` + await readFile(join(dir, f), 'utf8')))].join('');
 }
 
 /** Render every page (or only the output at `only`) into dir. Returns the paths written. */
@@ -45,6 +45,7 @@ async function render(dir, only) {
     }
   }
   await writeFile(join(dir, 'site.css'), await css());
+  await writeFile(join(dir, 'site-bar.css'), await readFile(join(ROOT, 'src/styles/bar.css'), 'utf8'));   // the copied gallery pages load only this
   return written;
 }
 
@@ -70,10 +71,10 @@ if (arg('--out')) {                                                   // one pag
     if (isFile(join(ROOT, 'public', target))) return send(res, join(ROOT, 'public', target));
     const m = target.match(/^fonts\/(.+)\.woff2$/);
     if (m && FONTS && fontFile[m[1]]) return send(res, join(FONTS, fontFile[m[1]]));
-    if (target === 'site.css' || /\.(html|txt|md|json|xml)$/.test(target)) {
+    if (target === 'site.css' || target === 'site-bar.css' || /\.(html|txt|md|json|xml)$/.test(target)) {
       try {
         const out = execFileSync(process.execPath, [join(ROOT, 'build.mjs'), '--out', dev, '--only', target], { cwd: ROOT, encoding: 'utf8' });
-        if (out.includes(target) || target === 'site.css') return send(res, join(ROOT, dev, target));
+        if (out.includes(target) || target.startsWith('site')) return send(res, join(ROOT, dev, target));
       } catch (e) { res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(String(e.stderr || e.message)); }
     }
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('404 ' + target);
