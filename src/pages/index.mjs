@@ -21,7 +21,11 @@ function pic(p, cap = '', cls = '', alt = '') {
 const vid = (p, poster = '', cap = '', cls = '', controls = false) =>
   html`<figure class="${cls}"><video src="${url(p)}"${poster ? raw(` poster="${url(poster)}"`) : ''} ${raw(controls ? 'controls preload="metadata"' : 'autoplay muted loop playsinline preload="metadata"')}></video>${cap ? html`<figcaption>${cap}</figcaption>` : ''}</figure>`;
 const row = (figs, cls = '') => html`<div class="row n${figs.length} ${cls}">${figs}</div>`;
-const head = (label, title, text = '', cls = '') => html`<section class="hd ${cls}"><p class="lb">${label}</p><h2>${raw(title)}</h2>${text ? html`<div class="tx">${raw(text)}</div>` : ''}</section>`;
+const CH = [['idea', '主张', 'Idea'], ['proofs', '样张', 'Proofs'], ['mark', '标志', 'Mark'], ['plates', '图版', 'Plates'], ['colour', '色彩', 'Colour'],
+  ['type', '字体', 'Type'], ['print', '印刷', 'Print'], ['space', '空间', 'Space'], ['digital', '数字', 'Digital'], ['film', '影片', 'Film']];
+const two = (i) => String(i + 1).padStart(2, '0');
+/** A chapter, as in the Shoal manual: number, name and English on the left, the claim and its text on the right, then its pictures across the column. */
+const chapter = (i, title, text, content) => html`<section class="ch" id="${CH[i][0]}"><header class="ch-h"><p class="no"><span class="cd">${two(i)}</span>${CH[i][1]}<span class="caps">${CH[i][2]}</span></p><h2>${raw(title)}</h2>${text ? html`<div class="tx">${raw(text)}</div>` : ''}</header>${content}</section>`;
 
 const PRINT = () => [
   pic(P + 'box.jpg', '图版卡，一题一张，十八张一盒。盒盖烫铜。', 'full'),
@@ -45,7 +49,7 @@ const SPACE = () => [
 const DIGITAL = () => [
   pic(D + 'scene-laptop.jpg', '网页的样子：十七张图版按年代绕一圈，中间空着的第 XVIII 张是输入框。示意，网页前端另行设计。', 'full'),
   row([pic(D + 'scene-monitor.jpg', '一页研究结果，深色：每条结论写着和文献差多少，没算完的写“还没算”。'), pic(D + 'scene-phone-campus.jpg', '手机上。')], 'w21 even'),
-  row([vid(M + 'logo-animation.mp4', M + 'logo-animation.jpg', '标志动画：四张图版依次刻成，中间那张一直空着。'), vid(M + 'logo-animation-night.mp4', M + 'logo-animation-night.jpg', '深色。')], 'even'),
+  row([vid(M + 'logo-animation.mp4', M + 'logo-animation-end.jpg', '标志动画：四张图版依次刻成，中间那张一直空着。'), vid(M + 'logo-animation-night.mp4', M + 'logo-animation-night-end.jpg', '深色。')], 'even'),
   row([pic(D + 'social-xiaohongshu-1.jpg', '小红书：一张图版，一个问题。'), pic(D + 'social-xiaohongshu-2.jpg', ''), pic(D + 'social-xiaohongshu-3.jpg', '最后一张问你。')], 'even'),
   row([pic(D + 'scene-lecture.jpg', '组会上的幻灯片。'), pic(D + 'scene-home-screen.jpg', '手机桌面的“今日图版”。')], 'even'),
   row([pic(D + 'slide-1.jpg', '幻灯片模板，可编辑的 PPTX：封面。'), pic(D + 'slide-4.jpg', '正文。'), pic(D + 'slide-5.jpg', '数据。')], 'even'),
@@ -67,34 +71,37 @@ function body(ctx) {
     ['/print/', '印刷物料', '14 件，平面稿与实景'], ['/space/', '空间与活动', '12 件：校园、会场、长廊、周边'], ['/digital/', '数字', '网页示意、社交、幻灯片、动效、短片'], ['/docs/', '上下文', '水木研智、产品设计、品牌的来历、清单、做法、待定']];
   return html`
 <div class="hero"><video src="${url(F + 'plate-hero.mp4')}" poster="${url(F + 'plate-hero.jpg')}" autoplay muted loop playsinline></video>
-<div class="say"><h1>下一张图版，<br>是你的。</h1><p class="en">The next plate is yours.</p></div></div>
-${head('水木研智 · 图版年表', '每一次发现，最后都成了<br>一张编号的图版。', '<p>从 1092 年的水运仪象台、胡克的跳蚤，到 1919 年的日食、2019 年的黑洞。画法随时代在变：木刻、铜版、手彩、底片、计算成像。</p><p>水木研智接着往下排。正在做的问题，是刻到一半的样张；最后一张，总是空着。</p>')}
-<figure class="chron"><img src="${url(G + 'chronology/grid-9x2.jpg')}" alt="图版 I 到 XVIII" loading="lazy"><figcaption>图版 I 至 XIII 为历史原件；X：Dyson, Eddington &amp; Davidson / ESO，XIII：EHT Collaboration，均为 CC BY 4.0。XIV 至 XVII 为示意样张。</figcaption></figure>
-${head('半刻样张', '刻实的线，是验证过的。<br>虚线，还在做。', '<p>进度不用百分比，也不用对号。一张图版刻到哪里，问题就做到哪里，外行也看得懂还差多少。</p>', 'short')}
-<div class="pf">${proofs.map((p) => html`<figure><img src="${url(G + 'proofs/' + p.file)}" loading="lazy" alt="${p.zh}"><figcaption><span class="n">${p.n}</span>&ensp;${p.zh}<span class="fd">${field[p.name]}</span></figcaption></figure>`)}</div>
-<p class="cap pad">XIV、XV、XVII 是年表上刻到一半的样张；XVIII 往后示意发榜以后的赛题，那时空版顺延到 XXVIII。线都是算出来的，放多大都清楚。</p>
-<div class="five">${st.map(([t, d], i) => html`<figure><img src="${url(`${G}proofs/states/proof-street-${i + 1}.svg`)}" loading="lazy" alt="${t}"><figcaption><b>${t}</b>${d}</figcaption></figure>`)}</div>
-${head('标志', '四张图版，围着一张空的。', '<p>从左边逆时针数，每一张都是上一张的 0.8 宽，空着的那张因此偏向右上，正是下一张该在的位置。里面永远不放东西。</p>', 'short')}
-<div class="panel alt"><div class="mk">${svg(L + 'mark.svg')}</div><div><div class="szs">${sz('mark.svg', 96, '96')}${sz('mark.svg', 48, '48')}${sz('mark-small-24.svg', 24, '24')}${sz('mark-small.svg', 16, '16')}</div>
-<p class="cap" style="max-width:26em;margin-top:44px">24 px 以下换小标志：四块版之间的缝加宽，缩到浏览器标签那么小，缺口还看得见。</p></div></div>
-<div class="panel"><div class="lk"><div>${svg(L + 'lockup-horizontal.svg', 'width:min(34vw,580px);height:auto')}</div><div>${svg(L + 'lockup-bilingual.svg', 'width:min(30vw,500px);height:auto')}</div>
-<div>${svg(L + 'lockup-tsinghua.svg', 'width:min(36vw,620px);height:auto')}<p class="cap">只用于挑战赛物料。校名是官方题字图片，不重打，不改动。</p></div><div>${svg(L + 'lockup-vertical.svg', 'height:min(24vw,350px);width:auto')}</div></div></div>
-<div class="panel dark"><img class="play" src="${url(L + 'lockup-horizontal-reverse.svg')}" data-play="${url(L + 'lockup-animated-reverse.svg')}" alt="水木研智" style="width:min(42vw,760px);height:auto"></div>
-${head('图版', '编号，年份，名字。<br>每张图都这样署名。', '<p>罗马数字往后接着排，同一个号不给两样东西。赛题发布后占 XVIII 至 XXVII，空版顺延到 XXVIII。</p>', 'short')}
-<div class="one"><img src="${url(G + 'plates/plate-10.jpg')}" alt="${x.zh}" loading="lazy"><div class="c"><span class="n">X</span><span class="y">1919</span>
-<p class="t">日食：光线弯了</p><p class="m">戴森、爱丁顿、戴维森。玻璃底版。<br>Dyson, Eddington &amp; Davidson / ESO，CC BY 4.0</p></div></div>
-${head('色', '颜色按印刷的年代排。', '<p>墨、纸和银占九成。铜只出现在印刷和影像里，淡彩只铺在刻实的部分。</p>', 'short')}
-<div class="swatch">${sw.map(([h, c, w, n, r]) => html`<div style="${raw(`background:${h};color:${c};flex:${w} ${w} 0`)}"><span>${n}</span><code>${h}</code><span style="opacity:.78">${r}</span></div>`)}</div>
-${head('字', '宋体读名字，罗马数字记编号。')}
-<div class="ty"><dl><dt>标题、主张</dt><dd class="d1">科研一线还没攻下的问题</dd><dt>编号、英文</dt><dd class="d2">XIV&ensp;XV&ensp;XVI&ensp;XVII&ensp;XVIII</dd>
-<dt>正文</dt><dd class="d3">征榜面向全校师生：把用过 AI 工具仍没有解决的科研问题写下来，说明已经试过什么、期望做到什么、怎样算做到。</dd><dt>年份、数据</dt><dd class="d4">1092&nbsp;&nbsp; 1543&nbsp;&nbsp; 1665&nbsp;&nbsp; 1919&nbsp;&nbsp; 2026&nbsp;&nbsp; 4b2e81f</dd></dl></div>
-${head('印刷物料', '每一件印刷品，<br>都是一张图版。', '<p>名片有编号，证书也有编号。一道题从半刻到刻成，发下去的证书就印着它最后那一版。</p>')}${PRINT()}
-${head('空间与活动', '走廊里挂着已经发生的，<br>最后一框空着。', '<p>挑战赛只用一张月面：征榜时是引线，发榜时刻到一半，开榜时刻成。刻成的铜版发给获奖的队伍，印出来的那张挂上走廊。</p>')}${SPACE()}
-${head('数字', '屏幕上，<br>年表在前，空版在后。', '<p>网页、社交、幻灯片和动效里的品牌长什么样。网页只是示意：水木研智的门户前端以后另行设计。</p>')}${DIGITAL()}
-${head('影片', '从一刀，到一面空墙。', '<p>二十九秒，有声。铜版上的一刀、十八张图版、刻成的月亮，最后退回到那张空版。</p>')}${vid(F + 'plate-film.mp4', F + 'plate-film.jpg', '', 'full', true)}
-<section class="hd short"><p class="lb">全部文件</p></section>
+<div class="in say"><div><h1>下一张图版，<br>是你的。</h1><p class="en">The next plate is yours.</p></div></div></div>
+<div class="in">
+<nav class="chx">${CH.map(([id, zh, en], i) => html`<a href="#${id}"><span class="cd">${two(i)}</span><b>${zh}</b><span class="caps">${en}</span></a>`)}</nav>
+${chapter(0, '每一次发现，最后都成了<br>一张编号的图版。', '<p>从 1092 年的水运仪象台、胡克的跳蚤，到 1919 年的日食、2019 年的黑洞。画法随时代在变：木刻、铜版、手彩、底片、计算成像。</p><p>水木研智接着往下排。正在做的问题，是刻到一半的样张；最后一张，总是空着。</p>',
+  html`<figure class="full"><img src="${url(G + 'chronology/grid-9x2.jpg')}" alt="图版 I 到 XVIII" loading="lazy"><figcaption>图版 I 至 XIII 为历史原件；X：Dyson, Eddington &amp; Davidson / ESO，XIII：EHT Collaboration，均为 CC BY 4.0。XIV 至 XVII 为示意样张。</figcaption></figure>`)}
+${chapter(1, '刻实的线，是验证过的。<br>虚线，还在做。', '<p>进度不用百分比，也不用对号。一张图版刻到哪里，问题就做到哪里，外行也看得懂还差多少。</p>',
+  html`<div class="pf">${proofs.map((p) => html`<figure><img src="${url(G + 'proofs/' + p.file)}" loading="lazy" alt="${p.zh}"><figcaption><span class="n">${p.n}</span>&ensp;${p.zh}<span class="fd">${field[p.name]}</span></figcaption></figure>`)}</div>
+<p class="cap">XIV、XV、XVII 是年表上刻到一半的样张；XVIII 往后示意发榜以后的赛题，那时空版顺延到 XXVIII。线都是算出来的，放多大都清楚。</p>
+<div class="five">${st.map(([t, d], i) => html`<figure><img src="${url(`${G}proofs/states/proof-street-${i + 1}.svg`)}" loading="lazy" alt="${t}"><figcaption><b>${t}</b>${d}</figcaption></figure>`)}</div>`)}
+${chapter(2, '四张图版，围着一张空的。', '<p>从左边逆时针数，每一张都是上一张的 0.8 宽，空着的那张因此偏向右上，正是下一张该在的位置。里面永远不放东西。</p>',
+  html`<div class="panel alt"><div class="mk">${svg(L + 'mark.svg')}</div><div><div class="szs">${sz('mark.svg', 96, '96')}${sz('mark.svg', 48, '48')}${sz('mark-small-24.svg', 24, '24')}${sz('mark-small.svg', 16, '16')}</div>
+<p class="cap" style="max-width:26em;margin-top:40px">24 px 以下换小标志：四块版之间的缝加宽，缩到浏览器标签那么小，缺口还看得见。</p></div></div>
+<div class="panel"><div class="lk"><div>${svg(L + 'lockup-horizontal.svg', 'width:440px;max-width:100%;height:auto')}</div><div>${svg(L + 'lockup-bilingual.svg', 'width:380px;max-width:100%;height:auto')}</div>
+<div>${svg(L + 'lockup-tsinghua.svg', 'width:470px;max-width:100%;height:auto')}<p class="cap">只用于挑战赛物料。校名是官方题字图片，不重打，不改动。</p></div><div>${svg(L + 'lockup-vertical.svg', 'height:260px;width:auto')}</div></div></div>
+<div class="panel dark"><img class="play" src="${url(L + 'lockup-horizontal-reverse.svg')}" data-play="${url(L + 'lockup-animated-reverse.svg')}" alt="水木研智" style="width:560px;max-width:100%;height:auto"></div>`)}
+${chapter(3, '编号，年份，名字。<br>每张图都这样署名。', '<p>罗马数字往后接着排，同一个号不给两样东西。赛题发布后占 XVIII 至 XXVII，空版顺延到 XXVIII。</p>',
+  html`<div class="one"><img src="${url(G + 'plates/plate-10.jpg')}" alt="${x.zh}" loading="lazy"><div class="c"><span class="n">X</span><span class="y">1919</span>
+<p class="t">日食：光线弯了</p><p class="m">戴森、爱丁顿、戴维森。玻璃底版。<br>Dyson, Eddington &amp; Davidson / ESO，CC BY 4.0</p></div></div>`)}
+${chapter(4, '颜色按印刷的年代排。', '<p>墨、纸和银占九成。铜只出现在印刷和影像里，淡彩只铺在刻实的部分。</p>',
+  html`<div class="swatch">${sw.map(([h, c, w, n, r]) => html`<div style="${raw(`background:${h};color:${c};flex:${w} ${w} 0`)}"><span>${n}</span><code>${h}</code><span style="opacity:.78">${r}</span></div>`)}</div>`)}
+${chapter(5, '宋体读名字，罗马数字记编号。', '',
+  html`<div class="ty"><dl><dt>标题、主张</dt><dd class="d1">科研一线还没攻下的问题</dd><dt>编号、英文</dt><dd class="d2">XIV&ensp;XV&ensp;XVI&ensp;XVII&ensp;XVIII</dd>
+<dt>正文</dt><dd class="d3">征榜面向全校师生：把用过 AI 工具仍没有解决的科研问题写下来，说明已经试过什么、期望做到什么、怎样算做到。</dd><dt>年份、数据</dt><dd class="d4">1092&nbsp;&nbsp; 1543&nbsp;&nbsp; 1665&nbsp;&nbsp; 1919&nbsp;&nbsp; 2026&nbsp;&nbsp; 4b2e81f</dd></dl></div>`)}
+${chapter(6, '每一件印刷品，<br>都是一张图版。', '<p>名片有编号，证书也有编号。一道题从半刻到刻成，发下去的证书就印着它最后那一版。</p>', PRINT())}
+${chapter(7, '走廊里挂着已经发生的，<br>最后一框空着。', '<p>挑战赛只用一张月面：征榜时是引线，发榜时刻到一半，开榜时刻成。刻成的铜版发给获奖的队伍，印出来的那张挂上走廊。</p>', SPACE())}
+${chapter(8, '屏幕上，<br>年表在前，空版在后。', '<p>网页、社交、幻灯片和动效里的品牌长什么样。网页只是示意：水木研智的门户前端以后另行设计。</p>', DIGITAL())}
+${chapter(9, '从一刀，到一面空墙。', '<p>二十九秒，有声。铜版上的一刀、十八张图版、刻成的月亮，最后退回到那张空版。</p>', vid(F + 'plate-film.mp4', F + 'plate-film.jpg', '', 'full', true))}
+<section class="ch" id="files"><header class="ch-h"><p class="no">全部文件<span class="caps">Files</span></p></header>
 <div class="files">${files.map(([h, t, d]) => html`<a href="${url(h)}"><b>${t}</b><span>${d}</span></a>`)}</div>
-<div class="note"><p>实景照片由 Codex 生成不带文字的空白场景，再用代码把设计稿精确贴入；刻版影像由 Seedance 生成；样张的线和月面由代码算出。赛事阶段、时间与奖项取自征求意见稿，示意，以正式通知为准。清华大学校名为官方题字图片，未使用校徽。做法和出处见<a href="${url('/docs/making/')}">上下文</a>。</p></div>`;
+<p class="note">实景照片由 Codex 生成不带文字的空白场景，再用代码把设计稿精确贴入；刻版影像由 Seedance 生成；样张的线和月面由代码算出。赛事阶段、时间与奖项取自征求意见稿，示意，以正式通知为准。清华大学校名为官方题字图片，未使用校徽。做法和出处见<a href="${url('/docs/making/')}">上下文</a>。</p></section>
+</div>`;
 }
 
 const SCRIPT = `<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;

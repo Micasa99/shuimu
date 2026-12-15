@@ -1,0 +1,16 @@
+/* Written by scripts/columns.py: above 1360 px the page stops growing and stays centred. */
+.sb-col{max-width:1360px;margin:0 auto}
+@media screen and (min-width:1361px){
+:root{--ink:#1F1D1A;--s1:#5F5B54;--s2:#ABA59A;--s3:#D6D0C4;--paper:#F4F1EA;--mount:#E3DED2;--m:clamp(20px,90.7px,128px)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:clamp(64px,108.8px,132px)}
+h1{font:300 clamp(48px,111.5px,148px)/1.18 NS;letter-spacing:.03em;margin-left:-.04em}
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 64px;max-width:1180px;margin-top:clamp(40px,68.0px,80px);font-size:17px;line-height:1.95}
+section{padding:0 0 clamp(88px,136.0px,168px)}
+.txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,81.6px,112px);padding:clamp(40px,68.0px,76px) var(--m) clamp(36px,54.4px,60px)}
+h2{font:300 clamp(30px,47.6px,56px)/1.28 NS;letter-spacing:.03em}
+.why{font:400 clamp(17px,17.7px,21px)/1.95 NS}
+.pair{display:grid;gap:clamp(12px,21.8px,28px);padding:clamp(12px,21.8px,28px) var(--m) 0;align-items:start}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(32px,81.6px,112px);padding:0 var(--m);align-items:center}
+.mount{background:var(--mount);padding:clamp(36px,59.8px,72px) var(--m) clamp(30px,49.0px,56px)}
+.row{display:flex;align-items:flex-end;margin-bottom:clamp(26px,40.8px,48px)}
+}

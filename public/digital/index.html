@@ -35,7 +35,7 @@ body{overflow-x:hidden}
 .src h2{font-size:30px}.src li{font-size:15px;line-height:1.8;padding:12px 0;border-bottom:1px solid var(--rule)}
 .tall{max-width:520px}
 @media(max-width:1000px){.gh,.tx,.plan,.src{grid-template-columns:1fr}.r3,.sb{grid-template-columns:1fr}.r2{grid-template-columns:1fr}.r6{grid-template-columns:repeat(3,1fr)}.g{width:calc(100% - 40px)}}
-</style><link rel="stylesheet" href="../site-bar.css"></head><body><div class="sb"><a class="sb-h" href="../">水木研智 · 图版年表</a><nav><a href="../manual/">品牌手册</a><a href="../kit/">素材库</a><a href="../print/">印刷</a><a href="../space/">空间与活动</a><a href="../digital/">数字</a><a href="../docs/">上下文</a></nav></div><header class="g gh"><a class="lk" href="site/index.html"><img class="on-light" src="site/brand/logo/lockup-horizontal.svg" alt="水木研智" ><img class="on-dark" src="site/brand/logo/lockup-horizontal-reverse.svg" alt="" ></a>
+</style><link rel="stylesheet" href="column.css"><link rel="stylesheet" href="../site-bar.css"></head><body><div class="sb"><a class="sb-h" href="../">水木研智 · 图版年表</a><nav><a href="../manual/">品牌手册</a><a href="../kit/">素材库</a><a href="../print/">印刷</a><a href="../space/">空间与活动</a><a href="../digital/">数字</a><a href="../docs/">上下文</a></nav></div><div class="sb-col"><header class="g gh"><a class="lk" href="site/index.html"><img class="on-light" src="site/brand/logo/lockup-horizontal.svg" alt="水木研智" ><img class="on-dark" src="site/brand/logo/lockup-horizontal-reverse.svg" alt="" ></a>
 <div><h1>从一句话的问题开始</h1><p>水木研智自己的数字形象：网站、手机、社交、幻灯片和动画。五个页面是能打开、能点的网页，不是画出来的图。</p></div>
 <nav class="go"><a href="site/index.html">门户首页</a><a href="site/challenge.html">挑战赛主页</a><a href="site/problem.html">赛题页</a><a href="site/result.html">成果页</a><a href="site/login.html">登录页</a></nav></header>
 <main>
@@ -62,4 +62,4 @@ body{overflow-x:hidden}
 <section class="src g"><h2>来源与说明</h2><ul><li>图版 I–XIII 为历史原件；X：Dyson, Eddington & Davidson / ESO，XIII：EHT Collaboration，均为 CC BY 4.0；XIV–XVII 为示意。</li><li>赛题、人名、队伍数和问答为示意。赛事日期与奖项示意，以正式通知为准。</li><li>成果页、数据页的数字由格子玻尔兹曼程序实际算出：起振雷诺数 44.2，Re = 100 时斯特劳哈尔数 0.169。程序和数据：<a class="link" href="site/data/flow.py">flow.py</a>　<a class="link" href="site/data/flow.json">flow.json</a></li><li>设备与课堂的照片由 Codex 生成空白场景，屏幕里的画面是上面这些网页和文件的原样，用代码贴入。</li><li>素材库版本：v1.3</li></ul></section></main>
 <script>/* a logo film plays once when it comes into view, and again when clicked */
 [].forEach.call(document.querySelectorAll('video.once'),function(v){v.style.cursor='pointer';v.onclick=function(){v.currentTime=0;v.play()}
-new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();v.play()}},{threshold:.6}).observe(v)})</script></body></html>
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();v.play()}},{threshold:.6}).observe(v)})</script></div></body></html>

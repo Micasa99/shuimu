@@ -17,7 +17,7 @@
 | [`public/film/`](public/film/) | 影片《图版年表》29 秒，开场和长廊的循环 |
 | `src/` | 站点自己的页面：总览、素材库、上下文（`src/pages/*.mjs`），样式（`src/styles/`） |
 
-`public/` 下的手册和三个物料文件夹是成品页面，原样放着；站点只给它们加了顶栏（`site-bar.css`）。
+`public/` 下的手册和三个物料文件夹是成品页面，原样放着；站点给它们加了顶栏（`site-bar.css`），宽屏上和站点自己的页面一样收进居中的一栏，约 1180 px（手册的 `manual/column.css` 是手写的，打印和 PDF 不受影响；三个物料页的 `column.css` 由 `scripts/columns.py` 生成）。
 
 ## 看和改
 
