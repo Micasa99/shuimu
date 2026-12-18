@@ -2,7 +2,7 @@
   "name": "shuimu",
   "private": true,
   "type": "module",
-  "description": "水木研智 · 图版年表：品牌手册、素材库、物料与上下文",
+  "description": "水木研智 · 清华大学科学智能平台门户、挑战赛征题与图版年表",
   "scripts": {
     "dev": "node build.mjs --serve 4100",
     "build": "node build.mjs",
@@ -12,7 +12,9 @@
     "fonts:ui": "python3 scripts/ui-fonts.py",
     "test:submission": "npm --prefix submission test",
     "test:editor": "node submission/journey.mjs",
-    "test:offline": "npm run offline && node test/offline.mjs"
+    "test:offline": "npm run offline && node test/offline.mjs",
+    "preview": "node build.mjs --preview 4100",
+    "test:portal": "npm run build && node test/portal.mjs"
   },
   "engines": {
     "node": ">=20"

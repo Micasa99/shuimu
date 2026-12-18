@@ -9,5 +9,5 @@
 .sb nav a{position:relative;padding:15px 0;white-space:nowrap;color:#5F5B54}
 .sb nav a:hover,.sb nav a[aria-current]{color:#1F1D1A}
 .sb nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:10px;border-top:1.5px solid #1F1D1A}
-@media (max-width:720px){.sb{gap:16px;padding:0 16px}.sb nav{gap:16px;margin-left:0}.sb .sb-h{display:none}}
+@media (max-width:720px){.sb{gap:16px;padding:0 16px}.sb nav{gap:16px;margin-left:0}.sb .sb-h{font-size:13px}}
 @media print{.sb{display:none}}

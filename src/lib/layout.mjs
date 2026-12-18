@@ -6,7 +6,7 @@ import { url, NAME, BRAND, DESC, REPO, NAV } from './site.mjs';
 const FACES = [['Noto Serif SC', 300, 'serif-300'], ['Noto Serif SC', 400, 'serif-400'], ['Cormorant Garamond', 600, 'latin-600'], ['Google Sans Code', 400, 'code-400']];
 const faces = () => FACES.map(([f, w, file]) => `@font-face{font-family:"${f}";font-weight:${w};font-display:swap;src:url("${url(`/fonts/${file}.woff2`)}")}`).join('');
 
-export const bar = (active) => html`<div class="sb"><a class="sb-h" href="${url('/')}">${NAME} · ${BRAND}</a><nav>${NAV.map((n) => html`<a href="${url(n.path)}"${active === n.id ? raw(' aria-current="page"') : ''}>${n.name}</a>`)}</nav></div>`;
+export const bar = (active) => html`<div class="sb"><a class="sb-h" href="${url('/')}">${NAME}</a><nav>${NAV.map((n) => html`<a href="${url(n.path)}"${active === n.id ? raw(' aria-current="page"') : ''}>${n.name}</a>`)}</nav></div>`;
 
 const foot = () => html`<footer class="ft"><div class="wrap"><span>${NAME} · ${DESC}</span><span>图版 I 至 XIII 为历史原件，X 与 XIII 为 CC BY 4.0，其余为公有领域；XIV 至 XVII 为示意样张。<a href="${url('/docs/provenance/')}">出处与许可</a> · <a href="${REPO}">仓库</a></span></div></footer>`;
 

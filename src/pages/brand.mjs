@@ -47,7 +47,7 @@ const SPACE = () => [
   row([pic(S + 'tote-tshirt.jpg', '帆布袋与 T 恤。'), pic(S + 'mug-pins.jpg', '马克杯与徽章。'), pic(S + 'box.jpg', '奖牌盒，烫铜。')], 'even'),
 ];
 const DIGITAL = () => [
-  pic(D + 'scene-laptop.jpg', '网页的样子：十七张图版按年代绕一圈，中间空着的第 XVIII 张是输入框。示意，网页前端另行设计。', 'full'),
+  pic(D + 'scene-laptop.jpg', '网页的样子：十七张图版按年代绕一圈，中间空着的第 XVIII 张是输入框。早期网页示意。', 'full'),
   row([pic(D + 'scene-monitor.jpg', '一页研究结果，深色：每条结论写着和文献差多少，没算完的写“还没算”。'), pic(D + 'scene-phone-campus.jpg', '手机上。')], 'w21 even'),
   row([vid(M + 'logo-animation.mp4', M + 'logo-animation-end.jpg', '标志动画：四张图版依次刻成，中间那张一直空着。'), vid(M + 'logo-animation-night.mp4', M + 'logo-animation-night-end.jpg', '深色。')], 'even'),
   row([pic(D + 'social-xiaohongshu-1.jpg', '小红书：一张图版，一个问题。'), pic(D + 'social-xiaohongshu-2.jpg', ''), pic(D + 'social-xiaohongshu-3.jpg', '最后一张征集问题。')], 'even'),
@@ -96,7 +96,7 @@ ${chapter(5, '宋体读名字，罗马数字记编号。', '',
 <dt>正文</dt><dd class="d3">征榜面向全校师生：把用过 AI 工具仍没有解决的科研问题写下来，说明已经试过什么、期望做到什么、怎样算做到。</dd><dt>年份、数据</dt><dd class="d4">1092&nbsp;&nbsp; 1543&nbsp;&nbsp; 1665&nbsp;&nbsp; 1919&nbsp;&nbsp; 2026&nbsp;&nbsp; 4b2e81f</dd></dl></div>`)}
 ${chapter(6, '每一件印刷品，<br>都是一张图版。', '<p>名片有编号，证书也有编号。一道题从半刻到刻成，发下去的证书就印着它最后那一版。</p>', PRINT())}
 ${chapter(7, '走廊里挂着已经发生的，<br>最后一框空着。', '<p>挑战赛只用一张月面：征榜时是引线，发榜时刻到一半，开榜时刻成。刻成的铜版发给获奖的队伍，印出来的那张挂上走廊。</p>', SPACE())}
-${chapter(8, '屏幕上，<br>年表在前，空版在后。', '<p>网页、社交、幻灯片和动效里的品牌长什么样。网页只是示意：水木研智的门户前端以后另行设计。</p>', DIGITAL())}
+${chapter(8, '屏幕上，<br>年表在前，空版在后。', '<p>网页、社交、幻灯片和动效里的品牌长什么样。这里保留品牌设计阶段的网页示意。</p>', DIGITAL())}
 ${chapter(9, '从一刀，到一面空墙。', '<p>二十九秒，有声。铜版上的一刀、十八张图版、刻成的月亮，最后退回到那张空版。</p>', vid(F + 'plate-film.mp4', F + 'plate-film.jpg', '', 'full', true))}
 <section class="ch" id="files"><header class="ch-h"><p class="no">全部文件<span class="caps">Files</span></p></header>
 <div class="files">${files.map(([h, t, d]) => html`<a href="${url(h)}"><b>${t}</b><span>${d}</span></a>`)}</div>
@@ -111,5 +111,5 @@ var once=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIn
 if(!rm)document.querySelectorAll('img[data-play]').forEach(function(i){i.style.visibility='hidden';once.observe(i)})})()</script>`;
 
 export function pages(ctx) {
-  return [{ path: 'index.html', body: page(ctx, { cls: 'p-overview', main: html`${body(ctx)}${raw(SCRIPT)}` }) }];
+  return [{ path: 'brand/index.html', body: page(ctx, { active: 'brand', cls: 'p-overview', main: html`${body(ctx)}${raw(SCRIPT)}` }) }];
 }

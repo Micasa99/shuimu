@@ -10,6 +10,7 @@ export const REPO = 'https://github.com/Micasa99/shuimu';
 
 /** The sections of the site, in the bar's order. Folders under public/ are pages made by the brand's lanes, copied as they are. */
 export const NAV = [
+  { id: 'brand', name: '品牌总览', path: '/brand/' },
   { id: 'manual', name: '品牌手册', path: '/manual/' },
   { id: 'kit', name: '素材库', path: '/kit/' },
   { id: 'print', name: '印刷', path: '/print/' },

@@ -1,22 +1,18 @@
 #!/usr/bin/env node
-// 水木研智 · 图版年表 brand site: renders src/pages/*.mjs into a static site, beside the folders in public/. No dependencies, Node 20 or later.
+// 水木研智 · campus portal and brand site: renders src/pages/*.mjs into a static site, beside the folders in public/. No dependencies, Node 20 or later.
 //   node build.mjs                   the whole site into dist/
 //   node build.mjs --serve 4100      development: every page is rendered again when it is opened
 //   BASE=/shuimu/ node build.mjs     when the site does not sit at the root of its domain (a GitHub Pages project page)
 // A page module exports pages(ctx) → [{ path: 'problems/index.html', body }] (or a promise of it). ctx.data holds every src/data/*.json by name.
 import { readdir, readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
-import { existsSync, statSync, createReadStream } from 'node:fs';
-import { createServer } from 'node:http';
+import { siteServer } from './scripts/serve.mjs';
+import { BASE } from './src/lib/site.mjs';
 import { execFileSync } from 'node:child_process';
-import { join, extname, dirname, normalize } from 'node:path';
+import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
-  '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.mp4': 'video/mp4', '.xml': 'application/xml' };
-
 async function data() {
   const dir = join(ROOT, 'src/data'), out = {};
   for (const f of (await readdir(dir).catch(() => [])).filter((f) => f.endsWith(".json")).sort()) out[f.slice(0, -5)] = JSON.parse(await readFile(join(dir, f), 'utf8'));
@@ -49,8 +45,10 @@ async function render(dir, only) {
   return written;
 }
 
-const port = arg('--serve');
+const preview = arg('--preview');
+const port = preview || arg('--serve');
 if (arg('--out')) {                                                   // one page, for the development server (a fresh process each time)
+  await mkdir(join(ROOT, arg('--out')), { recursive: true });
   const w = await render(join(ROOT, arg('--out')), arg('--only'));
   process.stdout.write(w.join('\n'));
 } else if (!port) {                                                   // the whole site
@@ -58,25 +56,19 @@ if (arg('--out')) {                                                   // one pag
   await rm(out, { recursive: true, force: true });
   await cp(join(ROOT, 'public'), out, { recursive: true });
   const w = await render(out);
-  console.log(`dist/: ${w.length} pages and site.css${process.env.BASE ? `, base ${process.env.BASE}` : ''}`);
+  console.log(`dist/: portal, editor and ${w.length} generated brand pages${process.env.BASE ? `, base ${process.env.BASE}` : ''}`);
 } else {                                                              // development
   const dev = join('.dev', port), FONTS = process.env.FONTS;
   const fontFile = { 'serif-300': 'NotoSerifSC[wght].ttf', 'serif-400': 'NotoSerifSC[wght].ttf', 'latin-600': 'CormorantGaramond[wght].ttf', 'code-400': 'GoogleSansCode-400.ttf' };
-  const send = (res, file) => { res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }); createReadStream(file).pipe(res); };
-  const isFile = (f) => existsSync(f) && statSync(f).isFile();
-  createServer((req, res) => {
-    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    p = normalize(p).replace(/^(\.\.[/\\])+/, '').replace(/^\//, '');
-    const target = !p || p.endsWith('/') ? p + 'index.html' : extname(p) ? p : p + '/index.html';
-    if (isFile(join(ROOT, 'public', target))) return send(res, join(ROOT, 'public', target));
+  function generate(target) {
     const m = target.match(/^fonts\/(.+)\.woff2$/);
-    if (m && FONTS && fontFile[m[1]]) return send(res, join(FONTS, fontFile[m[1]]));
-    if (target === 'site.css' || target === 'site-bar.css' || /\.(html|txt|md|json|xml)$/.test(target)) {
-      try {
-        const out = execFileSync(process.execPath, [join(ROOT, 'build.mjs'), '--out', dev, '--only', target], { cwd: ROOT, encoding: 'utf8' });
-        if (out.includes(target) || target.startsWith('site')) return send(res, join(ROOT, dev, target));
-      } catch (e) { res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(String(e.stderr || e.message)); }
+    if (m && FONTS && Object.hasOwn(fontFile, m[1])) return join(FONTS, fontFile[m[1]]);
+    const style = target === 'site.css' || target === 'site-bar.css';
+    if (style || /\.(html|txt|md|json|xml)$/.test(target)) {
+      const out = execFileSync(process.execPath, [join(ROOT, 'build.mjs'), '--out', dev, '--only', target], { cwd: ROOT, encoding: 'utf8' });
+      if (style || out.split('\n').includes(target)) return join(ROOT, dev, target);
     }
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('404 ' + target);
-  }).listen(+port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}/  (fonts: ${FONTS || 'set FONTS=<folder with the source fonts> to see them before scripts/fonts.py'})`));
+  }
+  const server = siteServer(join(ROOT, preview ? 'dist' : 'public'), BASE, preview ? undefined : generate);
+  server.listen(+port, '127.0.0.1', () => console.log(`http://127.0.0.1:${server.address().port}${BASE}`));
 }
