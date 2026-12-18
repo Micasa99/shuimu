@@ -1,0 +1,5 @@
+/* Cut from the brand fonts for the campus portal and problem editor. */
+@font-face{font-family:"Noto Serif SC";src:url(./ui-serif.woff2) format("woff2");font-weight:300 500;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url(./ui-sans.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Google Sans Code";src:url(./code-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(./latin-600.woff2) format("woff2");font-weight:600;font-display:swap}

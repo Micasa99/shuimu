@@ -1,0 +1,272 @@
+/* 共用原文、月版和纸张。仅在 index.html 指定的窄屏或手机横屏下加载。 */
+:root{
+  --pad:clamp(19px,5.65vw,32px);
+  --edge:max(var(--pad),env(safe-area-inset-left),env(safe-area-inset-right));
+  --safe:env(safe-area-inset-bottom,0px);
+  --bottom:calc(77px + var(--safe));
+  --sheet:min(100% - 2 * var(--edge),550px);
+  -webkit-text-size-adjust:100%;
+  scroll-padding:62px 0 calc(22px + var(--safe));
+}
+.phoneOnly{display:inline-flex}
+button,a.primary,.try,.filepick label,summary{min-width:44px;min-height:44px;touch-action:manipulation}
+button,.try,.filepick label,summary{-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled),.try:active,.filepick label:active{opacity:.68}
+button:focus-visible,a:focus-visible,select:focus-visible{outline-offset:1px}
+button,.primary{font-size:15px}
+.primary{gap:16px;padding-inline:19px;min-height:49px;border-radius:3px}
+.mast{height:calc(63px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.identity span{display:none}
+.identity img{height:clamp(15px,4.65vw,22px)}
+.mast nav{gap:0;font-size:13px}
+.mast:has(#account[hidden]) #theme{justify-content:end}
+.mast button{min-height:44px;gap:5px;font-size:13px}
+.mast [data-action=guide]{padding:0 4px}
+.mast:has(#account:not([hidden])) [data-action=guide]{font-size:0;gap:0}
+.mast:has(#account:not([hidden])) .identity img{height:clamp(14px,4.15vw,21px)}
+.mast svg,#theme svg{width:20px;height:20px}
+.mast:has(#account:not([hidden])) nav{margin-right:0}
+#account{padding:0;min-height:44px;max-width:min(19vw,95px);gap:3px;border:0}
+#account svg{width:13px}
+main{justify-content:flex-start;flex:1;margin:0 auto}
+.spread{display:block;padding:30px 0;min-width:0}
+.kicker{gap:11px;font-size:14px}
+.kicker i{width:26px}
+.kicker span{font-size:11px}
+footer,body[data-page=login] footer{display:grid;justify-content:start;gap:2px;padding:17px 0 calc(20px + var(--safe));font-size:11px;border-top:1px solid var(--rule)}
+/* 邀请函。示例就印在空版后露出的那张纸上。 */
+body[data-page=login] .spread{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;flex:0 0 auto;padding:clamp(18px,3.7svh,42px) 0 clamp(22px,4svh,42px)}
+#login{display:contents}
+.edition{font-size:clamp(12px,3.33vw,15px);letter-spacing:.025em}
+.edition,.edition span{gap:clamp(7px,2.3vw,13px)}
+.edition span{font-size:clamp(18px,5vw,23px)}
+.edition span:after{width:clamp(17px,6vw,30px)}
+#invitation{margin:clamp(13px,1.9svh,24px) 0 0 -.045em;font-size:clamp(34px,10.65vw,56px);line-height:1.29;letter-spacing:.028em}
+#login .lede{font:400 clamp(15px,4.03vw,18px)/1.8 var(--font-display);margin-top:clamp(10px,1.75svh,20px);text-wrap:pretty;color:var(--text-2);max-width:none}
+#login .wideCopy{display:none}
+body[data-page=login] aside{order:1;display:grid;place-items:center;position:relative;margin:clamp(21px,4.6svh,54px) 0 clamp(25px,4.9svh,56px)}
+body[data-page=login] .mount{width:min(46vw,21svh,218px);margin-right:0;transform:translateX(33%)}
+body[data-page=login] .paper-card{transform:rotate(8deg)}
+body[data-page=login] .proof{transform:translate(-64%,-1%) rotate(-10deg);pointer-events:auto}
+body[data-page=login] .proof:after{inset:72% 6.4% auto}
+body[data-page=login] .proof:before{top:4.6%}
+.proof .phoneOnly{display:none}
+body[data-page=login] .proof button{display:flex;position:absolute;inset:0 0 0 0;justify-content:start;align-items:end;
+  padding:0 0 9% 7%;font-size:clamp(10px,1.45svh,14px);color:var(--purple);gap:3px}
+.proof button svg{width:1em;height:1em}
+body[data-page=login] .plate-title{font-size:6cqw}
+body[data-page=login] .cap small, body[data-page=login] .signature{font-size:4.5cqw}
+body[data-page=login] .mount:has(button:is(:active,:focus-visible)) .proof{transform:translate(-69%,-3%) rotate(-12deg)}
+body[data-page=login] .mount:has(button:is(:active,:focus-visible)) .paper-card{transform:rotate(10deg) translateX(3%)}
+body[data-page=login] .spread:has(.entry :is(:active,:focus-visible)) .paper-card{transform:rotate(4deg)}
+.period{order:2;justify-content:center;gap:7px;margin:0;font-size:12px;letter-spacing:.04em}
+.period time{font-size:12px;letter-spacing:.025em}
+#login .entry{order:3;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:clamp(12px,1.9svh,22px)}
+#login .primary{width:100%;min-height:52px;font-size:16px;letter-spacing:.06em;position:relative;padding:0 32px}
+#signIn svg{position:absolute;right:19px}
+#login .try{justify-self:center;border:0;display:inline-flex;justify-content:center;align-items:center;padding-inline:14px;font-size:14px;color:var(--tone)}
+#loginHint{order:4;margin:0;text-align:center}
+#loginHint{font-size:12px;text-wrap:balance}
+.contents{display:block;padding:0 0 10px}
+.contents li{gap:15px;padding:21px 0}
+.contents h2{font-size:19px}
+.contents p{margin-top:5px;font-size:14px}
+.contents span{font-size:22px}
+/* 署名。每项保留可见的标签，错误紧挨着当前输入。 */
+body[data-page=profile] .spread{position:relative;padding:clamp(24px,4.8svh,48px) 0 22px}
+#profile h1,#done h1{font:400 clamp(28px,7.8vw,37px)/1.32 var(--font-display);margin:13px 0 10px;letter-spacing:.035em}
+#profile .lede{font-size:13px;line-height:1.75;text-wrap:pretty}
+body[data-page=profile] aside{position:absolute;top:clamp(23px,4.5svh,45px);right:1%;width:clamp(46px,12.7vw,62px)}
+body[data-page=profile] aside .mount{width:100%;transform:rotate(8deg)}
+body[data-page=profile] aside :is(.cap small,.signature,.cardhint){display:none}
+body[data-page=profile] aside .plate-title{white-space:nowrap;text-overflow:ellipsis;display:block}
+.profileCard{display:none}
+body[data-page=profile] .profileCard{display:block;position:absolute;inset:0;width:100%;height:100%}
+#bio{grid-template-columns:1fr;gap:0;margin-top:22px;border-top:1px solid var(--rule)}
+#bio>label{display:block;position:relative;color:var(--muted);font-size:13px;padding-top:10px}
+#bio>label:focus-within{color:var(--accent)}
+#bio input{border:0;border-bottom:1px solid var(--rule);padding:2px 0 10px;min-height:44px;font-size:17px;scroll-margin:34px 0 60px}
+#bio input:focus{box-shadow:inset 0 -1px var(--accent);border-color:var(--accent)}
+#bio input[aria-invalid]{border-color:var(--failed)}
+#bioError{padding:7px 0 4px;font-size:13px}
+.privacy{font-size:12px;color:var(--muted);margin:15px 0 0}
+#bio .entry{display:flex;gap:20px;margin-top:clamp(21px,4svh,38px)}
+#begin{flex:1;order:1}
+#undoBio{font-size:14px;color:var(--tone)}
+body[data-page=done] .entry{display:grid;gap:6px;margin-top:26px}
+body[data-page=done] .mount{width:min(56%,230px);margin:22px auto 12px}
+#done .lede{font-size:15px}
+#done .receipt{margin-top:16px}
+
+/* 题名和署名靠在小图版旁，编辑时只保留分段导航。 */
+html:has(body[data-page=doc]){scroll-padding:65px 0 calc(var(--bottom) + 16px + var(--keyboard,0px))}
+body[data-page=doc] :is(aside,footer){display:none}
+body[data-page=doc] .spread{display:block;padding:0}
+#doc{position:relative;min-width:0;padding-bottom:calc(var(--bottom) + var(--keyboard,0px) + 20px)}
+.doc-top{padding-top:11px;gap:13px;justify-content:start}
+.doc-top .kicker{font-size:13px;gap:10px;letter-spacing:.13em}
+.doc-top .kicker i{width:23px}
+.doc-top .kicker span{display:none}
+#draft{min-height:44px;color:var(--muted);font-size:12px;gap:5px}
+#draft svg{width:15px}
+.mobileCard{position:absolute;top:22px;right:-3px;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;width:66px;margin:0;gap:3px;font-size:12px;color:var(--accent)}
+.mobileCard>svg:first-child{display:none}
+.mobileCard>svg:last-child{height:12px;width:12px}
+.miniature{display:flex;width:50px;height:68px;flex-direction:column;align-items:flex-start;justify-content:space-between;transform:rotate(6deg);
+  margin:0 7px 4px;padding:4px 4px 6px;background:var(--paper) url(./assets/paper.jpg) center/cover;color:var(--purple);
+  box-shadow:0 0 0 .5px #3b2f431a,0 2px 3px #221a3521,1px 6px 12px -5px #271e3338;transition:transform var(--t-2)}
+.miniature .print{width:100%;box-shadow:inset 1px 1px 1px #544c3f30,inset -1px -1px white}
+.miniature .plate svg{width:100%}
+.miniature b{font:600 9px/1 var(--font-latin);width:100%;background:url(../kit/logo/mark.svg) right center/7px no-repeat}
+.mobileCard:active .miniature{transform:rotate(1deg)}
+#doc #title{font:400 clamp(23px,6.85vw,33px)/1.42 var(--font-display);letter-spacing:.015em;margin-top:4px;width:calc(100% - 76px);min-height:1.5em;word-break:keep-all;scroll-margin-top:35px}
+#doc #title::placeholder{color:var(--hint)}
+#doc #title.long{font-size:clamp(18px,5.8vw,26px);text-wrap:balance}
+.byline{margin:1px 0 15px;gap:1px;min-height:44px;max-width:calc(100% - 66px);font-size:13px}
+.byline #author{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.9}
+.byline button{width:44px;height:44px}
+.byline button svg{width:16px;height:16px}
+.byline button span{display:none}
+#sectionTabs{display:grid;grid-template-columns:.82fr 1.4fr 1.1fr;position:sticky;top:0;z-index:2;background:var(--bg);
+  border-block:1px solid var(--rule);margin-inline:calc(-1 * var(--edge));padding-inline:var(--edge)}
+#sectionTabs button{color:var(--text-2);gap:5px;min-height:51px;white-space:nowrap;font-size:clamp(13px,3.6vw,16px);letter-spacing:.015em;position:relative}
+#sectionTabs button:first-child{justify-content:start}
+#sectionTabs button:last-child{justify-content:end}
+#sectionTabs button[aria-selected=true]{font-weight:500;color:var(--accent)}
+#sectionTabs button[aria-selected=true]:after{content:"";height:2px;background:var(--accent);position:absolute;inset:auto 4px -1px}
+#sectionTabs button:first-child:after{inset-inline:0 18%}
+#sectionTabs button:last-child:after{inset-inline:18% 0}
+#sectionTabs span{font:600 17px/1 var(--font-latin);font-variant-numeric:lining-nums}
+#sectionTabs svg,#sectionTabs .filled span{display:none}
+#sectionTabs .filled svg{display:block;width:16px;height:16px;color:var(--accent);stroke-width:2}
+#sectionTabs .missing span{color:var(--attention);font-size:0}
+#sectionTabs .missing span:before{content:"!";font:500 15px var(--font-ui)}
+.block:not(.current),.block h2 label:first-child,.filepick>span:not(.count){display:none}
+.block{border:0;padding:17px 0 0}
+.block h2{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font:500 clamp(19px,5.3vw,23px)/1.5 var(--font-display);letter-spacing:.015em}
+.block h2 button{gap:5px;font:400 14px/1.5 var(--font-ui);color:var(--tone);flex:none;min-width:56px}
+.block h2 svg{width:17px;height:17px}
+#doc .block textarea{margin:9px 0 12px;font-size:17px;line-height:1.9;min-height:clamp(146px,27svh,340px);scroll-margin:8px 0 22px}
+.block textarea::placeholder{font-size:16px;line-height:1.9}
+#doc textarea:focus-visible{box-shadow:-5px 0 var(--bg),-7px 0 var(--accent)}
+.filepick{margin-top:7px;padding-top:6px;border-top:1px solid var(--rule);justify-content:space-between}
+.filepick label{font-size:14px;gap:6px}
+.filepick input{width:96px;height:44px;cursor:pointer}
+.count{font:400 12px var(--font-data);color:var(--muted)}
+.count.near{color:var(--attention)}
+.block .error{margin:6px 0 0;font-size:14px}
+.fileline{padding:2px 5px 2px 12px;min-height:46px;font-size:14px}
+.fileline:before{content:"";width:3px;align-self:stretch;margin-left:-12px;background:var(--accent)}
+.fileline.pending:before{background:var(--attention)}
+.fileline span{flex:1;min-width:0}
+.fileline button{flex:none}
+#storage{font-size:12px;line-height:1.7;margin-top:11px}
+#doc[data-writing] #storage{visibility:hidden}
+#docError{margin:13px 0 0}
+.end,.toolbar{position:fixed;inset:auto 0 0;display:flex;z-index:4;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--bg);border:0;border-top:1px solid var(--rule);padding:12px max(var(--edge), (100vw - 550px)/2) calc(12px + var(--safe));margin:0}
+.end .primary{flex:1;font-size:15px;padding:0 10px;min-height:50px;gap:10px;white-space:nowrap}
+#readAll,#previous{gap:6px;font-size:14px;color:var(--tone);flex:0 0 30%}
+#previous svg{transform:rotate(180deg)}
+#doc:not(.last) :is(#previous,.end [data-action=review]),#doc.last :is(#nextSection,#readAll),
+#doc[data-writing] .end,.toolbar,#readMode,.toolbar .sample,.toolbar i{display:none}
+#doc[data-writing] .toolbar{display:flex;flex-wrap:wrap;gap:0;padding:3px max(env(safe-area-inset-left),env(safe-area-inset-right),6px,(100vw - 550px)/2) max(3px,calc(var(--safe) - var(--keyboard,0px)));bottom:var(--keyboard,0px)}
+#doc[data-writing=title] .toolbar button:not(#endWriting),#doc[data-writing=body] #titleCount{display:none}
+#titleCount{padding-left:16px;margin-right:auto}
+#doc[data-writing=title] #endWriting{flex:0 0 70px}
+.toolbar button{color:var(--text);flex:1;min-width:44px;height:45px;font-size:19px}
+.toolbar svg{width:21px;height:21px}
+.toolbar :is([data-format=italic],[data-format=quote],[data-format=code]){display:none}
+.toolbar.expanded :is([data-format=italic],[data-format=quote],[data-format=code]){display:flex;order:-2;flex-basis:33%;border-bottom:1px solid var(--rule)}
+#moreTools[aria-expanded=true]{background:var(--soft);color:var(--accent)}
+#endWriting{font:500 15px var(--font-ui);color:var(--tone);padding-inline:5px}
+body[data-page=doc] #doc:not([hidden]){animation:none}
+/* 短内容从下沿打开。全文核对使用完整屏宽，保留底部操作。 */
+dialog,dialog.account,dialog.draft,dialog.zoom{width:min(100%,570px);max-width:none;max-height:calc(94dvh - env(safe-area-inset-top));margin:auto auto 0;border:0;border-radius:16px 16px 0 0;padding-bottom:var(--safe)}
+dialog:is(.guide,.example,.review){height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}
+dialog::backdrop{background:#16121d65}
+.modalhead,#buttons{margin:0 var(--edge);padding:12px 0;flex:none;gap:12px}
+.modalhead{padding-block:7px}
+.modalhead h2{font-size:21px;letter-spacing:.025em}
+#dismiss{width:44px;height:44px;margin-right:-9px}
+#dismiss svg{width:22px;height:22px}
+.scroll{padding:20px var(--edge) 24px;font-size:15px;line-height:1.85;scroll-padding:12px;min-height:0}
+.scroll h1,.scroll .excerptTitle{font:500 23px/1.48 var(--font-display);margin:4px 0 12px;word-break:keep-all;color:var(--text)}
+.scroll .excerptTitle{font-size:20px}
+.scroll .rendered{font-size:15px}
+.scroll h2:not(.plate-title){font-size:21px;margin:22px 0 10px}
+.scroll .rich>h2{border-top:1px solid var(--rule);padding-top:15px}
+.scroll .rich>h2 span{font-size:22px;margin-right:9px}
+.scroll .rich>.fine{font-size:13px}
+.scroll .rich .body{font-size:16px}
+.scroll .rich :is(ul,ol){padding-left:1.55em}
+.scroll .rich .fileline{font-size:13px}
+.scroll .editPart{font:400 14px var(--font-ui);color:var(--accent);flex:none;align-self:start;min-width:44px}
+.scroll .rich>h1,.scroll .rich>h2,.scroll .rich>.fine{display:flex;align-items:baseline;gap:0}
+.scroll .rich>h1,.scroll .rich>.fine{gap:12px}
+.scroll .rich .editPart{margin-left:auto;justify-content:end}
+.scroll details{padding:6px 0}
+.scroll summary,.scroll fieldset label{min-height:44px;align-content:center}
+.scroll input[type=checkbox]{width:19px;height:19px;flex-shrink:0}
+.scroll select{font-size:16px;min-height:44px}
+.scroll fieldset label{gap:8px}
+.scroll>label{display:flex;align-items:flex-start;gap:10px;margin:0 0 18px}
+.scroll>label input{margin-top:4px}
+#buttons{justify-content:space-between;gap:16px}
+#buttons .primary{min-height:48px;min-width:0;flex:1;font-size:15px;padding:0 10px}
+#buttons button:not(.primary){padding-inline:6px;color:var(--tone);font-size:14px}
+#feedback{margin:0 var(--edge) 9px;font-size:13px;line-height:1.6}
+#feedback.progress{color:var(--text-2)}
+dialog.zoom .mount{width:min(81%,40svh,308px);margin:5px auto 17px}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:sheetIn .24s var(--ease-cut)}
+  @keyframes sheetIn{from{opacity:.4;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .block.current{animation:arrive .2s var(--ease-cut)}
+}
+@media(max-width:365px){
+  .mast:has(#account:not([hidden])) .identity img{height:14px}
+  #account{max-width:54px}
+  #login .primary{letter-spacing:.03em;font-size:15px}
+  #signIn svg{right:14px}
+  #doc #title{font-size:22px}
+  .mobileCard{right:-6px}
+  #sectionTabs button{gap:4px;font-size:13px}
+  #sectionTabs span{font-size:15px}
+  .block h2{font-size:18px}
+  .end{gap:8px}
+  .end .primary{font-size:14px;letter-spacing:0;gap:6px}
+  #readAll,#previous{font-size:13px;gap:4px}
+  #readAll svg,#previous svg{width:16px}
+}
+@media(max-height:710px){
+  .mast{height:calc(54px + env(safe-area-inset-top))}
+  body[data-page=login] .spread{padding-block:17px}
+  body[data-page=login] aside{margin:23px 0}
+  #invitation{font-size:clamp(33px,9.5vw,44px);margin-top:10px}
+  #login .lede{margin-top:9px}
+  #login .primary{min-height:48px}
+  .byline{margin-bottom:7px}
+  .block{padding-top:9px}
+  #doc .block textarea{min-height:clamp(140px,22svh,178px)}
+  #bio{margin-top:14px}
+  #bio>label{padding-top:3px}
+  #bio .entry{margin-top:15px}
+  .privacy{margin-top:10px}
+  body[data-page=profile] .spread{padding-top:20px}
+}
+@media(max-height:635px){
+  #bio>label{display:flex;gap:4px;align-items:center;min-height:51px;padding:0;border-bottom:1px solid var(--rule)}
+  #bio .wideCopy{display:none}
+  #bio small{margin:0}
+  #bio input{width:calc(100% - 87px);margin-left:auto;padding:5px 0;border-color:transparent;font-size:16px}
+  #bio input[aria-invalid]{border-color:var(--failed)}
+}
+@media(max-height:510px){
+  body[data-page=login] aside{display:none}
+  #sectionTabs{position:static}
+  .end{position:static;padding-inline:0}
+  #doc{padding-bottom:14px}
+  #doc[data-writing] .toolbar{position:static}
+  dialog{max-height:100dvh}
+  .modalhead,#buttons{padding-block:5px}
+}
