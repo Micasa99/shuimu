@@ -76,7 +76,11 @@ async function run(phone){
   await get('#title').fill('试写')
   assert.equal(await get('#cardTitle').textContent(),'试写')
   assert.equal(calls,before)
-  assert.equal(await page.evaluate(()=>localStorage.length),0)
+  assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),['shuimu:trial:1:campus'])
+  await page.reload()
+  await get('#doc').waitFor()
+  assert.equal(await get('#title').inputValue(),'试写')
+  assert.equal(calls,before)
 
   await page.goto(base)
   await get('#signIn').click()

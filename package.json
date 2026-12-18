@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node build.mjs --serve 4100",
     "build": "node build.mjs",
-    "test": "node src/lib/md.check.mjs",
+    "test": "node src/lib/md.check.mjs && node --test test/site.test.mjs",
     "fonts": "node build.mjs && python3 scripts/fonts.py && node build.mjs",
     "offline": "node submission/phone-preview.mjs",
     "fonts:ui": "python3 scripts/ui-fonts.py",
@@ -14,7 +14,8 @@
     "test:editor": "node submission/journey.mjs",
     "test:offline": "npm run offline && node test/offline.mjs",
     "preview": "node build.mjs --preview 4100",
-    "test:portal": "npm run build && node test/portal.mjs"
+    "test:portal": "npm run build && node test/portal.mjs",
+    "test:recovery": "npm run build && node test/recovery.mjs"
   },
   "engines": {
     "node": ">=20"

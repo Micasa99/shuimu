@@ -53,6 +53,7 @@
       </div>
       <p class="period">征题时间 <time datetime="2026-12-10">2026.12.10</time><span>—</span><time datetime="2026-12-31">12.31</time></p>
       <p class="fine" id="loginHint" role="status"></p>
+      <noscript>试写需要启用 JavaScript，材料不会自动提交。</noscript>
     </section>
     <section id="profile" hidden>
       <p class="kicker">征榜<i></i><span>CONTRIBUTOR</span></p>
@@ -66,6 +67,7 @@
         <label>研究领域<input name="domain" list="domains" enterkeyhint="done" required placeholder="可自由填写多个方向，如材料科学、计算物理" maxlength="100"></label>
         <datalist id="departments"></datalist><datalist id="domains"></datalist>
         <p class="error" role="alert" id="bioError"></p>
+        <p id="bioStatus" class="fine" role="status"></p>
         <p class="phoneOnly privacy">邮箱仅供筹备组联系，不会印在题卡上。</p>
         <div class="entry"><button class="primary" id="begin"><span>开始撰写</span><svg><use href="#arrow"/></svg></button><button type="button" id="undoBio">恢复登录信息</button></div>
       </form>
@@ -76,6 +78,7 @@
         <button data-action="card" class="mobileCard" aria-label="查看题卡"><svg><use href="#eye"/></svg><span class="phoneOnly miniature" aria-hidden="true"><span class="print"></span><b>XVIII</b></span>题卡<svg class="phoneOnly"><use href="#diag"/></svg></button>
         <button id="draft" data-action="draft"><svg><use href="#save"/></svg><span>本机草稿</span></button>
       </div>
+      <p class="error" role="alert" id="saveWarning"></p>
       <textarea rows="1" id="title" enterkeyhint="next" aria-label="问题名称" maxlength="120" placeholder="写下你的科学问题"></textarea>
       <div class="byline"><span id="author"></span><button data-action="edit" aria-label="修改署名"><svg class="phoneOnly"><use href="#pen"/></svg><span>修改署名</span></button></div>
       <div class="phoneOnly" id="sectionTabs" role="tablist" aria-label="撰写段落"></div>

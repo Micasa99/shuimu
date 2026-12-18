@@ -281,3 +281,8 @@ dialog.zoom .mount{margin:6px auto 10px;width:min(90%,304px)}
  .mobileCard svg{width:16px}
  .doc-top .kicker span{display:none}
 }
+
+#draft.failed,#bioStatus.error{color:var(--failed)}
+#bioStatus{grid-column:1/-1}
+#bioStatus:empty{display:none}
+#saveWarning{max-width:calc(100% - 72px);margin-block:8px}

@@ -47,6 +47,9 @@ export function siteServer(root, base = '/', generate) {
       url = new URL(req.url, 'http://localhost');
       path = decodeURIComponent(url.pathname);
     } catch { return res.writeHead(400).end(); }
+    if (base !== '/' && path === base.slice(0, -1)) {
+      return res.writeHead(302, { location: base + url.search }).end();
+    }
     if (!path.startsWith(base) || /[\\\0]/.test(path) || path.split('/').includes('..')) {
       return res.writeHead(404).end();
     }

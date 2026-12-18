@@ -1,4 +1,5 @@
 import './plate.js'
+import {draftSlot,readObject,trialKey,trialDrafts} from './drafts.js'
 import MarkdownIt from './vendor/markdown-it.mjs'
 import {sections,profileFields,labels,limits,options,maxFile,errorOf} from './form.js'
 import {makePackage} from './package.js'
@@ -20,7 +21,9 @@ if(previewOnly && location.protocol!=='file:'){
 const requested=new URLSearchParams(location.search).get('demo')
 const view=previewOnly && !['1','example'].includes(requested)?'login':requested
 const demo=['login','1','example'].includes(view)
-const demoNote='试写内容仅留在当前页面，不保存草稿，也不会提交给筹备组。'
+const demoNote='试写不会交件。草稿只存于当前浏览器，刷新后需重选附件。'
+let slot, saveState
+const original=()=>view==='example'?example:{}
 const md = new MarkdownIt({html:false,breaks:true}).disable('image')
 md.renderer.rules.link_open = (tokens,i,opts,env,self) => {
   const token=tokens[i]
@@ -33,7 +36,6 @@ let user, profile={}, cloud='none', editing=false, active='problem', sending=fal
 let files={}, pending={}, compact
 const input = k => bio.elements.namedItem(k)
 const sectionInput = k => $('#'+k)
-const draftKey=()=> 'shuimu:paper:2:'+user.id
 const profileKey=()=> 'shuimu:byline:2:'+user.id
 const show = (el, yes) => {el.hidden=!yes}
 const connected = () => cloud==='seafile'?'确认提交后，正文写入飞书，三份原文和附件按收件编号传到清华云盘。':cloud==='folder'?'确认提交后，正文写入飞书，材料写入本机云盘同步目录。':'清华云盘尚未配置。正文可提交到飞书，附带文件时需另行确认接收位置。'
@@ -51,7 +53,12 @@ for (const [i,s] of sections.entries()){
   <p class="error" role="alert"></p>`
   $('#blocks').append(el)
   const body=$('textarea',el), picker=$('input',el)
-  body.onfocus=()=>{active=s.key}
+  body.onfocus=()=>{
+    if(active!==s.key){
+      active=s.key
+      save()
+    }
+  }
   body.oninput=()=>{$('.error',el).textContent=''}
   picker.onchange=()=>{addFiles(s,picker.files);picker.value=''}
   body.addEventListener('keydown',e=>{
@@ -177,40 +184,58 @@ function updateCard(){
   $('#author').textContent=[profile.contact,profile.department,profile.lab].filter(Boolean).join(phone.matches?' · ':'　·　')
   compact?.refresh(pending)
 }
-function read(key){
-  try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}
-}
 function write(key,data){
   try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}
 }
-function remove(key){try{localStorage.removeItem(key)}catch{}}
 function data(){
   return {...profile, ...summary,title:$('#title').value.trim(), ...Object.fromEntries(sections.map(s=>[s.key,sectionInput(s.key).value]))}
 }
-function save(){
-  if(!user)return
-  if(!demo){
-    const names=Object.fromEntries(sections.map(({files:k})=>[k,[...pending[k],...files[k].map(f=>f.name)]]))
-    const saved=write(draftKey(),{...data(),names,section:active})
-    $('#draft span').textContent=saved?'草稿已存本机':'本机保存失败'
+function storageStatus(state,restored=false){
+  saveState=state
+  const failed=state==='conflict' || state==='unavailable'
+  const notice=state==='conflict'?'另一页已更新草稿，本页未保存。':failed?'无法暂存，刷新或离开会丢失修改。':''
+  const label=demo?'试写':'草稿'
+  $('#draft span').textContent=failed?'暂存失败':restored?'已恢复'+label:
+    state==='saved'?(demo?'试写已暂存':'草稿已存本机'):demo?'试写模式':'本机草稿'
+  $('#draft').classList.toggle('failed',failed)
+  if($('#saveWarning').textContent!==notice)$('#saveWarning').textContent=notice
+  const profileNotice=notice || (state==='saved'?'署名已暂存于此浏览器。':'')
+  if($('#bioStatus').textContent!==profileNotice)$('#bioStatus').textContent=profileNotice
+  $('#bioStatus').classList.toggle('error',failed)
+}
+function save(force=false){
+  if(!user || !slot || document.body.dataset.page==='done')return
+  const names=Object.fromEntries(sections.map(({files:k})=>[k,[...pending[k],...files[k].map(f=>f.name)]]))
+  // Unconfirmed edits to the byline are separate from the accepted profile.
+  const form=$('#profile').hidden?undefined:{
+    editing, fields:Object.fromEntries(profileFields.map(k=>[k,input(k).value]))
   }
+  storageStatus(slot.replace({...data(),title:$('#title').value,names,section:active,form,updated:Date.now()},force))
   $('#docError').textContent=''
   updateCard();scheduleFit()
 }
+window.addEventListener('beforeunload',e=>{
+  if(saveState==='conflict' || saveState==='unavailable'){
+    e.preventDefault()
+    e.returnValue=true
+  }
+})
 function loadDraft(draft={}){
   renderMode(false)
   $('#title').value=draft.title||''
-  summary={cycle:draft.cycle||'',compute:draft.compute||[],verify:draft.verify||[]}
+  const choices=k=>options[k].filter(v=>Array.isArray(draft[k]) && draft[k].includes(v))
+  summary={cycle:options.cycle.includes(draft.cycle)?draft.cycle:'',compute:choices('compute'),verify:choices('verify')}
   for(const s of sections){
     sectionInput(s.key).value=draft[s.key]||''
     files[s.files]=[]
-    pending[s.files]=draft.names?.[s.files]||[]
+    const names=draft.names?.[s.files]
+    pending[s.files]=Array.isArray(names)?names.filter(v=>typeof v==='string'):[]
     $('.error',block(s)).textContent=''
     presentFiles(s)
   }
   active=sections.find(s=>s.key===draft.section)?.key||'problem'
   $('#docError').textContent=''
-  $('#draft span').textContent=demo?'试写模式':draft.names?'已恢复本机草稿':'本机草稿'
+  storageStatus('initial',!!draft.names)
   updateCard();scheduleFit()
 }
 $('#doc').oninput=e=>{if(e.target.tagName==='TEXTAREA')save()}
@@ -220,19 +245,24 @@ function fillBio(values){
   clearBioError()
   updateCard()
 }
-function showBio(edit=false){
+function showBio(edit=false,fields){
   editing=edit
-  fillBio(profile)
+  fillBio(fields||profile)
+  $('#bioStatus').textContent=fields?'已恢复未确认的署名。':''
   suggested=domains[names.indexOf(input('department').value)]||''
   const hasDraft=$('#title').value||sections.some(s=>sectionInput(s.key).value)
   $('#begin span').textContent=editing?'保存并返回':hasDraft?'继续撰写':'开始撰写'
   $('#undoBio').textContent=editing?'取消修改':demo?'恢复示例署名':'恢复登录信息'
   const source=user.provider==='campus'?'校园':'本机飞书'
-  $('#prefill').textContent=demo?'已带入示例署名。请勿填写真实个人信息。'
+  $('#prefill').textContent=demo?'以下是试写署名，请勿填写真实个人信息。'
     :editing?'修改只用于这道题的署名和联系信息。':'已带入'+source+'账号资料。可以修改，也可以代表课题组出题。'
   page('profile')
 }
-$('#undoBio').onclick=()=>editing?page('doc'):fillBio(defaults())
+$('#undoBio').onclick=()=>{
+  if(editing)page('doc')
+  else fillBio(defaults())
+  save()
+}
 let suggested=''
 function clearBioError(){
   $('#bioError').textContent=''
@@ -250,7 +280,7 @@ bio.oninput=e=>{
     }
   }
   clearBioError()
-  updateCard()
+  save()
 }
 bio.onsubmit=e=>{
   e.preventDefault()
@@ -269,9 +299,9 @@ bio.onsubmit=e=>{
     }
   }
   profile=values
-  if(!demo)write(profileKey(),profile)
   page('doc')
   save()
+  if(!demo && saveState==='saved')write(profileKey(),profile)
   if(!phone.matches && !$('#title').value)$('#title').focus({preventScroll:true})
 }
 async function api(path,post=false,body){
@@ -289,35 +319,49 @@ async function status(){
   $('#storage').textContent=connected()
   return state
 }
+function resume(key,confirmProfile){
+  slot=draftSlot(key)
+  const draft=slot.value
+  profile=demo?defaults():{...defaults(),...readObject(profileKey())}
+  for(const k of profileFields)if(typeof draft[k]==='string')profile[k]=draft[k]
+  loadDraft(draft.names?draft:original())
+  const complete=profileFields.every(k=>!errorOf(k,profile[k]))
+  if(draft.form?.fields)showBio(complete && !!draft.form.editing,draft.form.fields)
+  else if((confirmProfile && !draft.names)||!complete)showBio()
+  else page('doc')
+}
 async function enter(account){
   await status()
   user=account
-  const draft=read(draftKey())
-  profile={...defaults(),...read(profileKey())}
-  for(const k of profileFields)if(draft[k])profile[k]=draft[k]
-  loadDraft(draft)
-  if(draft.names && profileFields.every(k=>!errorOf(k,profile[k])))page('doc')
-  else showBio()
+  resume('shuimu:paper:2:'+user.id,true)
 }
-// 试写和登录后的编辑使用同一张题卡，不读取账号、草稿或收题配置。
+// The history entry remembers only the example identity, never draft text.
 function tryWriting(guest=false){
+  const trial=view==='example'?'example':view==='1'?'blank':guest?'guest':'campus'
   user=guest
     ? {name:'林岚',email:'lan@example.org',department:'海洋研究所',lab:'海气组',domain:'海洋科学'}
     : {name:'李明',email:'ming@example.org',department:'地球系统科学系',lab:'气象组',domain:example.domain}
-  profile=defaults()
-  loadDraft(view==='example'?example:{})
-  if(view==='login')showBio()
-  else page('doc')
+  if(view==='login'){
+    try{history.replaceState({...history.state,trial},'')}catch{}
+  }
+  resume(trialKey(trial),view==='login')
 }
 function initDemo(){
   $('#storage').textContent=demoNote
-  $('#draft svg use').setAttribute('href','#file')
+  $('.contents li:first-child h2').textContent='确认示例署名'
+  $('.contents li:last-child h2').textContent='预览并下载'
+  $('.contents li:last-child p').textContent='检查三段正文，把材料包下载到自己的设备。'
+  $('.cardhint').textContent='题卡随填写更新，不会显示联系邮箱。'
+  $('.privacy').textContent='仅在当前浏览器暂存，请勿填写真实联系方式。'
   for(const label of $$('[data-action=review] span'))label.textContent='预览并下载'
   $('#guide').content.querySelector('[data-storage]').textContent=demoNote+'可以下载一份材料包，用于正式撰写。'
   if(view!=='login')return tryWriting()
-  $('#loginHint').textContent='演示使用示例身份，无需输入密码，不会提交材料。'
-  $('#signIn span').textContent='体验校内登录'
-  $('#guest').textContent='体验校外合作者登录'
+  const drafts=trialDrafts()
+  const previous=history.state?.trial||new URLSearchParams(location.search).get('resume')
+  if(['campus','guest'].includes(previous) && drafts.some(d=>d.id===previous))return tryWriting(previous==='guest')
+  $('#loginHint').textContent='使用示例身份，材料不会提交。草稿仅存于此浏览器。'
+  $('#signIn span').textContent=drafts.some(d=>d.id==='campus')?'继续校内试写':'体验校内登录'
+  $('#guest').textContent=drafts.some(d=>d.id==='guest')?'继续校外试写':'体验校外合作者登录'
   $('#signIn').disabled=false
   $('#signIn').onclick=()=>tryWriting()
   show($('a.try'),false)
@@ -344,7 +388,7 @@ $('#signIn').onclick=async()=>{
 }
 async function logout(){
   await api('logout',true)
-  user=null;profile={};suggested=''
+  user=null;slot=null;profile={};suggested=''
   $('#download').onclick=null;$('.receipt span').textContent=''
   bio.reset();loadDraft();closeDialog()
   await init()
@@ -467,7 +511,13 @@ async function review(){
   if(invalid||missing){
     const key=invalid||missing.key
     const msg=invalid?errorOf(key,doc[key]):'请重新选择或移除上次的附件。'
-    if(!phone.matches)return docError(msg,sectionInput(key))
+    if(!phone.matches){
+      if(invalid)return docError(msg,sectionInput(key))
+      $('.error',block(missing)).textContent=msg
+      $('.pending',block(missing)).scrollIntoView({block:'center'})
+      $('input',block(missing)).focus({preventScroll:true})
+      return
+    }
     openDialog('全文预览','review incomplete')
     summaryView(doc,true)
     const blank=invalid&&!doc[invalid].trim()
@@ -554,8 +604,10 @@ async function send(){
   try{
     const r=await api('submissions',true,body)
     busy(false);closeDialog()
-    remove(draftKey())
+    const cleared=slot.replace(null)
+    saveState='submitted'
     $('#thanks').textContent={seafile:'正文已写入飞书，清华云盘已接收材料。',folder:'正文已写入飞书，材料已写入本机同步目录。',none:'筹备组已在飞书收到正文和材料包。'}[r.storage]
+    if(cleared!=='saved')$('#thanks').textContent+=' 本机草稿未清理，请检查其他页面的修改。'
     $('.receipt span').textContent=r.receipt
     $('#download').onclick=()=>download(doc,uploads)
     page('done')
@@ -565,7 +617,10 @@ async function send(){
     feedback.textContent=e.message
   }
 }
-$('#again').onclick=()=>{loadDraft();$('#download').onclick=null;showBio()}
+$('#again').onclick=()=>{
+  $('#download').onclick=null
+  resume('shuimu:paper:2:'+user.id,true)
+}
 const handlers={
   card:()=>{
     openDialog('题卡预览','zoom')
@@ -599,27 +654,46 @@ const handlers={
     if(demo){
       openDialog('示例身份','account')
       scrollBox.append(node('p',demoNote))
+      action('管理草稿',handlers.draft)
       action('退出试写',()=>location.assign(previewOnly||view==='login'?'?demo=login':'./'))
       action('返回',closeDialog,true)
       return
     }
     openDialog('登录账号','account')
     scrollBox.append(node('p',user.name+' · '+(user.provider==='feishu'?'本机飞书账号':'校园账号')),node('p','退出本次会话后，文字草稿仍保存在当前浏览器。未提交的附件需重新选择。','fine'))
+    if($('#done').hidden)action('管理草稿',handlers.draft)
     action('退出登录',logout)
     action('返回',closeDialog,true)
   },
   draft:()=>{
-    if(demo){
-      openDialog('试写模式','draft')
-      scrollBox.append(node('p',demoNote+'请在离开前下载需要保留的材料。'))
-      action('继续撰写',closeDialog,true)
+    openDialog(demo?'试写草稿':'本机草稿','draft')
+    const note=demo?demoNote:'文字和选项自动保存在当前浏览器，确认提交后才交件。刷新后请重新选择附件。'
+    if(saveState==='conflict'){
+      scrollBox.append(node('p','另一页已修改或清除了这份草稿。本页的修改尚未保存，覆盖前请先核对。'))
+      const keep=action('保留本页',()=>{
+        keep.textContent='确认覆盖本机版本'
+        keep.onclick=()=>{save(true);closeDialog()}
+      })
+      action('返回撰写',closeDialog,true)
       return
     }
-    openDialog('本机草稿','draft')
-    scrollBox.append(node('p','文字和选项自动保存在当前浏览器，仅在确认提交后写入飞书。重新打开时需再次选择附件。'))
-    const clear=action('清空草稿',()=>{
-      clear.textContent='确认清空正文与附件'
-      clear.onclick=()=>{remove(draftKey());loadDraft();closeDialog()}
+    scrollBox.append(node('p',saveState==='unavailable'?'浏览器无法保存。请在离开前下载材料包，或复制未完成的正文。':note))
+    const reset=demo && view==='example'
+    const clear=action(reset?'还原示例':'清空草稿',()=>{
+      clear.textContent=reset?'确认还原示例':'确认清空草稿'
+      clear.onclick=()=>{
+        const result=slot.replace(null)
+        if(result!=='saved'){
+          storageStatus(result)
+          feedback.textContent='未清空草稿，请检查本机存储和其他页面的修改。'
+          return
+        }
+        if(demo)profile=defaults()
+        loadDraft(original())
+        if(!$('#profile').hidden)showBio()
+        closeDialog()
+        scrollTo(0,0)
+      }
     })
     action('继续撰写',closeDialog,true)
   }

@@ -447,7 +447,8 @@ dialog::backdrop{background:#14121c61}
 
 
 .draftLine{border-bottom:1px solid var(--rule);display:flex;gap:15px;align-items:center}
-.draftLine .mini{border:0}
+.draftLine .mini{border:0;min-width:0}
+#panel #writeStatus.error{color:var(--failed)}
 .remove{white-space:nowrap;font-size:13px;color:var(--text-2);padding:9px 0}
 .remove:hover{color:var(--failed)}
 @media(max-width:720px){

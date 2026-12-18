@@ -6,3 +6,6 @@ addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem('shuimu:theme', root.dataset.theme) } catch {}
   }
 })
+addEventListener('storage',e=>{
+  if(e.key==='shuimu:theme')root.dataset.theme=e.newValue==='dark'?'dark':'light'
+})

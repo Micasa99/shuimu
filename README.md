@@ -23,6 +23,12 @@ npm run preview
 
 [门户与素材来源](docs/portal.md) · [征题说明、离线手机文件和独立服务](submission/README.md)
 
+## 中断后继续
+
+首页的「发起研究」会自动暂存。刷新可回到编辑中的提纲，关闭后可从工作台继续。征题试写按校内、校外、自由试写和示例改写分开保存。在工作台的「征题试写」下可以继续，或在编辑器顶部管理草稿。
+
+草稿只属于当前浏览器和站点。附件仅保留文件名，刷新后需重新选择。共用设备请在离开前清空草稿，重要内容请另行下载。存储受限时页面会提示。
+
 ## 目录
 
 | 路径 | 内容 |
@@ -54,6 +60,7 @@ npm run test:portal
 BROWSER=webkit npm run test:portal
 npm run test:editor
 BROWSER=webkit npm run test:editor
+npm run test:recovery
 npm run test:offline
 ```
 

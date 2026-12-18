@@ -188,7 +188,7 @@ dialog::backdrop{background:#16121d65}
 .modalhead,#buttons{margin:0 var(--edge);padding:12px 0;flex:none;gap:12px}
 .modalhead{padding-block:7px}
 .modalhead h2{font-size:21px;letter-spacing:.025em}
-#dismiss{width:44px;height:44px;margin-right:-9px}
+#dismiss{width:44px;height:44px;justify-content:flex-end;padding-right:2px}
 #dismiss svg{width:22px;height:22px}
 .scroll{padding:20px var(--edge) 24px;font-size:15px;line-height:1.85;scroll-padding:12px;min-height:0}
 .scroll h1,.scroll .excerptTitle{font:500 23px/1.48 var(--font-display);margin:4px 0 12px;word-break:keep-all;color:var(--text)}

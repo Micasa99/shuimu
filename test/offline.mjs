@@ -17,7 +17,12 @@ for(const browserType of [chromium,webkit]){
       await editor.locator('#begin').click()
       await editor.locator('#problem').waitFor()
       await editor.locator('#nextSection').click()
-      await editor.locator('#context').waitFor()
+      await editor.locator('#context').fill('离线编辑')
+      if(width<=760){
+        await page.reload()
+        await editor.locator('#context').waitFor()
+        assert.equal(await editor.locator('#context').inputValue(),'离线编辑')
+      }
       if(width>760)await page.getByText('填写示例').click()
       else await page.goto(url.href+'?demo=example')
       await editor.locator('#readAll').click()

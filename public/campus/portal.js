@@ -1,3 +1,4 @@
+import { trialDrafts } from '../submit/drafts.js'
 import { news, resources, problems, events, menu, contestURL, exampleURL } from './library.js'
 
 const $ = s => document.querySelector(s)
@@ -128,7 +129,20 @@ function filmLabel(){
 }
 filmLabel();video.onplay=filmLabel;video.onpause=filmLabel
 filmBtn.onclick=()=>{pausedFilm=!video.paused;updateFilm()}
-function manual(i){autoplay(false);selectSlide(i)}
+let slideTimer
+function manual(i){
+  autoplay(false)
+  selectSlide(i)
+  // Coalesce swipes and key repeats before updating the shareable URL.
+  clearTimeout(slideTimer)
+  slideTimer=setTimeout(syncSlideURL,180)
+}
+function syncSlideURL(){
+  const url=new URL(location.href)
+  if(active===0)url.searchParams.delete('slide')
+  else url.searchParams.set('slide',slides[active].dataset.slide)
+  if(url.href!==location.href)history.replaceState(history.state,'',url)
+}
 tabs.forEach((b,i)=>b.onclick=()=>{
   manual(i)
   b.focus({preventScroll:true})
@@ -224,7 +238,11 @@ const find=id=>index.find(r=>r.id===id)
 const compact=item=>openBtn(item.id,'<span class="kind">'+item.kind+'</span><b>'+esc(item.name)+'</b>'+icon('right'),'mini')
 const dialog=$('dialog'),panel=$('#panel')
 const trail=[]
-const saved=new Set(read('saved',[]))
+function readList(key){
+  const items=read(key,[])
+  return Array.isArray(items)?items:[]
+}
+const saved=new Set(readList('saved').filter(id=>find(id)))
 function refreshBookmark(button,item){
   const hit=saved.has(item.id)
   button.setAttribute('aria-pressed',String(hit))
@@ -355,22 +373,73 @@ const starts={
  '论文复现':'锁定论文和版本，准备依赖并逐项对照原文中的数字。',
  '调研综述':'定义范围和纳入条件，整理出处，分开陈述共识和争议。'
 }
-let drafts=read('drafts',[])
+const validDraft=d=>d && typeof d.id==='string' && typeof d.text==='string' && Object.hasOwn(starts,d.type)
+let drafts=readList('drafts').filter(validDraft)
+let memoryOnly=false
+function saveDrafts(next){
+  drafts=next
+  memoryOnly=!remember('drafts',JSON.stringify(next))
+  return !memoryOnly
+}
+function rememberEditor(id){
+  if(history.state?.editing===id)return
+  history.replaceState({...history.state,editing:id},'')
+}
+window.addEventListener('beforeunload',e=>{
+  if(memoryOnly){e.preventDefault();e.returnValue=true}
+})
+addEventListener('storage',e=>{
+  if(e.key==='shuimu:theme')document.documentElement.dataset.theme=e.newValue==='dark'?'dark':'light'
+  if(e.key==='shuimu-campus-drafts' && !memoryOnly)drafts=readList('drafts').filter(validDraft)
+  if(e.key==='shuimu-campus-saved'){
+    saved.clear()
+    for(const id of readList('saved'))if(find(id))saved.add(id)
+  }
+  if(dialog.open && trail.at(-1)?.id==='desk')desk({})
+})
 function write(state){
   const {seed}=state, item=find(seed)
-  const prior=seed && drafts.find(d=>d.id===seed)
+  const source=seed||'general'
+  let prior=drafts.find(d=>d.id===seed) || (seed!=='new' && drafts.find(d=>d.pending && d.source===source))
   const type=prior?.type||(Object.hasOwn(starts,seed)?seed:item?.type==='数据与文献'?'数据分析':'开放问题')
-  const subject=prior?.text||item?.seed||(item?'使用'+item.name+'，研究':'' )
+  const subject=prior?.text??item?.seed??(item?'使用'+item.name+'，研究':'')
   const env=prior?.env||'待定'
   const options=(list,selected)=>list.map(k=>'<option '+(k===selected?'selected':'')+'>'+k+'</option>').join('')
   panel.innerHTML='<form id="project"><label>你想研究什么？<textarea name="question" required maxlength="2000" placeholder="例如，开普勒观测中的光变信号是否会重复出现？">'+esc(subject)+'</textarea></label>'+
     '<div class="fieldsets"><label>研究类型<select name="type">'+options(Object.keys(starts),type)+'</select></label><label>计算环境<select name="env">'+options(['待定','CPU','GPU','自有环境'],env)+'</select></label></div>'+
-    '<p id="plan"></p><p class="muted">草稿仅在本机保存。预览期间不会上传研究内容、启动任务或消耗额度。</p>'+
+    '<p id="plan"></p><p class="muted" id="writeStatus" role="status"></p>'+
     actions('<button class="primary" type="submit">保存到工作台 '+icon('go')+'</button><button id="export" type="button">下载研究提纲</button>')+'</form>'
   const form=$('#project'),{question,type:kind,env:machine}=form.elements
   const describe=()=>$('#plan').textContent=starts[kind.value]
   kind.onchange=describe;describe()
-  question.oninput=()=>question.setCustomValidity('')
+  const status=$('#writeStatus')
+  const note='不会上传内容、启动任务或消耗额度。'
+  status.textContent=(prior?'已恢复研究草稿。':'填写时自动暂存到本机工作台。')+note
+  if(prior)rememberEditor(prior.id)
+  function persist(pending){
+    // Another tab may have edited or deleted the same draft. Preserve its
+    // choice and save this tab as a new copy in that case.
+    if(!memoryOnly)drafts=readList('drafts').filter(validDraft)
+    const latest=drafts.find(d=>d.id===prior?.id)
+    const fork=prior && JSON.stringify(latest)!==JSON.stringify(prior)
+    const draft={
+      id:prior && !fork?prior.id:crypto.randomUUID(),
+      source:prior?.source||source, pending, type:kind.value, env:machine.value, updated:Date.now(),
+      text:pending?question.value:question.value.trim()
+    }
+    const ok=saveDrafts([draft,...drafts.filter(d=>d.id!==draft.id)])
+    prior=draft
+    rememberEditor(pending?draft.id:null)
+    status.classList.toggle('error',!ok)
+    const message=ok?(fork?'另一页有修改，本页已另存一份。':'已自动暂存到本机工作台。')+note:
+      '浏览器无法保存。刷新前请下载提纲或复制文字。'
+    if(status.textContent!==message)status.textContent=message
+    return ok
+  }
+  form.oninput=()=>{
+    question.setCustomValidity('')
+    persist(true)
+  }
   const valid=()=>{
     question.setCustomValidity(question.value.trim()?'':'请写下要研究的问题。')
     return form.reportValidity()
@@ -381,27 +450,32 @@ function write(state){
   form.onsubmit=e=>{
     e.preventDefault()
     if(!valid())return
-    const draft={id:prior?.id||crypto.randomUUID(),type:kind.value,text:question.value.trim(),env:machine.value}
-    drafts=[draft,...drafts.filter(v=>v.id!==draft.id)]
-    const ok=remember('drafts',JSON.stringify(drafts))
+    if(!persist(false))return
     trail.length=0
-    open('desk',ok?'saved':'memory')
+    open('desk','saved')
   }
   if(!subject && !mobile.matches)question.focus()
 }
+const modified=time=>{
+  if(!Number.isSafeInteger(time) || time<=0 || time>8640000000000000)return ''
+  return ' · '+new Date(time).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
+}
 function desk(state){
   const savedItems=[...saved].map(find).filter(Boolean)
-  const welcome=state.seed==='saved'?'研究草稿已存到当前浏览器。':state.seed==='memory'?'浏览器无法持久保存，请下载提纲。':'本机工作台 · 草稿与收藏只保存在当前浏览器。'
-  panel.innerHTML='<p class="muted">'+welcome+'</p>'+actions(openBtn('write','新建研究'+icon('go'),'primary')+goLink('研究报告示例','./digital/site/result.html')+openBtn('allResources','科研资源'))+
-    '<h3>研究草稿</h3>'+(drafts.length?drafts.map(d=>'<div class="draftLine"><button class="mini" data-open="write" data-seed="'+esc(d.id)+'"><span><b>'+esc(d.text.slice(0,58))+(d.text.length>58?'…':'')+'</b><small>'+esc(d.type)+' · '+esc(d.env)+'</small></span></button><button class="remove" data-delete="'+esc(d.id)+'">删除</button></div>').join(''):'<p class="muted">选择一个开放问题，或自己写下想研究的方向。</p>')+
+  const trials=trialDrafts()
+  const welcome=memoryOnly?'浏览器无法持久保存，请下载提纲。':state.seed==='saved'?'研究草稿已存到当前浏览器。':'本机工作台 · 草稿与收藏只保存在当前浏览器。'
+  panel.innerHTML='<p class="muted">'+welcome+'</p>'+actions('<button class="primary" data-open="write" data-seed="new">新建研究'+icon('go')+'</button>'+goLink('研究报告示例','./digital/site/result.html')+openBtn('allResources','科研资源'))+
+    '<h3>研究草稿</h3>'+(drafts.length?drafts.map(d=>'<div class="draftLine"><button class="mini" data-open="write" data-seed="'+esc(d.id)+'"><span><b>'+esc(d.text.trim().slice(0,58)||'未命名研究')+(d.text.length>58?'…':'')+'</b><small>'+(d.pending?'暂存 · ':'')+esc(d.type)+' · '+esc(d.env)+modified(d.updated)+'</small></span></button><button class="remove" data-delete="'+esc(d.id)+'">删除</button></div>').join(''):'<p class="muted">选择一个开放问题，或自己写下想研究的方向。</p>')+
+    (trials.length?'<h3>征题试写</h3>'+trials.map(t=>'<a class="mini" href="'+esc(t.href)+'"><span class="kind">'+t.label+'</span><b>'+esc(t.title||'继续填写科学问题')+'<small>仅本机'+modified(t.updated)+'</small></b>'+icon('right')+'</a>').join(''):'')+
     '<h3>我的收藏</h3>'+(savedItems.length?savedItems.map(compact).join(''):'<p class="muted">可在资源、科研动态、学术日历和问题详情中收藏条目。</p>')+
     '<h3>常用功能</h3>'+['credits','cluster','instrument','library','cmfd','assistant','nightlight'].filter(id=>!saved.has(id)).slice(0,3).map(id=>compact(find(id))).join('')+
     actions('<button id="deskTheme">切换深浅色</button>'+openBtn('help','使用指南'))
   $('#deskTheme').onclick=()=>$('#theme').click()
   for(const b of panel.querySelectorAll('[data-delete]'))b.onclick=()=>{
     if(b.textContent==='删除'){b.textContent='确认删除';return}
-    drafts=drafts.filter(d=>d.id!==b.dataset.delete)
-    remember('drafts',JSON.stringify(drafts));desk({})
+    if(!memoryOnly)drafts=readList('drafts').filter(validDraft)
+    saveDrafts(drafts.filter(d=>d.id!==b.dataset.delete))
+    desk({})
   }
 }
 function help(){
@@ -424,6 +498,7 @@ const panels={
 }
 function renderPanel(){
   const state=trail.at(-1), record=find(state.id)
+  if(state.id!=='write' && history.state?.editing)rememberEditor(null)
   const [title,render]=panels[state.id]||[record.kind,()=>details(record)]
   panel.replaceChildren()
   panel.onkeydown=null
@@ -445,6 +520,12 @@ $('#back').onclick=()=>{trail.pop();renderPanel()}
 $('#close').onclick=()=>dialog.close()
 dialog.onclose=()=>{
   if(dialog.open)return // 旧窗口的 close 事件可能晚于下一次打开。
+  if(history.state?.editing)rememberEditor(null)
+  const url=new URL(location.href)
+  if(url.searchParams.has('panel')){
+    url.searchParams.delete('panel')
+    history.replaceState(history.state,'',url)
+  }
   trail.length=0;panel.replaceChildren();updateFilm();schedule()
 }
 dialog.onclick=e=>{
@@ -479,4 +560,12 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();closeMenu();open('search')
   }
 })
-if(Object.hasOwn(panels,args.get("panel")))open(args.get("panel"))
+addEventListener('pageshow',e=>{
+  if(!e.persisted)return
+  if(!memoryOnly)drafts=readList('drafts').filter(validDraft)
+  try{document.documentElement.dataset.theme=localStorage.getItem('shuimu:theme')||'light'}catch{}
+  if(dialog.open && trail.at(-1)?.id==='desk')desk({})
+})
+const editing=history.state?.editing
+if(editing && drafts.some(d=>d.id===editing))open('write',editing)
+else if(Object.hasOwn(panels,args.get('panel')))open(args.get('panel'))
