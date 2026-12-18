@@ -21,7 +21,7 @@ npm run preview
 | [工作台](http://127.0.0.1:4100/?panel=desk) · [问题目录](http://127.0.0.1:4100/?panel=directory) | 继续研究、查看本机收藏，进入公开协作项目 |
 | [品牌总览](http://127.0.0.1:4100/brand/) · [手册](http://127.0.0.1:4100/manual/) | 图版年表、素材库、物料与设计依据 |
 
-[门户与素材来源](docs/portal.md) · [征题说明、离线手机文件和独立服务](submission/README.md)
+[门户与素材来源](docs/portal.md) · [复算圆柱绕流](scripts/wake/README.md) · [征题说明、离线手机文件和独立服务](submission/README.md)
 
 ## 中断后继续
 
