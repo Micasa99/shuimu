@@ -106,14 +106,14 @@ export const news=[
 ]
 
 export const problems=[
-  {id:'kepler',name:'恒星的变暗会重复出现吗？',by:'物理与天文',plate:14,topic:'开普勒恒星观测',
+  {id:'kepler',name:'恒星的变暗会重复出现吗？',by:'物理与天文',topic:'开普勒恒星观测',
     note:'选定一颗恒星，分别分析两个观测窗口的光变曲线。把用于判断周期的证据和可能造成误判的噪声一起交给下一位研究者。',
     seed:'在开普勒的两段恒星光变曲线中，检验亮度下降能否以相同周期重现，并排查噪声造成的误判。',repo:'kepler-star-map'},
-  {id:'plant',name:'哪些野草适合成为新作物？',by:'生命科学',plate:16,topic:'新作物筛选',
+  {id:'plant',name:'哪些野草适合成为新作物？',by:'生命科学',topic:'新作物筛选',
     note:'从公开资料中找出有潜力的野生或少用植物，比较利用价值、已有证据和还需要验证的问题。',seed:'整理有潜力的野生作物文献，比较食用历史、产量证据和研究空白，附上可复核的来源。',repo:'wild-plants-as-new-crops'},
-  {id:'wake',name:'圆柱后的涡旋何时开始脱落？',by:'流体力学',plate:15,topic:'涡街数值实验',
+  {id:'wake',name:'圆柱后的涡旋何时开始脱落？',by:'流体力学',topic:'涡街数值实验',
     note:'这段动画来自二维圆柱绕流计算。它展示单一雷诺数下的尾流，无法单独确定涡脱落的临界值。要回答标题里的问题，还要扫描多个雷诺数并比较网格分辨率。',seed:'扫描不同雷诺数下的圆柱绕流，比较尾流信号与网格分辨率对涡脱落判断的影响。'},
-  {id:'poincare',name:'庞加莱猜想的形式化证明如何协作复核？',topic:'形式化协作',by:'数学',plate:17,repo:'poincare-conjecture',
+  {id:'poincare',name:'庞加莱猜想的形式化证明如何协作复核？',topic:'形式化协作',by:'数学',repo:'poincare-conjecture',
     note:'这里关注计算机可复核的证明工程。查看项目的子任务、证明文件与复核记录，选择一个环节参与讨论。',seed:'整理庞加莱猜想形式化项目的模块依赖，区分已有证明、工程验证和仍在审阅的部分。'}
 ]
 export const contestURL='./submit/?demo=login'

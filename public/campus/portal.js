@@ -1,3 +1,4 @@
+import { illustrationFor, artworkURL, declaredDiscipline } from '../kit/graphics/research/match.js'
 import { trialDrafts } from '../submit/drafts.js'
 import { news, resources, problems, events, menu, contestURL, exampleURL } from './library.js'
 
@@ -189,9 +190,16 @@ function eventRow(e){
 function resourceRow(r){
   return openBtn(r.id,'<span class="stamp">'+icon(r.icon)+'</span><span><b>'+r.name+'</b><small>'+r.brief+'</small></span><span class="org">'+r.by+'</span>'+icon('right'),'resource-row')
 }
+// One choice per problem, shared between the card and the detail panel.
+const artworkByProblem=new Map(problems.map(p=>[p.id,illustrationFor(p)]))
+function problemImage(p,cls=''){
+  const image=artworkByProblem.get(p.id) ?? illustrationFor(p)
+  return '<img class="'+cls+'" loading="lazy" decoding="async" src="'+esc(artworkURL(image))+
+    '" style="object-position:'+image.focus+' center" alt="'+esc(image.title)+'（示意）">'
+}
 function card(p){
-  return openBtn(p.id,'<span class="artwork"><img loading="lazy" src="./kit/graphics/plates/900/plate-'+p.plate+'.jpg" alt=""></span>'+
-    '<span class="subject">'+p.by+'<i></i>'+p.topic+'</span><b>'+p.name+icon('go')+'</b>','project')
+  return openBtn(esc(p.id),'<span class="artwork">'+problemImage(p)+'</span>'+
+    '<span class="subject">'+esc(p.by)+'<i></i>'+esc(p.topic)+'</span><b>'+esc(p.name)+icon('go')+'</b>','project')
 }
 function filter(selector,tags,render){
   const box=$(selector)
@@ -215,12 +223,19 @@ const selectResource=filter('#resourceTypes',groups,t=>{
   const list=t==='常用'?resources.slice(0,6):resources.filter(r=>r.type===t)
   $('#resourceList').innerHTML=list.map(resourceRow).join('')
 })
-const selectProblems=filter('#problemTypes',['精选','数学与物理','生命科学','竞赛'],t=>{
+function problemSection(p){
+  const subject=declaredDiscipline(p) || artworkByProblem.get(p.id).discipline
+  if(['bio','zoo','plants'].includes(subject))return '生命科学'
+  if(['math','physics','astro','fluid'].includes(subject))return '数学与物理'
+  return '其他学科'
+}
+const problemSections=['数学与物理','生命科学','其他学科'].filter(label=>problems.some(p=>problemSection(p)===label))
+const selectProblems=filter('#problemTypes',['精选',...problemSections,'竞赛'],t=>{
   if(t==='竞赛'){
     $('#problemList').innerHTML='<div class="featureBrief"><img src="./campus/img/call-series.webp" alt="挑战赛三个阶段的月面海报"><div><h3>首届科学智能开放挑战赛</h3><p>征榜、发榜、揭榜、开榜。日期与赛制为示意，以正式通知为准。</p>'+openBtn('contest','查看赛程'+icon('go'),'primary')+'</div></div>'
     return
   }
-  const shown=t==='精选'?problems.slice(0,3):problems.filter(p=>(p.id==='plant')===(t==='生命科学'))
+  const shown=t==='精选'?problems.slice(0,3):problems.filter(p=>problemSection(p)===t)
   $('#problemList').innerHTML=shown.map(card).join('')
 })
 
@@ -296,8 +311,7 @@ function details(item){
       media='<video controls muted playsinline loop poster="'+filmPath()+'.webp" src="'+filmPath()+'.mp4" '+(reduce.matches?'':'autoplay')+'></video>'
       extra='<dl><dt>演示条件</dt><dd>雷诺数 Re = 140，圆柱直径为 20 个网格间距</dd><dt>方法</dt><dd>二维格子玻尔兹曼模拟，从速度场计算示踪线。横轴为距圆柱中心的距离，与直径之比。</dd></dl>'
     }else{
-      const art=id==='kepler'?'./campus/img/sky-mobile.webp':'./kit/graphics/plates/900/plate-'+item.plate+'.jpg'
-      media='<img class="poster" src="'+art+'" alt="问题示意">'
+      media=problemImage(item,'poster')
     }
     links='<button class="primary" data-open="write" data-seed="'+id+'">用这个问题开题'+icon('go')+'</button>'
     if(item.repo)links+=goLink('查看协作项目','https://shoal.club/shoal/'+item.repo)
