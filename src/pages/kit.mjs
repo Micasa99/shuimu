@@ -48,7 +48,7 @@ ${sheet([tile('logo/lockup-tsinghua.svg', { cls: 'wide', cap: 'lockup-tsinghua.s
 ${sec('plates', '图版 I–XVIII', '顺序就是年代：可以取连续的一段，不能打乱，不能抽掉中间一张却保留编号。I–XIII 是历史原件，XIV–XVII 是示意的半刻样张，XVIII 是空版。仓库里是 1600 px（<code>900/</code> 给网页）；名字、年份、画法、出处、许可都在 <a href="' + url('/kit/graphics/plates/sequence.json') + '">sequence.json</a>，图注从这里取。', html`
 <div class="plates">${seq.map((p) => html`<a href="${url('/kit/graphics/plates/' + p.file)}" target="_blank"><img src="${url('/kit/graphics/plates/900/' + p.file)}" alt="${p.zh}" loading="lazy"><span class="cp"><span class="n">${p.n}</span><span class="y">${p.year}</span><br>${p.short}<small>${p.credit ? `${p.credit} · ${p.licence}` : p.manner_zh}</small></span></a>`)}</div>`)}
 
-${sec('research', '科研配图', '「问题与协作」按题目内容自动选图。输入题名试配，或按学科和色彩选取。每幅均为 1720 × 800 的 WebP 插图，由 AI 生成，仅供主题示意，不计入图版年表。', researchLibrary())}
+${sec('research', '科研配图', '「问题与协作」按题目内容自动选图。输入题名试配，或按学科和色彩选取。每幅均为 1720 × 800 的 WebP 插图，由 AI 生成，仅供主题示意，不计入图版年表。另见 <a href="' + url('/kit/graphics/plates-52/') + '">52 张续图版</a> 和 <a href="' + url('/docs/collections/#院系海报选样') + '">院系海报选样</a>。', researchLibrary())}
 
 ${sec('proofs', '半刻样张', '刻好的线是验证过的，细虚线是还在做的，淡彩只铺在刻好的部分。八张都是算出来的矢量图，画的是一类问题，不是成果，当赛题用时写“示意”。<code>-night</code> 是深底，<code>states/</code> 是五态。', html`
 ${sheet(proofs.map((p) => tile('graphics/proofs/' + p.file, { cap: `${p.n} ${p.zh} · ${p.file}` })), 4)}

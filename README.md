@@ -27,6 +27,8 @@ npm run preview
 
 [素材库中的科研配图](http://127.0.0.1:4100/kit/#research)收录 12 个学科的 100 张横图。门户根据题名和学科在本机选图，题目卡片与详情共用配图。可在素材库中输入中英文题名、按学科或色彩筛选并下载。详见[素材目录与匹配规则](public/kit/graphics/research/README.md)。
 
+[扩展素材清单与出处](docs/collections.md) · [52 张续图版](public/kit/graphics/plates-52/) · [6 张院系海报](public/kit/graphics/posters/)
+
 ## 中断后继续
 
 首页的「发起研究」会自动暂存。刷新可回到编辑中的提纲，关闭后可从工作台继续。征题试写按校内、校外、自由试写和示例改写分开保存。在工作台的「征题试写」下可以继续，或在编辑器顶部管理草稿。
