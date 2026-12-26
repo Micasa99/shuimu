@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>征题收件台</title><link rel="icon" href="{{rel}}/a/favicon.svg">
+<style>
+:root{--bg:#fff;--soft:#f6f5f3;--text:#1f1d1a;--two:#5c5961;--rule:#e4e2e6;--tone:#4c3f60;--on:#fff;--bad:#a33a35;color-scheme:only light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+main{width:min(100% - 32px,1240px);margin:0 auto;padding:22px 0 80px}[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}h1{font-size:20px;font-weight:600}
+.b{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;background:var(--soft);text-decoration:none;color:inherit;position:relative;white-space:nowrap}.b.on,.go{background:var(--tone);color:var(--on)}.b.s{min-height:34px;padding:0 12px;font-size:14px}.b:disabled{opacity:.4;cursor:default}.b input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.two{color:var(--two);font-size:13.5px}.bad{color:var(--bad)}
+input:not([type]),input[type=password],input[type=search],textarea{width:100%;min-height:44px;padding:9px 14px;border:0;border-radius:12px;background:var(--soft);font-size:16px;outline-color:var(--tone)}
+#login{max-width:340px;margin:22vh auto 0;display:grid;gap:12px}
+.sums{display:flex;flex-wrap:wrap;gap:12px 44px;margin:16px 0 10px}.sums button{text-align:left}.sums b{display:block;font-size:30px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums}.sums button:hover span{text-decoration:underline}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;font-size:14px}.facts dt{color:var(--two)}
+details summary{cursor:pointer;font-size:14px;padding:6px 0}
+.tools{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--rule)}.tools input{flex:0 1 250px;min-height:38px}#only{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 0;min-width:min(100%,420px)}
+.row{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline;scroll-margin:110px 0 20px}.row:hover,.row:focus-visible,.row.here{background:var(--soft)}.row b{font-weight:500;font-size:16px;overflow-wrap:anywhere}.row .n{color:var(--two);font-variant-numeric:tabular-nums}.row p{grid-column:2/-1}.tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:end}.tag{padding:1px 9px;border-radius:99px;background:var(--soft);font-size:13px;white-space:nowrap}:is(.row:hover,.row:focus-visible,.row.here) .tag{background:var(--bg)}.hot{color:var(--tone);font-weight:500}
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(100%,680px);max-width:none;background:var(--bg);color:var(--text);overflow:auto;outline:0}dialog::backdrop{background:#0006}.one{padding:0 24px 80px}.one h2{font-size:22px;line-height:1.45;font-weight:600;margin:12px 0 4px;overflow-wrap:anywhere}.one dt{margin-top:16px;color:var(--two);font-size:13.5px}.one dd{white-space:pre-line;overflow-wrap:anywhere;font-size:16px}
+.bar{position:sticky;top:0;z-index:1;margin:0 -24px;padding:12px 24px 10px;background:var(--bg);border-bottom:1px solid var(--rule);display:grid;gap:8px}.bar .acts{align-items:center}.bar>.acts>:last-child{margin-left:auto}.bar p{margin-top:6px}.one textarea{margin-top:12px}
+.hang{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 16px;align-items:start;margin-top:16px}.hang img{width:120px;border-radius:6px;display:block}.hang form,.hang .acts{margin-top:10px}.hang form{display:flex;flex-wrap:wrap;gap:8px}.hang form input{flex:1 1 200px}.said{margin-top:14px}.said .two{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.said>p+p{white-space:pre-line;overflow-wrap:anywhere;font-size:16px}.gift{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px}.art{width:220px;border-radius:12px;display:block;margin-top:16px}
+#say{position:fixed;left:50%;bottom:28px;translate:-50% 0;margin:0;width:max-content;max-width:calc(100vw - 32px);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:99px;z-index:9}dialog #say{left:calc(100vw - min(100vw,680px)/2)}
+@media(max-width:700px){header .b{min-height:36px;padding:0 11px;font-size:13.5px}header .acts{gap:6px}.sums{gap:10px 34px}#only{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;min-width:100vw}.tools input{flex:1 1 100%}.tags{grid-column:2;justify-content:start}.one{padding:0 16px 80px}.bar{margin:0 -16px;padding:10px 16px}.hang{grid-template-columns:84px minmax(0,1fr)}.hang img{width:84px}}
+.ask{margin:14px 0 4px;padding:12px 16px;border-radius:12px;background:var(--soft);line-height:1.7;overflow-wrap:anywhere}.ask b{display:block;font-weight:600}.shots{margin-top:16px}.shot-row{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.shot-row figure{width:132px;margin:0;font-size:13px;line-height:1.5}.shot-row figure>button:first-child{display:block;width:132px;height:100px;border-radius:10px;overflow:hidden;background:var(--soft);cursor:zoom-in}.shot-row img{display:block;width:100%;height:100%;object-fit:cover}.shot-row figcaption{margin-top:5px;overflow-wrap:anywhere}.shot-row .s{margin-top:4px}
+</style>
+<link rel="stylesheet" href="{{rel}}/pics.css">
+</head>
+<body><main>
+<form id="login" hidden><h1>收件台</h1><p class="two">口令由组委会发给每位负责人，一人一个。</p><p class="two" id="thu" hidden>在名单里的，<a href="./">到首页右上角登录清华账号</a>，点开自己的名字就进得来，不用口令。</p><input id="key" type="password" autocomplete="current-password" aria-label="口令" placeholder="口令"><button class="b go" style="justify-content:center">进去</button><p class="bad" id="no" role="alert"></p></form>
+<div id="desk" hidden>
+<header><h1>征题收件台</h1><a class="b go" href="desk/data" style="margin-left:auto">数据</a><div class="acts"><a class="b" id="judges" title="只有题目、研究内容和附件名，选了公开的才有姓名">评委表</a><a class="b" href="api/desk/export.csv">全部导出</a><label class="b"><span id="group">放群二维码</span><input type="file" accept="image/png,image/jpeg"></label><label class="b"><span id="wx">放联系微信码</span><input type="file" data-to="contact" accept="image/png,image/jpeg"></label><button class="b" id="again">刷新</button></div></header>
+<p class="two" id="state"></p>
+<div class="sums" id="sums"></div>
+<dl class="facts" id="facts"></dl>
+<div class="tools"><input type="search" id="q" placeholder="搜题号、姓名、正文" aria-label="搜索"><div id="only"></div></div><div id="list"></div>
+</div></main>
+<dialog id="one" tabindex="-1" aria-label="一道题"></dialog><p id="say" role="status" hidden></p>
+<script type="module" src="{{rel}}/desk.js"></script></body></html>

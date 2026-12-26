@@ -1,0 +1,242 @@
+/* 电脑上写题。回到最初的摊开布局：页眉还在，卡立在左边，直接写在卡上，从写到刻好一步不挪；
+   右边一列安静地换内容，始终是几条细线：先是三句提示，再是五行署名，交完是三段可以补的话。 */
+html{scrollbar-gutter:stable}
+/* 卡上的字不经过页面的字体子集：那里只有几个英文字母，会和别的字体混在一个词里 */
+.w,.last{--type:"Title Serif","Songti SC","Noto Serif CJK SC",serif}
+.w{--col:clamp(440px,25vw,560px);height:100vh;height:100dvh}
+.w[open]{display:flex;flex-direction:column;animation:come 420ms var(--ease-cut)}
+@keyframes come{from{opacity:0}}
+
+/* 页眉和页面上的是同一条，只把右边的按钮换成收起 */
+.w-top{flex:none;position:relative;z-index:5;display:flex;align-items:center;height:var(--top);padding:0 var(--pad);background:var(--bg)}
+.w-home{display:block;margin-right:auto}
+.w-home img{display:block;height:23px;width:auto}
+.w-links{display:flex;align-items:center;gap:26px;font-size:14px}
+.w-links a{text-decoration:none}
+.w-links a:hover{text-decoration:underline;text-underline-offset:6px}
+.w-nav{display:none}
+.w-kept{margin-right:26px}
+.w-top .who{margin-left:26px}
+.w-x{display:flex;align-items:center;gap:7px;width:auto;height:38px;margin-left:26px;padding:0 15px 0 18px;border:1px solid var(--rule);border-radius:99px;font-size:14px}
+.w-x:after{content:"收起";order:-1}
+.w-x svg{width:15px;height:15px}
+.w-x:hover{border-color:currentColor}
+
+/* 卡和右边一列。最后一幕用同样的尺寸，从那里打开时卡不动 */
+.w-main{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:var(--card) minmax(0,var(--col));gap:clamp(40px,7vw,112px);align-items:start;justify-content:center;padding:0 var(--pad);overflow:hidden auto;overscroll-behavior:contain}
+.last{grid-template-columns:var(--card) minmax(0,clamp(440px,25vw,560px));gap:clamp(40px,7vw,112px)}
+@media(max-aspect-ratio:9/10){.w,.last{--card:min(40vw,calc((100svh - 250px)*.69))}}
+.w-card{position:sticky;top:0;z-index:2;display:grid;align-items:center;height:calc(100vh - var(--top));padding-bottom:36px}
+.w-card>*{grid-area:1/1}
+.w-card .q,.live{position:relative;width:var(--card)}
+.w-talk{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--top));padding:24px 0 60px}
+.w[data-view=card] .w-talk{padding:10px 0 26px}
+.w .q-art img,.last .q-art img{padding:10%}
+/* 字的位置照活的题卡那张画布来（caption 基线 97.67，题目第一行基线 --b，字号 --t，都是卡宽的百分之几），交的那一下字不动 */
+.w .q-cap,.last .q-cap{margin-top:calc(5.27cqw - 1.157em);font:400 max(11px,3cqw)/1.5 var(--type)}
+.w .q-cap small{flex:none}
+.w .q h3,.last textarea,.q-ask .f.bare textarea{position:absolute;left:7.35cqw;width:85.3cqw;top:calc(var(--b,105.33)*1cqw - var(--t,6.333)*1.081cqw);margin:0;letter-spacing:0}
+.q-ask,.q-ask .f{position:static}
+/* 写错了、快写满了，都说在三段线的上面 */
+.q-ask .wrong,.q-ask .count{position:absolute;bottom:16.6cqw;margin:0;font-size:max(12px,2.7cqw);line-height:1.5}
+.q-ask .wrong{left:7.6cqw}.q-ask .count{right:7.6cqw}
+.w .q h3{font-family:var(--type);font-size:calc(var(--t,6.333)*1cqw)!important;line-height:1.34;cursor:text}
+.w .q h3 span{display:block;white-space:nowrap}
+.q-ask .f.bare textarea,.last textarea{font:400 calc(var(--t,6.333)*1cqw)/1.34 var(--type)}
+.w[data-step=ask] .q h3,.w:not([data-step=ask]) .q-ask{display:none}
+/* 手里这张一直垫在下面，影子也由它出；活的那张画好了才盖上来，字对着字，换的那一下看不出来 */
+.w .live{z-index:1;background:none;box-shadow:none}
+.live:not([data-state]),.live[data-state=failed]{visibility:hidden}
+.live[data-state]{animation:over 360ms}
+@keyframes over{from{opacity:0}}
+.w:is([data-step=ask],[data-step=who]) .live{display:none}
+/* 题还没写完整时，活的那张只盖住图版：字、署名和三段线还是手里这张的，左边写到哪儿就刻到哪儿 */
+.w .live{clip-path:inset(0);transition:clip-path 700ms var(--ease-cut)}
+.w:not([data-view=card]) .live[data-state=hold]{clip-path:inset(5.1% 7.5% 36.2%)}
+.w[data-view=card] .q-way,.w[data-card]:not([data-card=hold]) .q-way{visibility:hidden}
+
+/* 右边一列 */
+.step,.w-page{animation:col 420ms var(--ease-cut)}
+@keyframes col{from{opacity:0;transform:translateY(10px)}}
+.step h2,.w-page h2{font-size:clamp(34px,3.5vw,54px);line-height:1.36;letter-spacing:.03em}
+.step .say,.w-page .say{margin-top:14px;font-size:16px;line-height:1.75}
+.w h4,.eggs p{font-weight:400;font-size:14px;color:var(--text-2)}
+.eggs{margin-top:28px}
+.eggs p{margin-bottom:4px}
+.eggs button{min-height:50px;font:400 17px/1.6 "Title Serif",var(--head);transition:color var(--t-1),border-color var(--t-1)}
+.eggs button:hover,.eggs button[aria-pressed=true]{color:var(--tone);border-color:currentColor}
+.w-acts{margin-top:32px;gap:28px;font-size:16px;color:var(--text)}
+.w-acts .next{gap:16px}
+.w-acts .next svg{display:block}
+/* 用 Word 填：和右边一列的细线是一家，不另起一个框；文件可以直接拖进来 */
+.w-word{margin-top:30px;padding-top:20px;border-top:1px solid var(--rule)}
+.w-word>div{gap:10px}
+.w.drop:after,.last.drop:after{content:"松手，读这份提交表";position:absolute;z-index:9;inset:14px;display:grid;place-items:center;border:1.5px dashed var(--tone);border-radius:16px;background:color-mix(in srgb,var(--bg) 90%,#0000);font:300 clamp(28px,3vw,44px)/1.4 var(--head);color:var(--tone);pointer-events:none}
+.fold summary{font-size:14px;color:var(--text-2);cursor:pointer;list-style:none;display:flex;align-items:center;min-height:48px}
+.fold[open] summary{display:none}
+.fold:not([open]){border-bottom:1px solid var(--rule)}
+
+/* 署名：一行一样，写在线上，不摆框 */
+.step[data-key=who] .say{margin-bottom:18px}
+.pair{display:block}
+.step[data-key=who]>.f,.pair .f,.fold .f{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;margin:0;min-height:58px;border-bottom:1px solid var(--rule);transition:border-color var(--t-1),box-shadow var(--t-1)}
+.step[data-key=who] .name{margin:0;font-weight:400;font-size:15px;color:var(--text-2)}
+.step[data-key=who] .f :is(input:not([type=radio],[type=checkbox]),select){min-height:56px;padding:0;background:none;border-radius:0;font-size:17px}
+.step[data-key=who] .f :is(input,select):focus,.step[data-key=who] .mailbox:focus-within{box-shadow:none}
+.step[data-key=who] .f:focus-within{border-color:var(--tone);box-shadow:0 1px var(--tone)}
+.step[data-key=who] .f.bad{border-color:var(--bad);box-shadow:0 1px var(--bad)}
+.step[data-key=who] .mailbox{background:none}
+.step[data-key=who] .f .mailbox select{font-size:15px;max-width:none}
+.step[data-key=who] .wrong{grid-column:2;margin:-3px 0 12px;line-height:1.4}
+.step[data-key=who] .pick .wrong{margin-top:4px}
+.step .bad :is(input,textarea,.mailbox),.step .bad:is(.f)>:is(input,textarea){box-shadow:none}
+.step[data-key=who] .picks{gap:2px;margin-left:-11px}
+.step[data-key=who] .picks span{padding:6px 11px;min-height:38px;background:none;white-space:nowrap}
+.step[data-key=who] .picks label:hover input:not(:checked)+span{background:var(--soft)}
+.step[data-key=who] .picks input:checked+span{background:var(--primary-bg)}
+.finds{position:absolute;z-index:4;left:78px;right:0;top:calc(100% + 1px);display:grid;gap:0;padding:6px;background:var(--bg);border-radius:0 0 12px 12px;box-shadow:0 0 0 1px var(--rule),0 24px 44px -20px #17111c80}
+.finds:empty{display:none}
+.finds button{margin:0;min-height:42px;padding:0 12px;border-radius:8px;background:none;font-size:16px;text-align:left}
+.finds button:is(:hover,.on){background:var(--soft)}
+.agree{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:20px}
+.agree label:not(:nth-last-of-type(1)){flex:1 0 100%}
+.agree input{width:20px;height:20px}
+.agree summary{margin:0;min-height:0;cursor:pointer}
+.agree details[open]{flex:1 0 100%;margin-top:6px}
+.agree details p{margin:8px 0 0}
+
+/* 交完以后：先说收到了，再是那张卡能拿去做什么，再是可以接着改的五段；其余的收在一行里 */
+.p-now{min-height:108px}
+.p-now>.primary{margin-top:18px;min-height:52px;padding:0 30px}
+.p-share{margin-top:18px;gap:8px 28px;align-items:center}
+.p-share>*{min-height:44px;padding:0;background:none;border-radius:0;color:var(--text-2)}
+.p-share>*:hover{color:var(--text)}
+.p-share .primary{min-height:52px;padding:0 28px;border-radius:99px;background:var(--primary-bg);color:var(--primary-fg);font-size:16px}
+.p-parts{margin-top:26px}
+.p-parts h4{margin-bottom:4px}
+.part{grid-template-columns:auto minmax(0,1fr) auto;gap:0 20px;min-height:58px;padding:0;transition:color var(--t-1),border-color var(--t-1)}
+.part b{font:400 17px/1.6 "Title Serif",var(--head)}
+.part small{grid-area:1/2;font-size:14px;text-align:right;transition:opacity var(--t-1)}
+.part:not(.done,:hover,:focus-visible) small{opacity:0}
+.part span{grid-area:1/3}
+.part:hover{color:var(--tone);border-color:currentColor}
+.w .line{margin-top:20px;font-size:14px}
+.line .link{min-height:0;font-size:inherit}
+.p-rest{margin-top:14px}
+.p-rest>summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;color:var(--text-2);list-style:none;cursor:pointer}
+.p-rest>summary:after{content:"";width:6px;height:6px;margin-top:-4px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);transition:transform var(--t-2)}
+.p-rest[open]>summary:after{margin-top:3px;transform:rotate(225deg)}
+.p-rest>summary:hover{color:var(--text)}
+.p-rest>*+*{margin-top:24px}
+
+/* 赞。和上面的分享、下面的修改一起，1440×900 要放得下一屏 */
+.w[data-card=done] .p-now{min-height:0}
+.p-gifts{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.p-gifts h4{font-size:16px;color:var(--text)}
+.p-gifts ol{gap:0 10px;margin-top:10px}
+.p-gifts li img{aspect-ratio:3/2}
+.p-gifts .hint{margin-top:8px}.p-hang{margin-top:10px}
+.p-gifts .p-moments{margin-top:12px;padding-top:12px}.p-gifts .p-moments img{width:120px;aspect-ratio:3/2}.p-moments .hint{margin-top:0}.p-moments .soft{min-height:36px;margin-top:6px}
+.p-said{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}.p-said h4{font-size:16px;color:var(--text)}
+.p-open{margin-top:8px;padding-top:4px}.p-open>div,.p-open .link{min-height:32px}.p-gifts~.line{margin-top:10px}.p-gifts~.p-rest{margin-top:2px}
+
+/* 刻的时候跑出卡外的线，在卡后面 */
+.rays{position:absolute;z-index:-1;right:calc(100% - 6px);pointer-events:none}
+.w:is([data-step=ask],[data-step=who]) .rays{display:none}
+/* 写和署名时靠下的三段线，刻的时候升到题目下面，成了进度条 */
+.live-bar{animation:lift 900ms var(--ease-cut)}
+@keyframes lift{from{transform:translateY(11.5cqw)}}
+
+/* 页面最后一幕和面板第一步是同一幅，从那里接着写时只有右边一列在换 */
+.last .side>p{margin:14px 0 0;line-height:1.75}
+.last .side .primary{margin-top:32px}
+.last .side .primary{gap:16px}
+.last .side .by-word{margin-top:30px;padding-top:20px;border-top:1px solid var(--rule)}
+.last .side h2{line-height:1.36;letter-spacing:.03em}
+
+/* ---- 工作台：说清楚的几块。左边写，右边是正在刻的那张卡和还差的几处 ---- */
+.w.bench{--card:min(clamp(220px,20.5vw,340px),calc((100vh - 340px)*.69))}
+.w.bench .w-main{grid-template-columns:minmax(0,1fr) var(--card);gap:clamp(44px,6vw,108px);justify-content:stretch;padding-inline:max(var(--pad),calc((100vw - 1480px)/2))}
+.w.bench .w-card{order:2;height:auto;align-items:start;align-content:start;padding:38px 0 24px}
+.w.bench .w-talk{order:1;justify-content:flex-start;padding:34px 0 44px}
+.w.bench .w-side{display:grid;gap:14px;grid-area:2/1;margin-top:28px;animation:col 500ms 200ms var(--ease-cut) backwards}
+.w-left{font-size:14px;line-height:2;color:var(--text-2)}.w-left b{display:block;font-weight:400}.w-left .link{min-height:0;margin-right:12px;font-size:inherit;color:var(--text);white-space:nowrap}
+.w-side .draw{margin:0;align-items:flex-start;font-size:14px;line-height:1.6}.w-side .draw small{display:block;margin:0;font-size:12.5px}
+.w-side .primary{min-height:52px;justify-content:center}
+.w.bench.flow .w-word{display:none!important}
+.w.bench #notice{top:calc(var(--top) + 24px);bottom:auto}
+/* 最上面：第几题、题目、是谁。题目点进去就能改 */
+.w.bench .w-head{display:block;animation:col 420ms var(--ease-cut)}
+.w-eye{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:14px;color:var(--text-2)}
+.w-eye p{display:flex;align-items:center;gap:0 24px;white-space:nowrap}
+.w-eye b{display:flex;align-items:center;gap:14px;margin-right:-10px;font:400 16px/1 var(--head);letter-spacing:.06em;color:var(--tone)}.w-eye b:after{content:"";width:36px;height:1px;background:currentColor;opacity:.6}
+.w-eye :is(a,.choose){display:inline-flex;align-items:center;gap:7px;min-height:36px;color:var(--text-2);text-decoration:none;cursor:pointer}.w-eye :is(a,.choose):hover{color:var(--tone)}.w-eye svg{width:17px;height:17px}
+.w-title{text-wrap:pretty;display:block;width:100%;margin:8px 0 0 -.03em;padding:2px 0;border:0;border-radius:6px;background:none;resize:none;overflow:hidden;font:400 clamp(28px,2.75vw,46px)/1.36 var(--type);color:var(--text);outline:0}
+.w-title:focus{box-shadow:0 2px var(--tone);border-radius:0}
+.w-by{margin-top:6px;font-size:15px;color:var(--text-2)}.w-by .link{min-height:32px;margin-left:16px;font-size:14px}
+/* 页签和帮手一条，往下写时停在顶上 */
+.w.bench .w-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;position:sticky;top:0;z-index:3;margin-top:18px;padding:12px 0;background:var(--bg)}
+.w-tabs{display:flex;padding:4px;border-radius:99px;background:var(--soft)}
+.w-tabs button{height:42px;gap:9px;padding:0 20px;font:400 17px/1 var(--head);letter-spacing:.02em}.w-tabs button:hover{color:var(--text)}
+.w-tabs i{display:none}
+.w-help{display:flex;gap:4px;margin-right:-12px}.w-help button{padding:0 12px;font-size:14.5px}
+/* 一行一样：左边说要写什么，右边写 */
+.told h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.told .say{margin:12px 0 0;font-size:15px}
+.told .eg{margin:14px 0 6px;max-width:52em}
+.told>.f{display:grid;grid-template:auto 1fr/minmax(150px,220px) minmax(0,1fr);gap:4px clamp(24px,3vw,44px);margin-top:30px}
+.told>.f[hidden]{display:none}
+.told>.f>.name{margin:9px 0 0;font-size:16px;line-height:1.5}
+.told>.f>.help{grid-column:1}
+.told>.f>.in{grid-area:1/2/span 2}
+.told textarea{padding:16px 20px;border-radius:20px;font-size:16.5px;line-height:1.75}
+.told input:not([type=radio],[type=checkbox],[type=file]){min-height:54px;padding:0 20px;border-radius:20px;font-size:16.5px}
+.told .picks{gap:8px;padding-top:2px}.told .picks span{padding:7px 17px;min-height:42px;line-height:28px;font-size:15px}
+.told .picks label:hover input:not(:checked)+span{box-shadow:inset 0 0 0 1px var(--rule)}
+.told .picks input:checked+span{background:color-mix(in srgb,var(--tone) 9%,var(--bg));color:var(--tone);box-shadow:inset 0 0 0 1.5px var(--tone)}
+.told h4{margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
+.step[data-key=sign]>.f{grid-template-columns:minmax(200px,300px) minmax(0,1fr);margin-top:24px}
+.told .files:not(:empty){margin-bottom:12px}.told .choose{min-height:46px;padding:0 20px;border-radius:99px;text-decoration:none;box-shadow:inset 0 0 0 1px var(--rule)}.told .choose:hover{box-shadow:inset 0 0 0 1px currentColor}
+.w.bench .w-acts{flex-direction:row-reverse;margin-top:34px;gap:26px}.w.bench .next.dup{display:none}
+.told .f :is(textarea,input):focus{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--tone),0 10px 30px -18px #17111c73}
+.w.bench .w-acts .next{background:none;color:var(--text);box-shadow:inset 0 0 0 1px var(--rule)}.w.bench .w-acts .next:hover{box-shadow:inset 0 0 0 1px currentColor}
+/* 通读、改名字也在工作台上：宽窄收一收，读起来不累 */
+.w.bench .w-page{max-width:820px}.w.bench .step[data-key=who]{max-width:600px}
+.w.bench:is([data-step=who],[data-view=review]) .w-bar{border-bottom:1px solid var(--rule)}
+.w.bench :is(.step[data-key=who] h2,.w-page h2){margin-top:18px;font-size:clamp(26px,2.3vw,36px)}
+/* 矮屏：题目那几行收紧，地方留给要写的 */
+@media(max-height:760px){.w.bench .w-talk{padding-top:16px}.w.bench .w-card{padding-top:20px}.w-title{margin-top:2px;font-size:clamp(24px,2vw,30px)}.w-by{margin-top:0;font-size:14px}.w.bench .w-bar{margin-top:6px;padding:8px 0}.w-tabs button{height:37px;padding:0 17px;font-size:16px}.told>.f{margin-top:20px}.told .say{margin-top:6px}}
+.p-head{position:relative}.p-again{position:absolute;right:0;top:-4px}
+@media(max-width:1080px){.told>.f,.step[data-key=sign]>.f{grid-template:auto auto auto/minmax(0,1fr);gap:4px}.told>.f>.in{grid-area:auto}.told>.f>.name{margin-top:0}.w-eye p:last-child{gap:0 14px}.w-eye p:first-child{font-size:0}}
+
+/* 核对 Word 表：左边栏名，右边内容，和署名那页一个样子 */
+.sum{margin-top:22px;border-top:1px solid var(--rule)}
+.sum>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px;padding:14px 52px 14px 0}
+.sum dt{font-size:14px;line-height:1.75}
+.sum dd{grid-column:2;font-size:16px}
+.w-page>.agree{margin-top:24px}
+.w-page h4+.sum{margin-top:6px}.w-page .sum+h4{margin-top:30px}
+.sum .blank dd{color:var(--text-2)}
+
+/* 你的题：指到哪一道，左边的卡上就是哪一道 */
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:17px 0;transition:color var(--t-1),border-color var(--t-1)}
+.row span{font-size:19px}
+.row:is(:hover,:focus-visible){color:var(--tone);border-color:currentColor}
+.w-page h2+.row{margin-top:18px}
+.finding{margin-top:34px}
+.finding .mailbox{background:none;border-radius:0;border-bottom:1px solid var(--rule)}
+.finding .mailbox:focus-within{box-shadow:0 1px var(--tone);border-color:var(--tone)}
+.finding input{padding-left:0}
+.w[data-view=list] .q-way{visibility:hidden}
+.w[data-view=list] .q h3{cursor:default}
+.w .q-art img.full{padding:0}
+.w[data-view=review] h2{font-size:clamp(28px,2.6vw,40px)}
+
+/* 收起来的那一行里面 */
+.p-rest .do{display:flex;flex-wrap:wrap;gap:0 28px}
+.p-rest .do button{min-height:40px;padding:0;background:none;color:var(--tone);text-decoration:underline;text-underline-offset:4px}
+.p-rest .more{margin-top:14px}
+.p-rest .later .f,.p-rest .more .f{margin-top:14px}
+.p-rest .name{font-weight:400}
+.p-rest .picks span{padding:6px 15px;min-height:38px}
+
+[data-theme=dark] .w .q-face:focus-within{box-shadow:0 0 0 2px var(--purple-night),0 44px 80px -30px #000}

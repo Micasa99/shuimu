@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="format-detection" content="telephone=no">
+<title>{{title}}</title>
+<meta name="description" content="大家提出、还没有答案的科学问题。想知道答案，就点个赞；有想法，写下你的。">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="大家提出、还没有答案的科学问题。{{contest}}正在征题。">
+<meta property="og:image" content="{{home}}share.jpg">
+<link rel="icon" href="{{rel}}/a/favicon.svg">
+<link rel="preload" href="{{rel}}/f/serif-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{rel}}/tokens.css">
+<link rel="stylesheet" href="{{rel}}/page.css">
+<link rel="stylesheet" href="{{rel}}/plaza.css">
+<link rel="stylesheet" href="{{rel}}/pics.css">
+<script type="application/json" id="site">{{site}}</script>
+</head>
+<body class="plaza on-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast">
+  <a class="home" href="{{platform}}" aria-label="回到水木研智"><img class="day" src="{{rel}}/a/lockup.webp" alt="水木研智 × 清华大学" width="471" height="50"></a>
+  <nav aria-label="网站"><a href="{{base}}">征题首页</a><a class="here" href="{{base}}questions" aria-current="page">问题广场</a><a class="primary" href="{{base}}#write" data-write>写下你的问题</a></nav>
+</header>
+<main id="main"></main>
+<footer><div class="sheet">
+  <p>水木研智 · {{contest}}　<a href="{{base}}#faq">谁在办、怎么参加</a></p>
+  <p><span id="drafted" hidden>拟题示例是根据公开论文和课题先替各单位拟的，没有经过院系审定。</span>插图由 AI 生成，仅作示意。</p>
+  <p>这一页会数有多少人来过、看到了哪里，数的时候不记姓名、学号和网络地址。</p>
+</div></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p style="padding:7rem 1.4rem 2rem;text-align:center">这一页要打开 JavaScript 才看得到题目。<a href="{{base}}">回征题首页</a></p></noscript>
+<script type="module" src="{{rel}}/plaza.js"></script>
+</body>
+</html>

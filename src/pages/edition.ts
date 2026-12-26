@@ -18,7 +18,7 @@ export function invitation(unit = '', cards = false) {
   const id = units.get(unit)
   return '/challenge/atlas' + (id ? '?u=' + id : '') + (cards ? '#units' : '')
 }
-export const contestLinks = () => html`<nav class="edition-links" aria-label="挑战赛导览"><a href="${at}">比赛首页</a><a href="${at}?tab=call">征题邀请</a><a href="/challenge/atlas#units">院系题卡与海报</a><a href="${at}/midterm">中期说明</a></nav>`
+export const contestLinks = () => html`<nav class="edition-links" aria-label="挑战赛导览"><a href="${at}">比赛首页</a><a href="/challenge/">挑战赛征题</a><a href="/challenge/questions">问题广场</a><a href="${at}?tab=call">征题邀请</a><a href="/challenge/atlas#units">院系题卡与海报</a><a href="${at}/midterm">中期说明</a></nav>`
 
 export function editionRoutes(r: Router) {
   r.on('GET', '/challenge', c => redirect(c, '/challenge/tracks'))

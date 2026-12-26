@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { promisify } from 'node:util'
+import { demoLogin } from '../scripts/collection-demo.ts'
 import type { User } from '../src/core.ts'
 import type { Walker } from '../scripts/walk.ts'
 
@@ -26,7 +27,7 @@ const refused = async (w: Walker, path: string, f: Record<string, string>, st: n
 before(async () => {
   await seed(() => {})
   await promisify(execFile)(process.execPath, [join(ROOT, 'scripts/runner-token.ts'), join(TMP, 'runner')], { cwd: ROOT, env: process.env })
-  start('src/server.ts', [], { ADMINS: 'demo-admin' })
+  start('src/server.ts', [], { ADMINS: 'demo-admin', ...await demoLogin(base), CHALLENGE_CLOSE_AT: '2099-01-01T00:00:00Z' })
   for (let i = 0; !await fetch(`${base}/healthz`).then(r => r.ok, () => false); i++) { if (i > 100) throw new Error(`站点没有起来：${log}`); await sleep(100) }
   start('runner/runner.ts', ['--server', base, '--token', readFileSync(join(TMP, 'runner'), 'utf8').trim(), '--name', 'judge', '--sandbox', 'none', '--batch', '0'])
   await demo(base, () => {})
@@ -36,6 +37,68 @@ before(async () => {
   draft = (await one<{ id: string }>("SELECT id FROM problems WHERE title LIKE '热浪天里%'"))!.id
 }, { timeout: 90_000 })
 after(() => { for (const p of running) p.kill('SIGKILL') })
+
+test('挑战赛征题、问题广场和平台共用地址，保留独立的投稿权限', async () => {
+  const root = base + '/challenge/'
+  const get = (path: string, cookie = '') => fetch(root + path, { redirect: 'manual', headers: { cookie } })
+  const data = async (path: string, method: string, body?: object, cookie = '', key = '') => {
+    const r = await fetch(root + 'api/' + path, { method, headers: { origin: base, cookie, 'x-key': key, 'content-type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined })
+    assert.ok(r.ok, method + ' ' + path + ' ' + r.status + (r.ok ? '' : await r.text()))
+    return r.json()
+  }
+  assert.equal((await out.get('/challenge')).to, '/challenge/tracks')
+  const page = await (await get('')).text()
+  assert.match(page, /href="\/challenge\/questions"/)
+  assert.match(page, /href="\/" aria-label="回到水木研智"/)
+  assert.match((await out.get('/')).text, /href="\/challenge\//)
+  assert.match((await out.get('/problems')).text, /href="\/challenge\/questions"/)
+  assert.match((await who.lin.get('/activities')).text, /href="\/challenge\/questions"/)
+  assert.equal((await get('questions')).status, 200)
+  assert.match((await get('qr.svg')).headers.get('content-type')!, /image\/svg/)
+  assert.match((await get('share.jpg')).headers.get('content-type')!, /image\/jpeg/)
+  const src = page.match(/src="(\/challenge\/[0-9a-f]{8}\/main.js)"/)![1]
+  assert.match((await fetch(base + src)).headers.get('content-type')!, /javascript/)
+  const login = async (person: number) => {
+    const r = await get('sso/go')
+    const login = new URL(r.headers.get('location')!)
+    assert.equal(login.hostname, '127.0.0.1')
+    const choice = login.search.split('/').pop()
+    const pass = await fetch(login.origin + '/choose/' + choice + '/' + person, { method: 'POST', headers: { origin: login.origin }, redirect: 'manual' })
+    const back = pass.headers.get('location')!
+    assert.ok(back.startsWith(root + 'sso/back/'))
+    const finish = await get(back.slice(root.length), r.headers.getSetCookie()[0].split(';')[0])
+    assert.ok(finish.headers.get('location')?.endsWith('#in=ok'))
+    return finish.headers.getSetCookie().find(x => x.startsWith('challenge_me='))!.split(';')[0]
+  }
+  const first = await login(0)
+  const form = { title: '桥面会在什么风速下振动？', contact: '林同学', role: '研究生', department: '土木工程系', email: 'demo-lin@mails.tsinghua.edu.cn' }
+  const x = await data('entry', 'POST', { idem: 'local-problem-integration', form, agree: true, open: true }, first)
+  assert.ok(x.lacking.length)
+  assert.equal((await data('questions', 'GET')).list.length, 0)
+  const second = await login(0)
+  assert.ok((await data('mine', 'GET', undefined, second)).some((e: { no: number }) => e.no === x.no))
+  assert.equal((await data('mine', 'GET', undefined, await login(1))).length, 0)
+  const attach = await data('file', 'POST', { name: 'data.txt', size: 3 }, first, x.key)
+  const put = await fetch(root + 'api/file?id=' + attach.id + '&at=0', { method: 'PUT', headers: { 'x-key': x.key, origin: base }, body: '123' })
+  assert.equal(put.status, 200)
+  const full = { ...form, problem: '从视频估计桥面位移。', domain: '振动', tried: '比较两个测点。', compute: ['普通电脑'], goal: '误差不超过一毫米。', method: '和传感器对照。', verify: ['实测或实验'], open: '不公开姓名', naming: '不申请', archive: '不同意' }
+  const y = await data('entry', 'PUT', { version: x.version, form: full }, second, x.key)
+  assert.deepEqual(y.lacking, [])
+  const visible = await data('questions?no=' + x.no, 'GET')
+  assert.equal(visible.title, full.title)
+  assert.doesNotMatch(JSON.stringify(visible), /林同学|demo-lin|data\.txt|@/)
+  assert.equal((await get('questions/' + x.no)).status, 200)
+  assert.equal((await get('q/' + visible.code)).status, 200)
+  for (const [cookie, id] of [[first, 'a'], [second, 'b']]) {
+    assert.equal((await data('like', 'POST', { id: id.repeat(32), c: visible.code }, cookie)).likes, 1)
+  }
+  assert.equal((await data('like', 'POST', { id: 'b'.repeat(32), c: visible.code, on: false }, second)).likes, 0)
+  assert.equal((await fetch(root + 'api/like', { method: 'POST', headers: { origin: 'https://elsewhere.invalid' }, body: '{}' })).status, 403)
+  await data('entry', 'DELETE', undefined, first, x.key)
+  assert.equal((await get('questions/' + x.no)).status, 404)
+  assert.equal((await data('questions', 'GET')).list.length, 0)
+})
 
 test('整合版：两版征题共用编辑器。目录、题面和题卡沿用原问题的可见范围', async () => {
   for (const entry of ['tracks','atlas']) {

@@ -4,6 +4,10 @@
 
 协作的底层来自 Shoal（见[来自 Shoal 的部分](docs/upstream.md)）：每个问题和项目都是一个 git 仓库，有研究路线、检验和署名。账号、数据、部署和界面各自独立。
 
+## 挑战赛征题与问题广场
+
+`npm run demo` 后可打开 [挑战赛征题](http://127.0.0.1:4300/challenge/)、[问题广场](http://127.0.0.1:4300/challenge/questions) 和 [点赞榜](http://127.0.0.1:4300/challenge/#board)。征题可分步写、上传附件、用登录身份或私人链接找回。广场支持筛选、搜索、题卡分享和点赞。统一认证的本机演示、AI 辅助整理的配置和检查方法见[征题模块](launch/README.md)。
+
 ## 12 月 24 日整合版
 
 [首页](http://127.0.0.1:4630/) · [版本对比](http://127.0.0.1:4630/compare) · [科学问题](http://127.0.0.1:4630/problems) · [写一道题](http://127.0.0.1:4630/problems/new) · [比赛首页](http://127.0.0.1:4630/activities/ai4s-2027) · [征集题目](http://127.0.0.1:4630/challenge/invite) · [参赛工作台](http://127.0.0.1:4630/activities/ai4s-2027?tab=work)

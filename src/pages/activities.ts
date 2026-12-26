@@ -32,7 +32,7 @@ async function list(c: Ctx) {
     ${all.map(x => x.id === challengeId ? html`<article class="meet-challenge">
       <a class="meet-film" href="/activities/${x.id}"><span class="meet-plates" aria-hidden="true">${['threads','flow','wells','lens'].map(key => html`<img src="/static/challenge/assets/l2-${key}.jpg" alt="">`)}</span>
       <div><p>${nowOf(x) ? '正在'+nowOf(x)!.name+'　·　' : ''}四条赛道　/　16 道示例题</p><h2>${x.title}</h2><span>进入比赛首页　→</span></div></a>
-      <div class="meet-ways"><a class="btn primary" href="/activities/${x.id}?tab=call">征题邀请</a><a class="btn" href="/activities/${x.id}?tab=work">参赛工作台</a><a class="more" href="/challenge/atlas#units">院系题卡与海报 ↗</a>
+      <div class="meet-ways"><a class="btn primary" href="/challenge/">挑战赛征题</a><a class="btn" href="/challenge/questions">问题广场</a><a class="more" href="/activities/${x.id}?tab=call">征题邀请</a><a class="btn" href="/activities/${x.id}?tab=work">参赛工作台</a><a class="more" href="/challenge/atlas#units">院系题卡与海报 ↗</a>
       ${x.notice ? html`<small class="meta">${x.notice}</small>` : ''}</div></article>`
     : html`<article class="contest"><div class="grow"><p class="metas">${nowOf(x) ? html`<span class="tag ok"><i class="dot live"></i>正在${nowOf(x)!.name}</span>` : ''}<span>${x.organiser}</span></p><h2><a href="/activities/${x.id}">${x.title}</a></h2><p class="lead">${x.line}</p>${flow(x)}<div class="acts"><a class="btn primary" href="/activities/${x.id}">了解和参加</a>${x.notice ? html`<span class="meta">${x.notice}</span>` : ''}</div></div>${x.cover ? html`<a href="/activities/${x.id}" tabindex="-1" aria-hidden="true"><img src="${x.cover}" alt=""></a>` : ''}</article>`)}
     <section><div class="bar"><h2>近期活动<span class="count">${meets.length}</span></h2></div>${meets.length ? meetRows(meets) : none(html`还没有安排。${run.length ? html`<a class="link" href="/meets/new?space=${run[0].name}">发布一场</a>` : '院系、科协和课题组的负责人可以发布宣讲、报告和组会。'}`)}</section></div>` })
@@ -58,7 +58,9 @@ function invitePage(c: Ctx) {
   const tabs: Tab[] = [
     ['', href, '征题邀请', undefined, false, 'megaphone'],
     ['cards', href+'?tab=cards', '院系题卡与海报', undefined, false, 'gate'],
-    ['write', '/problems/new?from=challenge', '直接写题', undefined, false, 'pencil'],
+    ['collect', '/challenge/', '挑战赛征题', undefined, false, 'pencil'],
+    ['questions', '/challenge/questions', '问题广场', undefined, false, 'planet'],
+    ['write', '/problems/new?from=challenge', '平台写题', undefined, false, 'pencil'],
     ['activities', `/activities/${challengeId}`, '比赛首页']
   ]
   return filmPage(c, cards ? '院系题卡与海报' : name, key, cards ? 'cards' : '', tabs, cards ? 'cards' : 'invite')

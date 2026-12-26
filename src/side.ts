@@ -50,7 +50,7 @@ export const OFFICE: [string, string][] = [['manage', '概况'], ['call', '征�
 const ADMIN: [string, string][] = [['', '概况'], ['units', '院系与科协'], ['people', '账号'], ['run', '运行']]
 export const adminPages = (u: User) => ADMIN.filter(([k]) => k !== 'run' || core.isRoot(u))
 const OPEN: [string, string][] = [['problems', '科学问题'], ['progress', '研究进展'], ['activities', '竞赛活动']]
-const NEW: [string, string, string][] = [['/problems/new', 'planet', '提出一个问题'], [INVITATION.href, 'megaphone', INVITATION.name], ['/projects/new', 'flask-conical', '开一个项目'], ['/recruits/new', 'person-add', '发一条招募'], ['/orgs/new', 'gate', '建一个团队'], ['/connect', 'agent', '接入智能体']]
+const NEW: [string, string, string][] = [['/problems/new', 'planet', '提出一个问题'], [INVITATION.href, 'megaphone', INVITATION.name], ['/challenge/#write', 'pencil', '交一道挑战赛问题'], ['/projects/new', 'flask-conical', '开一个项目'], ['/recruits/new', 'person-add', '发一条招募'], ['/orgs/new', 'gate', '建一个团队'], ['/connect', 'agent', '接入智能体']]
 const THEMES = [['system', 'device-desktop', '跟随系统'], ['light', 'sun', '浅色'], ['dark', 'moon', '深色']]
 // 同一类的页在哪里都是同一个图标
 export const PIC: Record<string, string> = { '': 'home', home: 'home', inbox: 'inbox', problems: 'planet', progress: 'chart', activities: 'trophy', work: 'layout-dashboard', plaza: 'messages-square', recruits: 'person-add', orgs: 'gate', resources: 'layers', projects: 'flask-conical', agents: 'agent',

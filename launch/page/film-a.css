@@ -1,0 +1,42 @@
+/* 拍法 A：一块铜版。钉住一屏，字直接写在晒着太阳的墙上，不垫任何底。先写手机，电脑在后面放开。
+   画布的大小写在 film-a.js 里。画面按收起地址栏的高度铺（vh），字按露着地址栏的高度放（svh），地址栏一收一放都不露底。 */
+.film[data-film=a]{margin:0 0 -40vh;margin-bottom:-40svh}
+#wall{z-index:1}   /* 窗光漫成白的时候，下一段已经跟上来 */
+.a-pin{color:#1f1d1a}
+.a-act{position:absolute;left:var(--pad);right:var(--pad);top:max(63.5vh,410px);top:max(63.5svh,410px);opacity:0;pointer-events:none}
+.a-act h3{display:inline-block;margin-right:14px;font:300 40px/1.2 var(--head);letter-spacing:.06em}
+.a-act time{font-size:14px;color:#3e3350;letter-spacing:.02em}   /* 品牌紫压深一点，影子落上来也看得清 */
+.a-act p{margin-top:8px;max-width:22em;font-size:17px;line-height:1.7;text-wrap:pretty}
+.a-act .you{margin-top:4px;font-size:15px;color:#3d372f}
+.a-take{top:max(69vh,440px);top:max(69svh,440px)}
+.a-open{top:var(--box,46svh)}
+.a-open,[data-theme=dark] .a-act{color:#ece7dc}
+.a-open time,[data-theme=dark] .a-act time{color:#e0cdb5}
+.a-open .you,[data-theme=dark] .a-act .you{color:#e2dace}
+.a-prizes{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;margin-top:12px;padding-top:10px;border-top:1px solid #ece7dc33}
+.a-prizes div{display:flex;align-items:baseline;justify-content:space-between}
+.a-prizes dt{font:400 15px/1.6 var(--head)}
+.a-prizes dd{font:600 23px/1.4 "Num",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.a-prizes small{font:400 12px/1 var(--ui);color:#e2dace}
+.a-act .fine{margin-top:10px;font-size:12px;line-height:1.6;color:#ded6ca}
+
+/* 到了深色木桌上，页眉换成浅字 */
+.mast{transition:background 400ms,color 400ms,border-color 400ms}
+body.a-night .mast{background:none;border-color:#0000;color:#f4f1ea}
+body.a-night .mast .day{display:none!important}
+body.a-night .mast .night{display:block!important}
+body.a-night .mine{color:#f4f1ea}
+
+@media(min-width:761px){
+  .a-act{right:auto;left:clamp(48px,7vw,140px);top:50%;width:clamp(270px,25vw,400px);transform:translateY(-46%)}
+  .a-act h3{display:block;font-size:clamp(52px,5.4vw,88px);line-height:1.15;letter-spacing:.05em;margin-left:-.04em}
+  .a-act time{display:block;margin-top:14px;font-size:15px}
+  .a-act p{margin-top:18px;font-size:clamp(17px,1.35vw,20px);line-height:1.8}
+  .a-act .you{margin-top:8px;font-size:15px}
+  .a-call{top:auto;bottom:clamp(40px,7vh,84px);transform:none}
+  .a-post,.a-open{left:auto;right:clamp(48px,7vw,140px)}
+  .a-open{width:clamp(270px,27vw,430px)}
+  .a-open h3{font-size:clamp(40px,4vw,64px)}
+  .a-prizes{grid-template-columns:1fr;gap:0;margin-top:20px;padding-top:12px}
+  .a-prizes dd{font-size:26px;line-height:1.5}
+}

@@ -1,0 +1,24 @@
+/* 写在各栏里的图：排版和大图，四处共用（pics.js） */
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.figs figure{--r:1.5;flex:var(--r) 1 calc(var(--r)*188px);max-width:min(100%,calc(var(--r)*430px));margin:0}
+.figs figure:only-child{flex:0 1 calc(var(--r)*460px);max-width:100%}
+.figs button{position:relative;display:block;width:100%;aspect-ratio:var(--r);padding:0;border:0;border-radius:12px;overflow:hidden;background:#efeae0;cursor:zoom-in}
+.figs img{display:block;width:100%;height:100%;object-fit:cover}.figs .tall img{object-position:50% 0}
+.figs button:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #1f1d1a17}.figs .tall button:before{content:"长图";position:absolute;z-index:1;right:8px;bottom:8px;padding:2px 9px;border-radius:99px;background:#1f1d1acc;color:#fff;font-size:12px;line-height:1.6}
+.figs button:focus-visible{outline:2px solid #4c3f60;outline-offset:3px}
+.figs figcaption{margin-top:8px;font-size:14px;line-height:1.6;color:#6b6670;text-wrap:pretty}
+@media(max-width:760px){.figs{gap:8px;margin-top:14px}.figs figure{flex-basis:calc(var(--r)*116px)}}
+
+.zoom{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#14100f;color:#f4f1ea;overflow:hidden}.zoom::backdrop{background:none}
+.zoom-in{display:flex;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.zoom-in::-webkit-scrollbar{display:none}
+.zoom figure{flex:0 0 100%;height:100%;margin:0;padding:calc(58px + env(safe-area-inset-top)) clamp(12px,6vw,96px) calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;justify-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+.zoom img{align-self:center;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;background:#fff}
+.zoom .long{display:block;overflow:hidden auto}.zoom .long img{display:block;width:min(100%,760px);max-height:none;margin:0 auto 16px}.zoom .long figcaption{margin:0 auto}
+.zoom figcaption{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;width:100%;max-width:760px;min-height:24px;font-size:15px;line-height:1.65;text-align:center;color:#ddd6cb}
+.zoom figcaption input{flex:1 1 240px;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:#ffffff1f;color:#fff;font:inherit;font-size:16px;outline:0}.zoom figcaption input::placeholder{color:#cfc7bb}.zoom figcaption input:focus{background:#ffffff33}
+.zoom-top{position:absolute;inset:env(safe-area-inset-top) 0 auto;display:flex;align-items:center;justify-content:flex-end;gap:14px;height:58px;padding:0 10px 0 20px;pointer-events:none}.zoom-n{margin-right:auto;font-size:14.5px;color:#ddd6cb;font-variant-numeric:tabular-nums}
+.zoom button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}.zoom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.zoom-x{width:46px;height:46px;display:grid;place-items:center;border-radius:99px;pointer-events:auto}.zoom-drop{min-height:46px;padding:0 8px;text-decoration:underline!important;text-underline-offset:4px}
+.zoom-go{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;display:grid;place-items:center;border-radius:99px;background:#ffffff1a!important}.zoom-go:hover{background:#ffffff33!important}.zoom-go.prev{left:20px}.zoom-go.next{right:20px}.zoom-go[hidden]{display:none}
+.zoom:focus{outline:0}.zoom :focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px),(hover:none){.zoom-go{display:none}}

@@ -77,10 +77,28 @@ const screen = async width => {
   await press('.plate-reader [rel=next]')
   assert.ok(p.url().endsWith('plate=16'))
   // 版本对比：框里是活的页面，换做法不离开这一页，选下的以后都是那一种
-  const choose = async (area,show) => { await go('/compare?area='+area); await p.locator('[data-show='+show+']').click(); await p.frameLocator('iframe:not([hidden])').locator('main').waitFor(); await press('[data-pick]') }
+  const choose = async (area,show) => {
+    await go('/compare?area='+area)
+    await p.locator('[data-show='+show+']').click()
+    const frame = p.frameLocator('iframe:not([hidden])')
+    await frame.locator('main').waitFor()
+    // 对开版先有题面，随后才载入图版脚本。等图版可用再切换，避免中断动态导入。
+    const folio = area === 'library' && show === 'b'
+    if (folio) await frame.locator('.folio-say.in').waitFor({state:'attached'})
+    await press('[data-pick]')
+    if (folio) await frame.locator('.folio-say.in').waitFor({state:'attached'})
+  }
   await choose('library','b')
   await go('/problems')
   assert.equal(await p.locator('.v-b').count(),1)
+  await p.locator('.folio-say.in').waitFor({state:'attached'})
+  await press('a[href="/challenge/questions"]')
+  await p.locator('#q').waitFor()
+  assert.equal(await p.locator('h1').innerText(),'问题广场')
+  await go('/challenge/')
+  await p.locator('.mast [data-write]').waitFor({state:'attached'})
+  assert.equal(await p.locator('.mast a[href="/challenge/questions"]').count(),1)
+  await fits()
   await go('/challenge')
   assert.ok(p.url().endsWith('/tracks'))
   await go('/compare?area=desk')

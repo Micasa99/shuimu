@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>带着清华身份去 Shoal</title><link rel="icon" href="{{rel}}/a/favicon.svg">
+<style>
+:root{--bg:#fff;--soft:#f6f5f3;--text:#1f1d1a;--two:#5c5961;--rule:#e4e2e6;--tone:#4c3f60;color-scheme:only light}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-content:center;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,p,ul{margin:0}main{width:min(100% - 40px,440px);margin:0 auto;padding:32px 0 calc(32px + env(safe-area-inset-bottom))}[hidden]{display:none!important}
+.way{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-size:15px;color:var(--two)}.way img{height:22px;width:auto;display:block}.way i{flex:0 0 34px;height:0;border-top:1.5px dashed #b9b4bd}
+h1{font-size:25px;line-height:1.4;font-weight:600;text-wrap:balance}h1+p{margin-top:8px;color:var(--two)}h1+p a{color:var(--text);text-underline-offset:3px}
+h2{font-size:14px;font-weight:500;color:var(--two);margin:26px 0 2px}
+ul{list-style:none;padding:0}li{border-bottom:1px solid var(--rule)}li>*{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0}label{cursor:pointer}
+li span{flex:1;min-width:0;overflow-wrap:anywhere}li small{display:block;font-size:13.5px;line-height:1.5;color:var(--two)}
+li i{flex:0 0 22px;height:22px;display:grid;place-items:center;color:var(--tone)}li i svg,.go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input[type=checkbox]{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:var(--tone)}
+.not{margin-top:14px;font-size:14.5px;color:var(--two)}
+.bad{margin-top:18px;padding:12px 16px;border-radius:12px;background:var(--soft)}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:26px;border:0;border-radius:99px;background:var(--tone);color:#fff;font:inherit;font-weight:500;text-decoration:none;cursor:pointer}.go:disabled{opacity:.6}
+.or{display:block;text-align:center;padding:14px 0 6px;color:var(--text)}.fine{margin-top:16px;font-size:13.5px;line-height:1.65;color:var(--two)}.fine a{color:inherit}
+:focus-visible{outline:2px solid var(--tone);outline-offset:3px;border-radius:6px}.go:focus-visible{border-radius:99px}
+</style>
+</head>
+<body><main>
+<p class="way"><img src="{{rel}}/a/shuimu.svg" alt="水木研智"><i></i><img src="{{rel}}/a/shoal.svg" alt="Shoal"></p>
+<div id="card"></div>
+<noscript><p class="bad">这一步要打开 JavaScript。也可以直接去 <a href="https://shoal.club/collections/shuimu">Shoal 的专栏</a>看看。</p></noscript>
+</main>
+<script type="application/json" id="data">{{data}}</script>
+<script type="module" src="{{rel}}/share.js"></script>
+</body></html>

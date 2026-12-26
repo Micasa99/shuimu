@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>征题数据</title><link rel="icon" href="{{rel}}/a/favicon.svg">
+<style>
+/* 底色、字、圆角和收件台（desk.html）一致。图上只有三种颜色：这一段 --tone，浅一档 --pale，前一段 --was；红的只给要马上处理的 */
+:root{--bg:#fff;--soft:#f6f5f3;--text:#1f1d1a;--two:#5c5961;--rule:#e4e2e6;--tone:#4c3f60;--pale:#b5adc4;--was:#dbd8df;--track:#f0eef2;--on:#fff;--bad:#a33a35;color-scheme:only light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}[hidden]{display:none!important}
+main{width:min(100% - 40px,1240px);margin:0 auto;padding:22px 0 90px}h1{font-size:20px;font-weight:600}h2{font-size:20px;font-weight:600;line-height:1.5}h3{font-size:15px;font-weight:600}
+.two{color:var(--two);font-size:13.5px}.bad{color:var(--bad)}.link{color:var(--tone);text-decoration:underline;text-decoration-color:#4c3f6055;text-underline-offset:4px}.link:hover{text-decoration-color:currentColor}
+.b{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;background:var(--soft);text-decoration:none;white-space:nowrap}.b.go{background:var(--tone);color:var(--on)}
+header{display:flex;align-items:center;gap:8px}header h1{margin-right:6px}header span{margin-right:auto}
+/* 看哪一段 */
+.pick{position:sticky;top:0;z-index:3;display:flex;gap:28px;margin-top:8px;background:var(--bg);border-bottom:1px solid var(--rule)}.pick button,.seg button{color:var(--two);white-space:nowrap;border-bottom:2px solid transparent}.pick button{min-height:46px;margin-bottom:-1px}:is(.pick,.seg) button[aria-pressed=true]{color:var(--text);border-color:var(--tone)}.seg{display:flex;gap:18px;font-size:14px}.seg button{min-height:30px}
+/* 最上面：来了多少人、交了几道、几道等着看；旁边是什么时候来的 */
+.hero{display:grid;grid-template-columns:292px minmax(0,1fr);gap:0 60px;margin-top:40px}.hero small{display:block;margin-top:2px;color:var(--two);font-size:13.5px;line-height:1.55}
+.big{font-size:19px;line-height:1.4;white-space:nowrap}.big small{white-space:normal}.big b{font-size:84px;line-height:.95;font-weight:600;letter-spacing:-.025em}.long b{font-size:70px;line-height:1.14}.big small{font-size:15px}.big b+small,.big small:first-of-type{margin-top:12px}.sums{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:38px}.mid{line-height:1.5}.mid b{display:block;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.01em}.mid.bad :is(b,small){color:var(--bad)}
+.todo{margin-top:34px;border-top:1px solid var(--rule)}.todo li{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--rule)}.todo li:before{content:"";flex:none;width:8px;height:8px;margin-top:.55em;border-radius:9px;background:var(--pale)}.todo .now:before{background:var(--bad)}.todo b{font-weight:600}.todo .link{margin-left:10px;white-space:nowrap}
+section,#hours{margin-top:68px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 72px}.pair>*{min-width:0}.pair+.pair,.wrong{margin-top:48px}h2+.pair,h2+.two+.pair{margin-top:22px}.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 24px}.sub{margin-top:36px}.say{margin-top:12px}#dept,#wrong,#use{scroll-margin-top:66px}
+/* 一行一样：名字、条、几列数 */
+.rows{display:grid;align-items:center;gap:0 18px;margin-top:10px;font-variant-numeric:tabular-nums}.rows>*{padding:6px 0;line-height:1.45;min-width:0}.rows .num{text-align:right;white-space:nowrap}.rows .old{color:var(--two)}.rows .bar{padding:0}.head{color:var(--two);font-size:12.5px;text-align:right;white-space:nowrap}.rows .head{padding:0 0 2px}.rows small{grid-column:1/-1;margin-top:-7px;padding:0 0 6px;color:var(--two);font-size:12.5px;overflow-wrap:anywhere}.name{overflow-wrap:anywhere}
+.bar{display:block;width:100%;height:12px;overflow:visible}figure{margin-top:10px}figure svg{display:block;max-width:100%;overflow:visible;touch-action:pan-y}svg text{font-size:12px;fill:var(--two);font-variant-numeric:tabular-nums}svg .v{fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}svg .top{font-weight:600;font-size:13px}
+.cut{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:0 16px;margin-top:10px;font-variant-numeric:tabular-nums}.cut>*{padding:7px 0}.cut .num{text-align:right;line-height:1.35}.cut .bar{height:6px;margin:4px 0 2px}.cut .bar rect{height:6px}.cut small{color:var(--two);font-size:12px}
+.key{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px;color:var(--two);font-size:12.5px}.key i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;background:var(--tone)}.key .p{background:var(--pale)}.key .w{background:var(--was)}.key .o{border-radius:9px}.key .l{width:2px;height:13px;border-radius:0;background:var(--two);translate:0 2px}
+.words{margin-top:8px;line-height:2.1}.words span{margin-right:18px;white-space:nowrap}.words i{margin-left:5px;font-style:normal;color:var(--two)}.broke li{padding:6px 0}.broke span{display:block}.broke code{display:block;color:var(--two);font:12.5px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.fine{margin-top:76px;padding-top:18px;border-top:1px solid var(--rule);color:var(--two);font-size:13.5px;line-height:1.8}.fine p{max-width:64em}.fine p+p{margin-top:6px}.none{margin-top:64px;font-size:18px}
+#tip{position:absolute;z-index:4;pointer-events:none;padding:6px 12px;border-radius:10px;background:var(--text);color:var(--bg);font-size:13px;line-height:1.5;white-space:nowrap;translate:-50% -100%}
+dialog{border:0;padding:24px 26px 26px;width:min(100% - 32px,440px);border-radius:20px;color:var(--text);background:var(--bg);box-shadow:0 30px 70px -24px #17111c80}dialog::backdrop{background:#0006}dialog label{display:block;margin-top:18px;font-weight:500}dialog small{display:block;font-weight:400;color:var(--two);font-size:13.5px}dialog input{display:block;width:100%;min-height:44px;margin-top:7px;padding:8px 14px;border:0;border-radius:12px;background:var(--soft);font-size:16px;outline-color:var(--tone)}dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:24px}
+#say{position:fixed;left:50%;bottom:28px;translate:-50% 0;z-index:9;width:max-content;max-width:calc(100vw - 32px);padding:9px 18px;border-radius:22px;background:var(--text);color:var(--bg);overflow-wrap:anywhere}
+@media(max-width:900px){.hero,.pair{grid-template-columns:minmax(0,1fr)}.hero figure{margin-top:28px}.pair>*+*{margin-top:44px}}
+@media(max-width:700px){main{width:calc(100% - 32px);padding-top:14px}header .b{min-height:36px;padding:0 13px;font-size:14px}.pick{gap:0;justify-content:space-between;margin:4px -16px 0;padding:0 16px;font-size:14.5px}.hero{margin-top:26px}.big b{font-size:76px}.long b{font-size:68px}.sums{margin-top:28px}.mid b{font-size:36px}section,#hours{margin-top:56px}.rows{gap:0 12px}.cut{gap:0 8px;font-size:13px}.cut .head{font-size:11.5px}}
+</style>
+</head>
+<body><main id="page" hidden>
+<header><h1>征题数据</h1><span class="two" id="now"></span><a class="b" href="{{rel}}/../desk">收件台</a><button class="b" id="set">设置</button></header>
+<nav class="pick" id="pick" aria-label="看哪一段时间"></nav>
+<div id="body"></div>
+</main>
+<p id="wait" class="two" style="margin:38vh auto;text-align:center">正在数……</p>
+<div id="tip" hidden></div><p id="say" role="status" hidden></p>
+<script type="module" src="{{rel}}/data.js"></script></body></html>

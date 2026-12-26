@@ -5,6 +5,7 @@
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
+import { demoLogin, sampleQuestions } from './collection-demo.ts'
 import { DDL, pgAt } from './pg.ts'
 
 const ROOT = join(import.meta.dirname, '..'), DATA = join(ROOT, 'data'), PORT = process.env.PORT ?? '4300', base = `http://127.0.0.1:${PORT}`, pg = pgAt(join(DATA, 'pg'), process.env.PGPORT ?? '55560')
@@ -26,8 +27,9 @@ const done = (p: ChildProcess, what: string) => new Promise<void>(ok => p.on('ex
 
 await done(node('scripts/seed.ts'), '灌入平台内容')
 await done(node('scripts/runner-token.ts', [join(DATA, 'runner.token')]), '登记检验机器')
-running.push(node('src/server.ts'))
+running.push(node('src/server.ts', [], process.env.CHALLENGE_SSO_APP || process.env.CHALLENGE_SSO_KEY ? {} : await demoLogin(base)))
 for (let i = 0; !await fetch(`${base}/healthz`).then(r => r.ok, () => false); i++) { if (i > 80) stop(`站点没有起来，看看端口 ${PORT} 是不是被占用了。`); await new Promise(r => setTimeout(r, 250)) }
+try { await sampleQuestions(base, env.DATA_DIR) } catch (e) { console.error(e); quit(1) }
 // 写进 ADMINS 的名字不能再注册，所以建账号的这一步不带它
 await done(node('scripts/demo.ts', [base], { ADMINS: '' }), '示例数据')
 // 有 Docker 就在容器里跑检验；没有就直接跑，只适合本机自己看

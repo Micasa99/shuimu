@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="format-detection" content="telephone=no">
+<title>{{title}}</title>
+<meta name="description" content="让 1% 的灵感有所回报，让 99% 的探索有人同行。{{contest}}正在征题。">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="让 1% 的灵感有所回报，让 99% 的探索有人同行。{{contest}}正在征题。">
+<meta property="og:image" content="{{home}}share.jpg">
+<link rel="icon" href="{{rel}}/a/favicon.svg">
+<link rel="preload" href="{{rel}}/f/serif-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{rel}}/tokens.css">
+<link rel="stylesheet" href="{{rel}}/page.css">
+<link rel="stylesheet" href="{{rel}}/pics.css">
+<script type="application/json" id="site">{{site}}</script>
+</head>
+<body>
+<a class="skip" href="#path">跳到赛程</a>
+<header class="mast">
+  <a class="home" href="{{platform}}" aria-label="回到水木研智"><img class="day" src="{{rel}}/a/lockup.webp" alt="水木研智 × 清华大学" width="471" height="50"><img class="night" src="{{rel}}/a/lockup-night.webp" alt="" width="471" height="50"></a>
+  <nav aria-label="本页">
+    <a class="wide" href="#path">赛程</a><a class="wide" href="#board">点赞榜</a><a class="wide" href="{{base}}questions" target="_blank">问题广场</a><a class="wide" href="#faq">常见问题</a>
+    <button type="button" class="who" data-meet aria-haspopup="dialog">进群</button>
+    <button type="button" class="mine" data-mine hidden>你的题</button>
+    <button type="button" class="who" data-me hidden>登录</button>
+    <button type="button" class="primary" data-write>写下你的问题</button>
+  </nav>
+</header>
+<p class="halt" role="status" hidden></p>
+
+<main>
+<section class="stage" aria-label="从月亮到晶体，八个场景，二十四道拟题示例">
+  <div class="pin">
+    <div class="still" aria-hidden="true"></div>
+    <canvas class="back" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="hero">
+      <p class="edition">{{contest}}</p>
+      <h1><span>哪个科学问题，</span><span>值得全校一起攻关？</span></h1>
+      <p class="lede"><span>科研难题换个视野，或许就有新解法；</span><span>新伙伴、新资源，让探索不再孤军奋战；</span><span>你的灵光一现，也值得被看见。</span><b>让 <i>1%</i> 的灵感有所回报，让 <i>99%</i> 的探索有人同行</b></p>
+      <p class="due"><b></b><span><span class="left"></span><span class="when"></span></span></p>
+      <div class="acts">
+        <button type="button" class="peek" hidden></button>
+        <button type="button" class="primary" data-write>写下你的问题</button>
+        <button type="button" class="quiet" data-go="1">先看别人怎么问<svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+        <button type="button" class="quiet" data-meet aria-haspopup="dialog">进群聊聊</button>
+      </div>
+    </div>
+    <ol class="rail" aria-label="拟题示例"></ol>
+    <canvas class="front" aria-hidden="true"></canvas>
+    <p class="scale" aria-live="polite"><b></b><span></span></p>
+    <nav class="tabs" aria-label="场景"></nav>
+    <div class="pill"><button type="button" data-step="-1" aria-label="上一个场景"><svg viewBox="0 0 24 24"><path d="M12 20V5m-7 7 7-7 7 7"/></svg></button><span></span><button type="button" data-step="1" aria-label="下一个场景"><svg viewBox="0 0 24 24"><path d="M12 4v15m-7-7 7 7 7-7"/></svg></button><button type="button" class="primary" data-write>写下你的问题</button></div>
+
+    <form class="last">
+      <div class="q blank"><div class="q-face">
+        <div class="q-art"><img src="{{rel}}/a/moon-1.webp" alt="" loading="lazy"></div>
+        <p class="q-cap"><small>下一道</small></p>
+        <textarea id="ask" rows="2" maxlength="80" enterkeyhint="next" aria-label="你的科学问题" placeholder="写下你的科学问题"></textarea>
+        <p class="q-by" aria-hidden="true"><i></i><i></i><i></i></p>
+      </div></div>
+      <div class="side">
+        <h2>下一道题，<br>写你的。</h2>
+        <p>先写一句话，像问身边的人那样问。再说清难在哪里、试过什么、怎样才算解决，就能提交，当场刻出你的题卡。<span data-day></span>以前都能回来改。</p>
+        <button class="primary">写下你的问题<svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <div class="by-word"><p><b>也可以用 Word 填</b>下载提交表，填好传回来，各栏会自动读出来，核对一下就能交。</p><div><a href="{{rel}}/a/form-v5-2.docx" download="先导赛题目提交表.docx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-6-6 6 6 6-6M5 20h14"/></svg>下载提交表</a><label class="choose"><input type="file" accept=".docx,.doc,.wps,.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-6 6 6-6 6 6M5 20h14"/></svg>传填好的表</label></div></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="path" id="path" aria-labelledby="path-h">
+  <div class="sheet path-head">
+    <h2 id="path-h" class="slogan"><span>让<b>1%</b>的灵感有所回报，</span><span>让<b>99%</b>的探索有人同行</span></h2>
+    <dl><div><dt>征题时间</dt><dd class="span">2026.12.25 — <span data-close></span></dd></div>
+      <div><dt>征题领域</dt><dd>基础科学与生命健康<br>工程技术与能源环境<br>人文社科与艺术设计<br>更多可能，等你提出</dd></div></dl>
+  </div>
+  <div class="film"></div>
+</section>
+
+<section class="airing" id="wall" aria-labelledby="wall-h">
+  <div class="airing-room">
+    <canvas class="airing-wall" aria-hidden="true"></canvas>
+    <div class="lead">
+      <div class="sheet airing-words">
+        <h2 id="wall-h">这一次，<br>换你出题。</h2>
+        <p>从小到大做过的题，翻到书后总能找到答案。<br class="roomy">你心里那道，还没有。</p>
+        <p class="how" hidden></p>
+        <p class="acts"><button type="button" class="primary" data-write>写下你的问题</button><span class="due-too"><span data-day></span>截止</span></p>
+        <button type="button" class="link yours" data-mine hidden></button>
+      </div>
+      <div class="prizes" role="group" aria-label="赞够了送的纪念品"></div>
+      <button type="button" class="sheet extra" hidden></button>
+    </div>
+    <div class="board" id="board">
+      <div class="sheet board-head"><h3 id="board-h">大家最想知道答案的题</h3><p class="board-say"></p><div class="board-tabs" role="group" aria-label="看哪一种题"><button type="button" data-kind="real">大家的题</button><button type="button" data-kind="unit">拟题示例</button></div></div>
+      <div class="strips" role="group" aria-labelledby="board-h"></div>
+      <a class="to-all" href="{{base}}questions" target="_blank">到问题广场，看大家交来的题<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </div>
+    <div class="hall" id="cards">
+      <form class="sheet find" role="search"><label for="find">找到你们系的那张</label><span><input id="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="例如 土木、叉院、经管"><output id="found" for="find"></output></span><span class="ways"><button type="button" class="way" data-way="-1" aria-label="往前翻"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="way" data-way="1" aria-label="往后翻"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></form>
+      <div class="ropes" role="group" aria-label="题卡，左右拖动或按方向键"></div>
+    </div>
+    <p class="sheet airing-fine"><span class="airing-count"></span>大家交来的题，和我们先替 125 个院系、单位各拟的一道，晾在一起。拟题示例根据公开论文和课题草拟，没有经过院系审定。</p>
+  </div>
+</section>
+
+<section class="join" aria-label="进群和关注"><div class="sheet">
+  <figure id="join" hidden><img alt="官方群二维码" width="148" height="148"><figcaption><b>进群聊聊</b>拿不准的题、想找人一起写，都可以在群里问。</figcaption></figure>
+  <figure><img src="{{rel}}/a/gzh.png" alt="公众号二维码" width="148" height="148" loading="lazy"><figcaption><b>关注公众号</b>想来攻关的，开赛安排在这里发。</figcaption></figure>
+  <p>微信里长按识别，电脑上用微信扫一扫。</p>
+  <a class="to-shoal" data-shoal hidden><b>想来解题？</b>先看看大家公开的题，有想法就动手试试。</a>
+</div></section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="sheet">
+    <div class="faq-head"><h2 id="faq-h">常见问题</h2><p><button type="button" class="link" data-find>找回我交过的题</button><button type="button" class="link" data-meet data-wx hidden>联系组委会</button><span data-contact>联系组委会：</span></p></div>
+    <div class="faq-list"><div>
+    <details name="faq"><summary>谁在办？谁可以提？</summary><p>{{may}}</p><p>主办：生命科学学院、计算机科学与技术系、化学系，未央、致理、笃实、至善、水木、为先、无穹七个书院。指导：党委学生部、党委研究生工作部、校团委、科研院。协办：CoAI 课题组、学生会、研究生会、学生科协。</p></details>
+    <details name="faq"><summary>什么样的问题合适？</summary><p>真正让你放不下、又还没有答案的。理工、生命、人文、艺术都收，没进实验室也能写。能用计算、分析、比对或验证做下去的更合适。</p></details>
+    <details name="faq"><summary>要写多久？能用 Word 吗？</summary><div class="by-word"><p>写一句话、留下名字，就先记下了。说清难在哪里、试过什么、怎样才算解决，就能提交，一般十分钟左右。<span data-day></span>以前都能接着写、回来改。习惯用 Word，就填好提交表传回来，各栏会自动读出来。</p><div><a href="{{rel}}/a/form-v5-2.docx" download="先导赛题目提交表.docx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-6-6 6 6 6-6M5 20h14"/></svg>下载提交表</a><label class="choose"><input type="file" accept=".docx,.doc,.wps,.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-6 6 6-6 6 6M5 20h14"/></svg>传填好的表</label></div></div></details>
+    </div><div>
+    <details name="faq"><summary>出题的人有奖吗？</summary><p>有。优秀出题人和攻关团队一起表彰，有奖金、奖品和对口实习机会。</p></details>
+    <details name="faq"><summary>交了谁看得到？</summary><p><span data-no-show>只有组委会。你点了「挂出去」、组委会看过，画廊里才看得到题目、图和院系，看不到名字。</span><span data-show hidden>写完整的题会公开展示，首页的画廊、榜和问题广场里都有：题面、院系、是老师还是学生，谁都看得到，也能一起解。姓名、联系方式和附件，只有组委会看得到。没写完的不公开；不想公开的，交题时点「这道题先不公开」，交完也随时能收回。题卡上的图，你点过、组委会看过才放上去；没公开的题也能只把题卡挂出去，看得到的只有题目、图和院系。</span><span data-helper hidden>写完整、同意公开的题，AI 助手会先看一遍、给你回复，用的是校外的 GPT 服务，不带姓名、单位和联系方式。</span><span data-art hidden>勾了「配一张插图」的，题目和关键词会发给校外的图像服务画图，不带姓名。</span><span data-ai hidden>用了「让 AI 帮你理」的，题目和研究内容会发给校外的 GPT 服务，也不带姓名。</span><span data-no-show>对外发布前会先问你。</span><span data-show hidden>选成赛题发榜以前，会先找你确认题面和署名。</span>请不要写涉密内容、他人隐私和没有授权的材料。</p></details>
+    <details name="faq"><summary>没有选中怎么办？</summary><p>你同意留档的，存进内部题库，以后用作赛题会再问你；没同意的不留档。</p></details>
+    </div></div>
+  </div>
+</section>
+</main>
+
+<dialog id="meet" aria-labelledby="meet-h" tabindex="-1">
+  <button type="button" class="meet-x" aria-label="关上"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="meet-h">进群聊聊</h2>
+  <p>拿不准的题、想找人一起写、想来攻关，都可以找我们。</p>
+  <div class="meet-two">
+    <figure data-wx hidden><img alt="组委会微信二维码" width="168" height="168"><figcaption><b>微信联系</b>问进度、要反馈，找组委会</figcaption></figure>
+    <figure data-group hidden><img alt="官方群二维码" width="168" height="168"><figcaption><b>官方群</b>有问题直接问</figcaption></figure>
+    <figure><img src="{{rel}}/a/gzh.png" alt="公众号二维码" width="168" height="168" loading="lazy"><figcaption><b>公众号</b>发榜、开赛的通知</figcaption></figure>
+  </div>
+  <p class="meet-how"><span></span><span data-contact>也可以写信：</span></p>
+</dialog>
+
+<footer><div class="sheet">
+  <p>水木研智 · {{contest}}</p>
+  <p>月面据 NASA LRO 影像和高程数据绘制。场景和题卡插图由 AI 生成，仅作示意。题卡上的题目为拟题示例，未经院系审定。</p>
+  <p>这一页会数有多少人来过、看到了哪里，数的时候不记姓名、学号和网络地址。</p>
+  <p><button type="button" class="link" id="motion"></button></p>
+</div></footer>
+<dialog class="w" id="w" aria-label="写一道题"></dialog>
+<div id="notice" role="status" hidden></div>
+<noscript><p style="position:relative;z-index:30;padding:5rem 1.4rem 1rem">这一页要打开 JavaScript 才能写题。也可以<a href="{{rel}}/a/form-v5-2.docx">下载提交表</a>，填好后发给组委会。</p><style>.stage{height:auto}.pin{position:static;height:auto;min-height:0}</style></noscript>
+<script type="module" src="{{rel}}/main.js"></script>
+</body>
+</html>

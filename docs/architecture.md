@@ -19,6 +19,12 @@ git ────┼─ src/server.ts ────┼─ src/            组织�
 - **每半分钟整理一次**（`src/server.ts` 的 `sweep`）：找回断线的检验、发出没看过的提醒邮件、收拾网盘。多个进程时只有最老的那个做。
 - **能看什么、能写什么，只在几处判断**：`swarmforge/src/core.ts`（仓库）、`src/spaces.ts`（组织和项目）、`src/library.ts`（问题）。
 
+## 挑战赛征题
+
+`src/server.ts` 在平台访问检查后把征题请求交给 `launch/mount.ts`，同一个进程和端口直接处理 HTTP。保留 `/challenge` 到比赛介绍的原跳转。旧的 `/challenge/tracks`、`/challenge/atlas`、`/challenge/invite` 及其静态文件仍由原路由处理。征题配置单独加前缀，平台的请求日志隐藏该模块的路径参数和查询串。
+
+征题与问题广场共用 `DATA_DIR/challenge/` 下的 SQLite 库、文件和登录状态。统一认证只用于征题，不提升平台权限。平台问题及参赛项目仍在 PostgreSQL 和仓库中。详见[配置和本机验证](../launch/README.md)。
+
 ## 数据怎么放
 
 | 东西 | 怎么存 |

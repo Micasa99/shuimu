@@ -15,7 +15,8 @@
     "preview": "PORT=4630 PGPORT=55630 NOINDEX=1 node scripts/local.ts",
     "check:frontend": "node scripts/check-frontend.mjs",
     "typecheck": "tsc",
-    "test": "node scripts/test.ts"
+    "test": "node scripts/test.ts",
+    "test:challenge": "node --test --test-timeout=45000 --test-concurrency=2 launch/server.test.ts launch/sso.test.ts launch/share.test.ts launch/talk.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/noto-serif-sc": "^5.3.2",

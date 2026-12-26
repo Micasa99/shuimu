@@ -9,6 +9,7 @@ import { apiRoutes } from '#forge/api.ts'
 import { startBoards } from '#forge/board.ts'
 import { memoReads } from '#forge/db.ts'
 import { gitRoutes, isGit, prepare } from '#forge/serve.ts'
+import { collect, isCollection } from '../launch/mount.ts'
 import { sweepAsks } from './asks.ts'
 import './board.ts'
 import { flushBroadcasts } from './broadcasts.ts'
@@ -120,7 +121,11 @@ function logRequest(day: string, line: string) {
 const SECRET = /token|code|secret|key|pass|auth|sig|session|invite|^(?:state|back|with)$/i
 // 登录以后要回的地址（next=）里也可能带着邀请码
 const hide = (s: string) => s.replace(/([?&][\w-]*(?:token|code|secret|key|pass|auth|sig|session|invite|with|state|back)[\w-]*=)[^&#]+/gi, '$1…').replace(/(\/(?:connect|join|shared-files|in|call)\/)[^/?#&]+/g, '$1…').replace(/ss_\w+/g, 'ss_…')
-const logged = (url: URL) => { const q = new URLSearchParams([...url.searchParams].map(([k, v]) => [k, SECRET.test(k) ? '…' : hide(v)])); return hide(url.pathname) + (q.size ? `?${q}` : '') }
+const logged = (url: URL) => {
+  // 登录回调的票据、编辑链接、搜索词都不写入平台日志。
+  if (isCollection(url.pathname)) return '/challenge/*'
+  const q = new URLSearchParams([...url.searchParams].map(([k, v]) => [k, SECRET.test(k) ? '…' : hide(v)])); return hide(url.pathname) + (q.size ? `?${q}` : '')
+}
 
 async function handle(req: IncomingMessage, res: ServerResponse) {
   const at = new Date(), t0 = performance.now(), url = URL.parse(req.url ?? '/', 'http://localhost'), host = req.headers.host ?? 'localhost'
@@ -138,6 +143,7 @@ async function serve(c: Ctx) {
   try {
     if ((req.method === 'GET' || req.method === 'HEAD') && /^\/healthz\/?$/.test(url.pathname)) return await health(c)
     await prepare(c, OPEN, QUIET)
+    if (isCollection(url.pathname)) return await collect(req, res, DATA)
     if (!c.user && isGit(url.pathname) && /^runner\s/i.test(req.headers.authorization ?? '')) c.vouched = !!(await core.runnerByToken(req.headers.authorization!.replace(/^runner\s+/i, '').trim()))
     await primeStamps()
     const m = router.match(req.method ?? 'GET', url.pathname) ?? fail(404, 'Page not found.')

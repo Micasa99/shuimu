@@ -85,7 +85,7 @@ export async function collection(c: Ctx) {
   const plates = v === 'a' ? list.map(r => [r.p.id, r.stage === 'idea' ? 'open' : r.stage, smallOf(r.p), r.p.title, [r.unit, r.words].filter(Boolean).join('，'), hrefOf(r.p)]) : []
   await page(c, { title: '科学问题', nav: 'problems', desc: '来自清华各院系、还没有答案的研究问题。', scripts: ['collection/start.js'], body: html`<div class="collection v-${v}" data-v="${v}">${STILL}
     ${v === 'a' ? html`<canvas class="book-table" aria-hidden="true" data-plates="${JSON.stringify(plates)}"></canvas>` : ''}
-    <header class="book-top"><div><h1>科学问题</h1><p>来自清华各院系、还没有答案的研究问题。挑一道自己做，也可以交给你的智能体。</p><p class="meta">拟案由平台从公开的研究整理，还没有得到院系或作者确认。</p></div>
+    <header class="book-top"><div><h1>科学问题</h1><p>来自清华各院系、还没有答案的研究问题。挑一道自己做，也可以交给你的智能体。</p><p class="meta">拟案由平台从公开的研究整理，还没有得到院系或作者确认。</p><nav class="edition-links" aria-label="挑战赛征题"><a href="/challenge/questions">问题广场</a><a href="/challenge/">挑战赛征题</a></nav></div>
       <div class="book-ask"><div><form class="book-find" action="/problems" role="search">${icon('search', '', 17)}<input type="search" name="q" value="${ask.get('q') ?? ''}" maxlength="60" placeholder="搜题目、院系、方向" aria-label="搜题目、院系、方向" autocomplete="off">
         ${[...ask].filter(([k]) => k !== 'q' && k !== 'p').map(([k, x]) => html`<input type="hidden" name="${k}" value="${x}">`)}</form><a class="btn" href="/problems/new">${icon('plus', '', 15)}提出一个问题</a></div><p class="book-key" data-swap="key">${key}</p></div></header>
     <nav class="book-fields" aria-label="学科" data-swap="fields"><div>${choice('field', '', '全部')}${Object.entries(fields).map(([k, name]) => choice('field', k, name))}</div></nav>

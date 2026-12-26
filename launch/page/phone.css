@@ -1,0 +1,219 @@
+/* 手机上写题。从头到尾是同一张卡：
+   写问题　卡铺满一屏宽，字直接写在卡上，键盘出来图版就让开；
+   留名字　卡折成一条，跟着人走，点一下回去改；
+   说清楚　还是那一条，小图版跟着写的字一点点刻；
+   写完　　整屏刻成墨色，那一条展开成整张，当场刻；还能补的几句是下面一张白纸，手指一推就上来。
+   动作在 phone.js。尺寸不用 cqw，旧一点的微信也认得。 */
+.w{--night:#161412;--moon:#f4f1ea;--side:14px;--safe:env(safe-area-inset-bottom,0px);--peek:calc(clamp(92px,13.6vh,122px) + var(--safe));top:var(--y,0);height:100vh;height:var(--h,100vh)}
+.w[open]{display:block;animation:rise 320ms var(--ease-cut)}
+.w-home,.w-nav{display:none}
+.ink{display:block;position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 220ms}
+.w.inked .ink{opacity:1;transition:none}
+/* 刻完，墨退回去，露出早上那面墙 */
+.w[data-view=card]:not(.going):before{content:"";position:absolute;inset:0;background:linear-gradient(#fffdf95c,#fffdf95c),url(a/sun-tall.webp) 50% 0/cover}
+.w.day{--moon:#2a2622}.w.day .w-card,.w.day .w-x{transition:color 700ms}
+.w.day .p-share>*{text-decoration-color:#2a262255}
+[data-theme=dark] .w.day{--moon:#ece7dc}[data-theme=dark] .w[data-view=card]:not(.going):before{background:linear-gradient(#1b1917d9,#1b1917d9),url(a/sun-tall.webp) 50% 0/cover}
+.w-top{position:absolute;z-index:9;inset:0 0 auto;height:52px;display:flex;align-items:center;justify-content:flex-end;padding:0 6px 0 var(--pad);pointer-events:none}
+.w-x{position:relative;pointer-events:auto;color:var(--text-2)}
+/* 手机上只在页眉有空位的两屏放登录：写第一句、清单。别的几屏那里是折起来的卡，题卡那屏往下翻会盖住字 */
+.w-top .who{display:none;pointer-events:auto;margin-right:4px;color:var(--text-2)}.w:is([data-step=ask],[data-view=list]) .w-top .who:not([hidden]){display:block}
+.w[data-step=ask] .w-kept{right:auto;left:var(--pad)}
+.w-main{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding:20px 0 96px}
+.w-talk{flex:1 0 auto;display:flex;flex-direction:column;padding:0 var(--pad)}
+.w-page{padding-bottom:28px}
+
+/* ---- 那张卡 ---- */
+.w-card{flex:none;position:relative;z-index:3;padding:52px var(--side) 0}
+.w .q{width:auto;aspect-ratio:auto;position:relative}
+.w .q-face{position:relative;inset:auto;padding:16px 18px 15px;background:none;box-shadow:none;border-radius:4px;isolation:isolate}
+/* 纸单独一层，折起来的时候只拉纸，不拉字 */
+.w .q-face:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#f5f2eb url(a/paper.webp) center/cover;box-shadow:0 1px 2px #2b203033,0 10px 24px -8px #17111c4d,0 34px 60px -26px #17111c73,inset 1px 1px #fff9,inset -1px -1px #6856481c}
+.w .blank .q-face:focus-within{box-shadow:none}
+.w .q-art{aspect-ratio:auto;height:var(--plate);--plate:min(calc(100vw - 64px),max(0px,calc(var(--h,100vh) - 522px)));margin-bottom:12px}
+.w[data-step=ask] .q-art{transition:height 300ms var(--ease-cut),margin 300ms var(--ease-cut),opacity 200ms}
+.w .q-face:after{display:none}
+.w .q-art img{object-fit:contain;padding:6%}
+.w .q-cap{margin:0 44px 0 0;font-size:13px}
+.w .q-cap span{display:none}
+.w .q-ask{margin-top:7px}
+.q-ask .f.bare textarea{font-family:"Title Serif",var(--head);font-size:24px;line-height:1.44;letter-spacing:0}
+.count{bottom:-21px}
+.w .q-way{position:relative;inset:auto;gap:5px;margin-top:25px;font-size:12px}
+.q-way li{padding-top:7px}
+.w .q h3{display:none;margin:0}
+
+/* 写问题 */
+.w[data-step=ask] .step :is(h2,.say){display:none}
+.w[data-step=ask] .step{display:contents}
+/* 这一层化掉，按键才能贴着整屏的底；写满八十个字时，它压在卡的下沿上，不会掉到键盘后面 */
+.w[data-step=ask] .w-talk{display:contents}
+.eggs{display:flex;gap:8px;margin-top:20px;padding:25px var(--side) 2px;overflow:auto hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.eggs::-webkit-scrollbar{display:none}
+.eggs p{flex:0 0 0;width:0;white-space:nowrap;position:sticky;left:6px;transform:translateY(-25px);line-height:20px;margin:0}
+.eggs button{flex:none;width:auto;min-height:42px;padding:0 17px;border:0;border-radius:99px;background:var(--soft);font-size:15px;white-space:nowrap}
+/* 第一页只放得下一行名字、一行按键；往后手机上不再提 Word，常见问题里有 */
+.w-word{order:1;margin:18px var(--side) 0}.w-acts{order:2}
+.w[data-step=ask] .w-word p{font-size:0;line-height:0}.w[data-step=ask] .w-word p b{font-size:13px;font-weight:400;line-height:20px;color:var(--text-2)}
+.w[data-step=ask] .w-word .hint{display:none}
+.w[data-told] .w-word{display:none!important}
+.w-word .choose,.w-word a{flex:1;justify-content:center}
+/* 说清楚的四块：一屏一块。页签一条，帮手一条，再是栏目 */
+.w[data-told] .w-bar{display:block;padding-top:14px}
+.w-tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:3px;border-radius:14px;background:var(--soft)}
+.w-tabs button{min-height:40px;gap:3px;border-radius:11px;font-size:15px}.w-tabs [aria-current=true]{font-weight:500}
+.w-tabs b{display:none}.w-tabs span,.w-tabs svg{width:15px;height:15px}
+.w-help{display:flex;gap:0 20px;margin-top:4px}.w-help button{font-size:14px;gap:5px}.w-help svg{width:17px;height:17px}
+.w[data-told] .w-body{padding-top:8px}
+.told .eg{margin:12px 0 4px}
+.t-box{margin-top:10px;padding:13px 15px 11px;border-radius:18px}.t-ask{margin:4px 0 10px;font-size:18.5px}
+.told .f{margin-top:20px}.told .help{margin:-3px 0 7px;font-size:13.5px}
+.told .pick .picks span{padding-inline:14px}
+.told .starts{flex-wrap:nowrap;margin-inline:calc(-1*var(--pad));padding:1px var(--pad);overflow:auto hidden;scrollbar-width:none}.starts::-webkit-scrollbar{display:none}
+.starts button{flex:none;min-height:38px;padding:0 14px;font-size:14.5px;white-space:nowrap}
+/* 正在写的那一栏，起手句放到按键上面，写到哪里都够得着 */
+.starts.lent{visibility:hidden}
+.w-acts .starts{flex:1 0 100%;flex-wrap:nowrap;margin:0 calc(-1*var(--pad)) 8px;padding:0 var(--pad);overflow:auto hidden;scrollbar-width:none}
+.w-acts:has(.starts){flex-wrap:wrap}.w-main:has(.w-acts .starts){scroll-padding-bottom:158px}
+.w.typing[data-told] .w-bar{display:none}.w.typing[data-told] .w-talk{padding-top:46px}
+.step[data-key=sign] .f{margin-top:18px}
+.step h4{margin-top:30px;padding-top:20px;border-top:1px solid var(--rule);font-size:16px}
+.fold{margin-top:10px}
+.fold summary{min-height:40px;display:flex;align-items:center;font-size:14px;color:var(--text-2);list-style:none;text-decoration:underline;text-underline-offset:4px}
+.fold[open] summary{display:none}
+.w[data-step=ask] .files{margin:0 var(--pad)}
+.w-acts{position:sticky;bottom:0;z-index:4;margin:auto 0 0;padding:12px var(--pad) calc(14px + var(--safe));background:var(--bg)}
+.w-talk:not(:empty) .w-acts{margin-inline:calc(-1*var(--pad))}
+.w[data-step=ask] .w-acts{margin-inline:0}
+.w-acts:before{content:"";position:absolute;inset:auto 0 100%;height:18px;pointer-events:none;background:linear-gradient(#fff0,var(--bg))}
+[data-theme=dark] .w-acts:before{background:linear-gradient(#14141300,var(--bg))}
+.w-acts .primary{flex:1;font-size:17px}.w-acts .prev{padding:0 14px 0 10px;flex:none}
+.w-acts .primary svg{width:19px;height:19px;display:block}
+
+/* 矮屏放不下图版，就不留一条空槽 */
+@media(max-height:630px){.w[data-step=ask] .q-art{--plate:0px;margin:0;opacity:0}.w[data-step=ask] .eggs{margin-top:12px}.w[data-step=ask] .w-word{margin-top:12px}}
+
+/* 键盘出来以后：图版让开，卡顶到最上面，收起的叉和“下一道”排在一行 */
+.w.typing[data-step=ask] .w-card{padding-top:8px}
+.w.typing .q-art{--plate:0px;margin:0;opacity:0}
+.w.typing .eggs{margin-top:14px;padding-top:0}
+.w.typing .eggs p,.w.typing[data-view=write][data-step=ask]:not(.editing) .w-word{display:none}
+.w.typing .w-acts{padding-block:8px}
+.w.typing .w-acts .primary{min-height:48px}
+.w-kept{position:absolute;right:52px;top:17px;line-height:18px}
+.w:not([data-step=ask]) .w-kept{right:var(--pad);top:104px}.w[data-told] .w-kept{top:187px}.w[data-told] #notice{bottom:calc(150px + env(safe-area-inset-bottom))}
+.w.over:not([data-step=ask]) .w-kept,.w.typing:not([data-step=ask]) .w-kept,.w:not([data-view=write]) .w-kept{display:none}
+.w.typing[data-step=ask] .w-kept{color:var(--silver-1895)}.w.typing[data-step=ask] .w-card .q-cap{visibility:hidden}       /* 打字时卡推到顶，“已存在这台设备上”就落在这一行，两行字不叠 */
+
+/* ---- 折起来的那一条 ---- */
+.w:not([data-step=ask]) .w-card{padding:10px 58px 0 var(--side)}
+.w:not([data-step=ask]) .q-face{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:0 12px;min-height:66px;padding:10px 12px 13px 10px}
+/* 底下露出折在后面的那一层 */
+.w:not([data-step=ask]) .q-face:before{box-shadow:0 5px 0 -2px #d8d2c5,0 6px 1px -2px #2b203040,0 14px 26px -10px #17111c59,inset 1px 1px #fff9,inset -1px -1px #6856481c}
+.w:not([data-step=ask]) .q-art{--plate:44px;width:44px;margin:0;opacity:1;grid-row:1}
+.w:not([data-step=ask]) .q-art img{padding:3px}
+/* 小图版：说清楚多少就刻多少 */
+.w .q-art:after{content:"";position:absolute;inset:3px;background:url(a/moon-5.webp) center/contain no-repeat;clip-path:inset(calc(100% - 100%*var(--s3,0)) 0 0)}
+.w[data-step=ask] .q-art:after{display:none}
+.w:not([data-step=ask]) :is(.q-cap,.q-ask){display:none}
+.w:not([data-step=ask]) .q h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px!important;line-height:1.38;letter-spacing:0;text-wrap:wrap;outline:0}
+.w:not([data-step=ask]) .q-way{position:absolute;inset:auto 10px 7px 66px;margin:0;gap:3px;font-size:0}
+.w:not([data-step=ask]) .q-way li{padding:0;height:2px}
+/* 整条都点得到，角上一支笔 */
+.w[data-step=who]:not(.editing) .q-face:after{content:"";display:block;inset:0;opacity:1;transition:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c3f60' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16.5 4l3.5 3.5L8.500 19z'/%3E%3C/svg%3E") right 8px bottom 7px/15px no-repeat}
+.w[data-step=who]:not(.editing) .q-way{right:32px}
+
+/* 留名字：一屏放得下 */
+.step h2,.w-page h2{font-size:27px;line-height:1.3}
+.step .say{margin-top:2px;font-size:14px;line-height:1.55}
+.w:not([data-step=ask]) .w-body{padding:17px 0 6px}
+.w[data-step=who] .f{margin-top:12px}
+.w[data-step=who] .pair .f{margin-top:14px}
+.w[data-step=who] .name{font-size:14px;margin-bottom:4px}
+.w[data-step=who] .f :is(input:not([type=radio],[type=checkbox]),select){min-height:48px;padding-block:10px}
+.w[data-step=who] .picks{flex-wrap:nowrap;gap:6px}
+.w[data-step=who] .picks label{flex:1 1 auto}
+.w[data-step=who] .picks span{padding-inline:4px;text-align:center;white-space:nowrap}
+.w[data-step=who]:not(.editing) .prev{display:none}
+.w.typing[data-told] .w-card{display:none}
+.finds button{background:var(--soft)}
+.agree{margin-top:7px}.agree summary{min-height:32px}
+.w.typing[data-step=who] .say{display:none}
+
+/* ---- 交完以后 ---- */
+.w[data-view=card] .q,.w:not([data-view=card]) .w-card>:not(.q),.w-side,.w-head{display:none!important}
+.w[data-view=card] .w-talk{padding:0}
+.w[data-view=card] .w-x{color:var(--moon)}
+.w-card>.p-head{display:contents}
+.w[data-view=card] .w-card{position:sticky;top:0;z-index:3;height:calc(var(--stage,100vh) - var(--peek));padding:0 var(--side);display:flex;flex-direction:column;align-items:center;color:var(--moon);--wide:min(80vw,340px,calc((var(--stage,100vh) - var(--peek) - 184px)*.69));--rest:calc(var(--stage,100vh) - var(--peek) - 166px - var(--wide)*1.45)}
+/* 高度先算好，下面多一行话、多一个按键，卡都不挪 */
+.w-card:before{content:"";flex:none;height:max(4px,calc(var(--rest)/2))}
+.w:not([data-view=card]) .w-card:before{display:none}
+/* 题号卡上就有，这里不再说一遍 */
+.w-card .no{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.w-card .p-head h2{order:1;margin:22px 0 16px;font:300 29px/1.3 var(--head);letter-spacing:.06em}
+.live{order:2;flex:none;width:var(--wide);box-shadow:0 0 0 1px #f4f1ea14,0 0 70px #f4f1ea1f,0 30px 60px -20px #000}
+.live,.p-now,.p-head h2{flex:none}
+.p-now{order:3;width:min(100%,340px);min-height:74px;margin-top:16px;text-align:center}
+.p-now .say{margin:0;font-size:14px;line-height:1.6;color:var(--moon);opacity:.74;text-wrap:balance}
+.w:not([data-card=done],[data-card=hold]):not([data-art=on]) .p-now{visibility:hidden}
+.p-now>.primary{margin-top:8px;min-height:44px;padding:0 34px}
+.w-card .p-again{order:4;color:var(--moon);font-size:14px;margin-top:2px}
+.p-share{justify-content:center;margin-top:8px;gap:4px 22px}
+.p-share>*{min-height:40px;padding:0 4px;background:none;border-radius:0;color:var(--moon);text-decoration:underline;text-decoration-color:#f4f1ea66;text-underline-offset:5px}
+.live-bar{gap:4px;font-size:13px}
+.live-bar p{margin-top:7px}
+.live[data-state=done] .live-bar{opacity:0;transition:opacity 160ms}
+/* 要补的几句是一张白纸，露出一截，往上推就盖住台子 */
+.w[data-view=card] .w-page{position:relative;z-index:4;min-height:calc(var(--stage,100vh) - 52px);padding:26px var(--pad) calc(30px + var(--safe));background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -14px 40px -18px #000c}
+.w[data-view=card] .w-page:before{content:"";position:absolute;left:50%;top:9px;width:36px;height:4px;margin-left:-18px;border-radius:9px;background:var(--rule)}
+.w-page h4{font-size:17px}
+.w[data-view=card] :is(.p-parts,.p-gifts):first-child{margin-top:0}
+.p-gifts~.p-parts{margin-top:30px}
+.p-open{margin:0 0 20px;padding:0 0 16px;border-top:0;border-bottom:1px solid var(--rule)}.p-said{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+/* 朋友圈那几句：图和标题一行，话摊开占满 */
+.p-gifts .p-moments img{width:84px}.p-moments>div{display:contents}.p-moments :is(.p-words,.soft){grid-column:1/-1;justify-self:start}.p-words{margin-top:12px}
+.w[data-view=card] .p-parts h4{margin-bottom:6px}
+.part{min-height:66px}.part b{font-size:16.5px}
+:is(.later,.p-files,.line,.do,.more){margin-top:30px}
+.later .f{margin-top:14px}.later .hint{margin-top:12px}
+.w-page .do{display:block}
+.w-page .do button{display:block;width:100%;min-height:52px;background:none;border-radius:0;border-bottom:1px solid var(--rule);text-align:left;font-size:16px}
+.more{margin-top:0;border-top:0;border-bottom:1px solid var(--rule);padding:4px 0}
+.more summary{color:var(--text);font-size:16px}
+.more[open]{padding-bottom:18px}
+[data-theme=dark] .w[data-view=card] .w-page{--bg:#211f1e;--soft:#302e2c;--rule:#403d3a;box-shadow:0 -1px 0 #ffffff14}
+/* 白纸推到顶、别的几页往下滚了以后，叉那一行垫成白的，字不从它底下穿过去 */
+.w-top:before{content:"";position:absolute;inset:0;background:var(--bg);border-bottom:1px solid var(--rule);opacity:0;transition:opacity 160ms}
+.w.over .w-top:before{opacity:1}
+.w[data-view=card].over .w-x{color:var(--text)}
+.w.typing .w-top{height:46px}
+/* 刚交上去那一下：填好的那一页留在原处，等墨线从下往上盖过去。从首页打开时，墨线直接盖过首页 */
+.w.above,.w.above::backdrop{background:none}
+.w[data-view=card][open]{animation:none}
+.w.going .step{animation:none}
+.w.going .w-body[hidden]{display:block!important;position:absolute;z-index:1;left:var(--pad);right:var(--pad);padding:20px 0 0;pointer-events:none}
+@keyframes lit{from{opacity:0;transform:translateY(8px)}}
+/* 刻好了：停一拍，纸轻轻抬一下，再说可以怎么用 */
+.w[data-card=done] .live{animation:lift 900ms var(--ease-cut)}
+.w[data-card=done] .p-now>*{animation:lit 600ms 500ms both}
+@keyframes lift{40%{transform:translateY(-7px)}}
+
+.step{animation:step 340ms 40ms var(--ease-cut) both}
+@keyframes step{from{opacity:0;transform:translateY(14px)}}
+/* 页脚上那个“关掉动态效果”也管这里 */
+.calm :is(.w,.w *),.calm :is(.w,.w *):before,.calm :is(.w,.w *):after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}
+
+/* ---- 核对 Word 表、你的题 ---- */
+.w-page h4+.sum{margin-top:0}.w-page .sum+h4{margin-top:26px}
+.w[data-view=review] .w-page{padding-top:22px}
+.sum .bad dt{color:var(--bad)}
+.w[data-view=list] .w-card{display:none}
+.w[data-view=list] .w-page{padding-top:52px}
+.w[data-view=list] h2{margin-bottom:16px}
+.row{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:0 14px;position:relative;margin-bottom:14px;padding:12px 16px 12px 12px;border:0;border-radius:4px;color:var(--ink);background:#f5f2eb url(a/paper.webp) center/cover;box-shadow:0 1px 2px #2b203033,0 10px 22px -10px #17111c59}
+.row img{grid-row:1/3;width:54px;height:54px;object-fit:cover;background:#efeae0}
+.row span{align-self:end;font-size:17px;line-height:1.42;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
+.row small{align-self:start;margin-top:2px;color:var(--silver-1895)}
+@media(max-width:380px){.w:not([data-step=ask]) .w-card{padding-right:50px}.w:not([data-step=ask]) .q-face{gap:0 10px}.w:not([data-step=ask]) .q-way{left:64px}.w:not([data-step=ask]) .q h3{font-size:15px!important}}
+@media(max-width:340px){.w:not([data-step=ask]) .q h3{font-size:13.5px!important}.f .mailbox select{font-size:13px}}
