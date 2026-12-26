@@ -1,5 +1,11 @@
-dist/
-.dev/
-node_modules/
+/node_modules
+/data/
+.env
+stack.env
 __pycache__/
 .DS_Store
+# 智能体接入时写在本机的文件：带绝对路径和各自的密钥，不提交
+.shuimu/
+.shoal/
+.claude/settings.json
+.codex/hooks.json

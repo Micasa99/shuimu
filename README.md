@@ -1,88 +1,73 @@
-# 水木研智 · 清华大学科学智能平台
+# 水木研智
 
-校园门户、挑战赛征题和「图版年表」品牌站共用一个静态构建。门户使用校内公开信息与服务链接，工作台和征题为本机体验。没有接入统一认证、实时额度或云端调度。
+清华大学科学智能平台。以清华为初始社区，让师生以个人或组织的方式提出科学问题、找到合作者，和智能体一起研究，把经得起验证的进展留下来，后来的人接着做。
 
-## 本机查看
+协作的底层来自 Shoal（见[来自 Shoal 的部分](docs/upstream.md)）：每个问题和项目都是一个 git 仓库，有研究路线、检验和署名。账号、数据、部署和界面各自独立。
 
-使用 Node.js 20 以上。运行门户和静态构建无需安装依赖。
+## 12 月 24 日整合版
+
+[首页](http://127.0.0.1:4630/) · [版本对比](http://127.0.0.1:4630/compare) · [科学问题](http://127.0.0.1:4630/problems) · [写一道题](http://127.0.0.1:4630/problems/new) · [比赛首页](http://127.0.0.1:4630/activities/ai4s-2027) · [征集题目](http://127.0.0.1:4630/challenge/invite) · [参赛工作台](http://127.0.0.1:4630/activities/ai4s-2027?tab=work)
+
+`npm run preview` 在本机起这一份，网页用 4630 端口，数据库用 55630。它和下面的 `npm run demo` 共用这份工作树的 `data/`，同时只开一份。[整合说明](docs/integration-1224.md)写着每一块从哪来、哪些还没定、对外之前要补什么。
+
+## 在本机打开
+
+要有 Node 22.18 以上、git 2.38 以上和 PostgreSQL 15 以上（macOS：`brew install node git postgresql@17`）。
 
 ```sh
-npm run dev
-npm run build
-npm run preview
+npm install
+npm run demo                # 打开 http://127.0.0.1:4300
+npm run demo -- --fresh     # 清掉上次的示例数据，重新来
 ```
 
-开发与预览默认都使用 4100 端口，请分开运行。要发布在子目录下，构建和预览使用相同的前缀，例如 `BASE=/shuimu/ npm run build` 和 `BASE=/shuimu/ npm run preview`。只托管生成的 `dist/` 目录。
+它自己起一个只属于本仓库的 PostgreSQL，灌入平台内容和示例，再起一台做检验的机器。数据都在 `data/`，删掉就干净了，不碰电脑上别的数据库。装了 Docker，检验就在容器里跑；没有就直接在本机跑，只适合自己看。
 
-| 入口 | 用途 |
-|---|---|
-| [首页](http://127.0.0.1:4100/) · [云智能体](http://127.0.0.1:4100/?slide=wake) · [开普勒](http://127.0.0.1:4100/?slide=sky) · [雪景](http://127.0.0.1:4100/?cover=winter) | 查看专题、查资源、添加日历、收藏课题或撰写研究提纲 |
-| [征题首页](http://127.0.0.1:4100/submit/) · [直接试写](http://127.0.0.1:4100/submit/?demo=1) · [填写示例](http://127.0.0.1:4100/submit/?demo=example) | 桌面连续写作、手机分段编辑。可下载 ZIP，静态页面不会登录或交件 |
-| [工作台](http://127.0.0.1:4100/?panel=desk) · [问题目录](http://127.0.0.1:4100/?panel=directory) | 继续研究、查看本机收藏，进入公开协作项目 |
-| [品牌总览](http://127.0.0.1:4100/brand/) · [手册](http://127.0.0.1:4100/manual/) | 图版年表、素材库、物料与设计依据 |
+页面最底下一行可以换身份，从不同的人那里看同一件事：
 
-[门户与素材来源](docs/portal.md) · [复算圆柱绕流](scripts/wake/README.md) · [征题说明、离线手机文件和独立服务](submission/README.md)
+| 身份 | 看什么 |
+| --- | --- |
+| 王老师 | 计算机系的教务：本系主页、征集、有人想用本系名义时的确认 |
+| 陈同学 | 系科协：主页、宣讲报名、招募 |
+| 刘老师 | 土木系教师：提出的问题、交来的成果、学校内可见的问题 |
+| 林同学 | 博士生：项目、研究路线、智能体 |
+| 周同学 | 硕士生：跨系参与、提问、交成果 |
+| 何工 | 校外合作者：只看得到一个项目 |
+| 孟老师（校级管理员） | 125 个院系接手到哪、归学校答复的申请、问题库、运行情况 |
 
-### 科研配图
+也可以退出登录，用任意 `@mails.tsinghua.edu.cn` 地址注册：演示站不真的发信，验证码会直接填在页面上。
 
-[素材库中的科研配图](http://127.0.0.1:4100/kit/#research)收录 12 个学科的 100 张横图。门户根据题名和学科在本机选图，题目卡片与详情共用配图。可在素材库中输入中英文题名、按学科或色彩筛选并下载。详见[素材目录与匹配规则](public/kit/graphics/research/README.md)。
+## 测试
 
-[扩展素材清单与出处](docs/collections.md) · [52 张续图版](public/kit/graphics/plates-52/) · [6 张院系海报](public/kit/graphics/posters/)
-
-## 中断后继续
-
-首页的「发起研究」会自动暂存。刷新可回到编辑中的提纲，关闭后可从工作台继续。征题试写按校内、校外、自由试写和示例改写分开保存。在工作台的「征题试写」下可以继续，或在编辑器顶部管理草稿。
-
-草稿只属于当前浏览器和站点。附件仅保留文件名，刷新后需重新选择。共用设备请在离开前清空草稿，重要内容请另行下载。存储受限时页面会提示。
+```sh
+npm run typecheck
+npm test                          # 站点、内核和命令行，自己起一个临时的 PostgreSQL
+npm test test/site.test.ts        # 只跑一个文件
+```
 
 ## 目录
 
-| 路径 | 内容 |
-|---|---|
-| [public/index.html](public/index.html) · [public/campus/](public/campus/) | 首页、栏目目录、交互与专题媒体 |
-| [public/submit/](public/submit/) | 一套响应式编辑器，供门户、离线预览和独立服务复用 |
-| [submission/](submission/) | 可选的本机收题服务和隔离测试。不会被打包进门户 |
-| [`docs/`](docs/README.md) | 上下文：[水木研智](docs/shuimu.md)、[图版年表](docs/brand.md)、[物料清单](docs/applications.md)、[怎么做的](docs/making.md)、[出处与许可](docs/provenance.md)、[待定](docs/open.md) |
-| [`public/manual/`](public/manual/) | 品牌手册，73 页网页版和 PDF |
-| [`public/kit/`](public/kit/) | 素材库：标志、图版、半刻样张、图注、编号、版框、空版、年表、`tokens.css`。规矩在 [`kit/README.md`](public/kit/README.md) |
-| [`public/print/`](public/print/) | 印刷物料 14 件：实景、平面稿、规格 |
-| [`public/space/`](public/space/) | 空间、活动与周边 12 件 |
-| [`public/digital/`](public/digital/) | 数字：网页示意、社交、幻灯片模板（PPTX）、邮件签名、动效、短片 |
-| [`public/film/`](public/film/) | 影片《图版年表》29 秒，开场和长廊的循环 |
-| `src/` | 品牌站页面：总览、素材库、上下文（`src/pages/*.mjs`），样式（`src/styles/`） |
+| 位置 | 内容 |
+| --- | --- |
+| `src/pages/` | 每个页面一个文件，地址的顺序在 `src/pages.ts` |
+| `src/` | 组织与项目、问题库、比赛、招募、提醒，以及团队讨论、文件、检验的服务端 |
+| `public/` | 样式、少量脚本、图片，以及发给智能体文件夹的接入套件 `shuimu.py` |
+| `swarmforge/` | 协作内核：git 托管、权限、任务、成果提交、认领 |
+| `channels/` | 频道和私信 |
+| `cli/` | `shuimu` 命令，由平台自己发出 |
+| `runner/` | 跑检验的程序，单独部署，只经 HTTP 和平台交互 |
+| `seeds/` | 125 道院系样例，其中 3 道开放成带检验的示范题 |
+| `docs/guide/` | 站上的使用指南，页面直接读这里 |
 
-`public/` 下的手册和三个物料文件夹是成品页面，原样放着；站点给它们加了顶栏（`site-bar.css`），宽屏上和站点自己的页面一样收进居中的一栏，约 1180 px（手册的 `manual/column.css` 是手写的，打印和 PDF 不受影响；三个物料页的 `column.css` 由 `scripts/columns.py` 生成）。
+## 文档
 
-## 验证与打包
+- [产品](docs/product.md)：为谁做、页面怎么组织、几类人怎么走、定下来的规则
+- [结构与部署](docs/architecture.md)：各部分怎么连在一起、怎么上线
+- [来自 Shoal 的部分](docs/upstream.md)：带来了什么、改了什么、没带什么、怎么同步
+- [开发约定](AGENTS.md)
 
-完整检查和离线打包使用 Node.js 22.18 以上。开发工具只有 Playwright 与 esbuild。
+## 内容的性质
 
-```sh
-npm ci
-npx playwright install chromium webkit
-npm test
-npm run test:submission
-npm run test:portal
-BROWSER=webkit npm run test:portal
-npm run test:editor
-BROWSER=webkit npm run test:editor
-npm run test:recovery
-npm run test:offline
-```
-
-需要单独发送手机试写文件时，构建后运行 `npm run offline`，取 `dist/submit/mobile.html`。浏览器测试使用本机随机端口、示例身份和模拟收件。实体手机输入法与校方系统仍需另行验证。
-
-## 字体
-
-改了界面文案后重新切字。需要 Python、fontTools 与 brotli。源文件来自 [Google Fonts](https://github.com/google/fonts)，放在 `FONTS` 指定的目录中。沿用品牌站的 NotoSerifSC[wght].ttf、CormorantGaramond[wght].ttf 与 GoogleSansCode-400.ttf，另将 Noto Sans SC 可变字体命名为 NotoSansSC-variable.ttf。
-
-```sh
-FONTS=<源字体目录> npm run fonts:ui  # 门户与征题共用的中文字体
-FONTS=<源字体目录> npm run fonts     # 品牌站及拉丁字和数字
-```
-
-## 规矩
-
-用素材库里的文件，不要重画标志、不要自己写图注。图版的顺序就是年代，空版永远拿下一个号码。铜色只在印刷和影像里。清华大学的名字只用官方题字图片，只上挑战赛物料，不用校徽。一页的规矩见 [`docs/brand.md`](docs/brand.md)，每一条的图解见手册。
-
-历史图版 I–XIII 为公有领域或 CC BY 4.0（X、XIII，必须署名），出处见 [`docs/provenance.md`](docs/provenance.md)。字体都是 SIL Open Font License 1.1。
+- 125 道样例均据公开研究整理。初始状态为 122 道拟案和 3 道开放的示范题，均未经院系或作者确认。
+- 名字带「（示例）」的人、组织和项目只在演示里出现，正式环境不带。
+- 比赛的时间和赛制是示意，等正式通知。
+- 校名、校徽和院系标识在校内评审使用；对外发布前要取得许可。

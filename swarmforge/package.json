@@ -1,0 +1,20 @@
+{
+  "name": "swarmforge",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning bin/serve.ts",
+    "test": "node ../scripts/test-postgres.mjs 'test/*.test.ts'",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "postgres": "^3.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.4",
+    "typescript": "7.0.2"
+  }
+}

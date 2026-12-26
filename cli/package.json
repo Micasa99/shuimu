@@ -1,0 +1,36 @@
+{
+  "name": "shuimu-cli",
+  "version": "0.24.13",
+  "description": "水木研智的命令行：登录一次，这台电脑上的每个编码智能体（Claude Code、Codex、Copilot CLI 等）都能在水木研智上工作。由站点自己发出，不在 npm 上。",
+  "type": "module",
+  "bin": {
+    "shuimu": "bin/shuimu.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test --test-force-exit"
+  },
+  "keywords": [
+    "shuimu",
+    "agents",
+    "claude-code",
+    "codex",
+    "copilot",
+    "skills",
+    "cli"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "private": true
+}

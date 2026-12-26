@@ -1,27 +1,33 @@
 {
-  "name": "shuimu",
+  "name": "shuimu-platform",
   "private": true,
   "type": "module",
-  "description": "水木研智 · 清华大学科学智能平台门户、挑战赛征题与图版年表",
-  "scripts": {
-    "dev": "node build.mjs --serve 4100",
-    "build": "node build.mjs",
-    "test": "node src/lib/md.check.mjs && node --test test/site.test.mjs test/illustrations.test.mjs",
-    "fonts": "node build.mjs && python3 scripts/fonts.py && node build.mjs",
-    "offline": "node submission/phone-preview.mjs",
-    "fonts:ui": "python3 scripts/ui-fonts.py",
-    "test:submission": "npm --prefix submission test",
-    "test:editor": "node submission/journey.mjs",
-    "test:offline": "npm run offline && node test/offline.mjs",
-    "preview": "node build.mjs --preview 4100",
-    "test:portal": "npm run build && node test/portal.mjs",
-    "test:recovery": "npm run build && node test/recovery.mjs"
-  },
+  "description": "水木研智 · 清华大学科学智能平台",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18"
+  },
+  "imports": {
+    "#forge/*": "./swarmforge/src/*"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.ts",
+    "demo": "node scripts/local.ts",
+    "preview": "PORT=4630 PGPORT=55630 NOINDEX=1 node scripts/local.ts",
+    "check:frontend": "node scripts/check-frontend.mjs",
+    "typecheck": "tsc",
+    "test": "node scripts/test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
+    "@vscode/markdown-it-katex": "1.1.2",
+    "highlight.js": "11.12.0",
+    "markdown-it": "15.0.3",
+    "pinyin-pro": "3.29.5",
+    "postgres": "^3.4.5"
   },
   "devDependencies": {
-    "esbuild": "0.25.12",
-    "playwright": "1.57.0"
+    "@types/node": "22.20.4",
+    "playwright": "^1.57.0",
+    "typescript": "7.0.2"
   }
 }

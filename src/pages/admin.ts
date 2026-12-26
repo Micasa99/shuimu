@@ -1,0 +1,140 @@
+// 全校管理：看院系接手到哪了、请院系和科协的负责人、处理归学校答复的、照看账号和运行器。只有校级管理员看得到：环境变量 ADMINS 里写的，和他们请来一起管的人。
+// 管理员也看不到没有公开的项目和别人的草稿；这里只数得到有多少。
+import * as core from '../core.ts'
+import { fail, type User } from '../core.ts'
+import { all, one } from '../db.ts'
+import { callEnds, contests, daysLeft, stageIs } from '../contests.ts'
+import { operator, sastOf, SCHOOL } from '../house.ts'
+import { judgeAll, orphans } from '../library.ts'
+import { form, redirect, send, type Ctx, type Router } from '../http.ts'
+import { mark, meter, pageTop } from '../parts.ts'
+import { person, SCHOOLS, shownNames, unitName, UNITS, unitsLike, type Shown } from '../people.ts'
+import { ago, avatar, blankslate, DAY, flash, html, icon, raw } from '../render.ts'
+import { page, said } from '../shell.ts'
+import { tell } from '../tells.ts'
+import { adminPages } from '../side.ts'
+import { dutyAsks, leadsOf, passesWhere, passLive, SCHOOL_DUTIES, SCHOOL_TEAMS, sendPass, spaceByName, spaces, stepDown, uncheckedTeams, type DutyAsk, type Space } from '../spaces.ts'
+import { or } from './account.ts'
+import { askLead, checks, passWords } from './orgs.ts'
+import { none } from './repo.ts'
+
+const admin = (c: Ctx): User => { const u = person(c); return core.isAdmin(u) ? u : fail(404, 'Page not found.') }
+// 接检验机器要给出一把能取到各项目代码的密钥，只给 ADMINS 里写着的人
+const root = (c: Ctx): User => { const u = admin(c); return core.isRoot(u) ? u : fail(404, 'Page not found.') }
+async function frame(c: Ctx, tab: string, body: unknown, o: { why?: string; status?: number; back?: string; acts?: unknown; quiet?: boolean } = {}) {
+  const tabs = adminPages(admin(c))
+  await page(c, { title: '全校管理', nav: 'admin', sect: tab, private: true, noStore: true, status: o.status, body: html`<div class="wrap manage">${pageTop({ title: tabs.find(([k]) => k === tab)![1], quiet: o.quiet, back: o.back, acts: o.acts, place: html`<div class="slim-head"><b>全校管理</b></div>`, tabs: html`<nav class="tabs" aria-label="栏目">${tabs.map(([k, l]) => html`<a href="/admin${k ? `/${k}` : ''}"${k === tab ? raw(' aria-current="page"') : ''}>${l}</a>`)}</nav>` })}${o.why ? flash(o.why, 'error') : ''}${body}</div>` })
+}
+
+// ---- 125 个院系书院和它们的科协：请了谁、来了没有 ------------------------------------------------
+type Row = { id: string; title: string; unit: string; mark: string; leads: string[]; people: number; problems: number; pass?: Awaited<ReturnType<typeof passesWhere>>[number] }
+async function rows(kind: 'unit' | 'sast'): Promise<Row[]> {
+  const [here, passes, n] = await Promise.all([all<{ name: string; mark: string; leads: string | null; people: number }>(`SELECT u.name, s.mark, string_agg(CASE WHEN m.role = 'admin' AND p.name <> ? THEN p.name::text END, ',') AS leads, COUNT(*) FILTER (WHERE p.name <> ?) AS people FROM spaces s JOIN users u ON u.id = s.org_id LEFT JOIN org_members m ON m.org_id = s.org_id AND m.state = 'active' LEFT JOIN users p ON p.id = m.user_id WHERE s.kind IN ('unit', 'team') GROUP BY u.name, s.mark`, core.OPERATOR, core.OPERATOR),
+    passesWhere("p.role = 'admin' ORDER BY p.created_at DESC"), all<{ unit: string; n: number }>("SELECT unit, COUNT(*) AS n FROM problems WHERE state IN ('open', 'closed') GROUP BY unit")])
+  const at = new Map(here.map(r => [r.name, r])), count = new Map(n.map(r => [r.unit, Number(r.n)]))
+  return UNITS.map(x => { const id = kind === 'unit' ? x.id : sastOf(x.id), r = at.get(id); return { id, title: kind === 'unit' ? x.name : `${x.short}学生科协`, unit: x.id, mark: r?.mark ?? '', leads: r?.leads?.split(',').filter(Boolean) ?? [], people: Number(r?.people ?? 0), problems: count.get(x.id) ?? 0, pass: passes.find(p => p.name === id && passLive(p)) } })
+}
+// 写好不到一天的，多半还没发出去，谈不上提醒
+const isNew = (r: Row) => !!r.pass && !r.pass.opened_at && r.pass.created_at > Date.now() - DAY
+const stateOf = (r: Row) => (r.leads.length ? 'in' : r.pass?.opened_at ? 'opened' : r.pass ? 'sent' : 'none')
+// 平台只知道邀请写好了、有没有人打开，不知道发出去没有，所以不说「已发出」
+export const STATE = { in: ['已有负责人', 'ok'], opened: ['打开了，还没确认', 'work'], sent: ['还没打开', 'warn'], none: ['还没有邀请', ''] } as const
+const tally = (list: Row[]) => { const n = { in: 0, opened: 0, sent: 0, none: 0 }; for (const r of list) n[stateOf(r)]++; return n }
+// 一个院系一个点，按学院的次序排
+const dotsOf = (list: Row[]) => html`<div class="dots" aria-hidden="true">${list.map(r => html`<i class="${stateOf(r)}" title="${r.title}，${STATE[stateOf(r)][0]}"></i>`)}</div>`
+const takenOver = (n: number, all: number) => (n === all ? `${all} 个院系都有了负责人` : `${n} 个院系有了负责人，还差 ${all - n} 个`)
+export async function handover() {
+  const list = await rows('unit'), n = tally(list), fresh = list.filter(r => stateOf(r) === 'sent' && isNew(r)).length
+  return { done: n.in === list.length, none: n.none, fresh, late: n.sent + n.opened - fresh, title: takenOver(n.in, list.length), graph: meter((Object.keys(STATE) as (keyof typeof STATE)[]).map(k => [STATE[k][0], n[k], `/admin/units?state=${k}`]), dotsOf(list)) }
+}
+
+// ---- 概况：接手到哪了、有什么要学校答复、哪几处该提醒。院系都接手以后，前一件就不再占着这一页；有一处空出来，它又回来 ----
+const dutyRow = (d: DutyAsk, shown: Shown) => html`<div class="row todo">${avatar(d.login, 34)}<div class="grow"><p><a class="t" href="/${d.login}">${shown(d.login)}</a> 申请负责 <a class="t" href="/${d.name}">${unitName(d.name) || d.name}</a></p><p class="meta">${d.duty}${d.note ? `：${d.note}` : ''} · ${ago(d.created_at)}</p></div><form class="acts" method="post" action="/${d.name}/duty/${d.user_id}"><button class="btn sm primary" name="yes" value="1">同意</button><button class="btn sm" name="yes" value="0">不同意</button></form></div>`
+const teamRows = async (list: Space[]) => (await checks(list)).map(x => html`<div class="row todo">${mark(x.s, 34)}<div class="grow"><p>${x.what}</p><p class="meta">${x.why} · ${ago(x.s.created_at)}</p></div>${x.acts}</div>`)
+async function overviewPage(c: Ctx) {
+  admin(c)
+  const me = person(c), whole = (await spaceByName(SCHOOL))!
+  const [list, duties, teams, other, runners, queue, admins, open, left_, joined, passes] = await Promise.all([rows('unit'), dutyAsks(SCHOOL_DUTIES), spaces(`WHERE ${SCHOOL_TEAMS} ORDER BY s.created_at`),
+    one<{ n: number }>(`SELECT (SELECT COUNT(*) FROM duty_asks a WHERE NOT ${SCHOOL_DUTIES}) + (SELECT COUNT(*) FROM spaces s WHERE ${uncheckedTeams('s')} AND NOT (${SCHOOL_TEAMS})) AS n`), core.allRunners(), one<{ n: number }>("SELECT COUNT(*) AS n FROM jobs WHERE state IN ('PENDING', 'RUNNING')"), core.admins(), contests(), orphans(), leadsOf(whole), passesWhere('p.name = ? AND p.used_at IS NULL ORDER BY p.created_at DESC LIMIT 5', SCHOOL)])
+  const n = tally(list), done = n.in === list.length, at = new Map(list.map(r => [r.unit, r])), asked = list.filter(r => r.pass && !r.leads.length), fresh = asked.filter(isNew).length, late = asked.filter(r => !isNew(r)).sort((a, b) => a.pass!.created_at - b.pass!.created_at), call = open.find(x => x.stages.some(s => s.key === 'call' && stageIs(s) === 'now')), left = daysLeft(call?.stages.find(s => s.key === 'call'))
+  const sent = call ? await all<{ unit: string; n: number }>('SELECT p.unit, COUNT(*) AS n FROM contest_problems cp JOIN problems p ON p.id = cp.problem WHERE cp.contest = ? GROUP BY p.unit ORDER BY n DESC', call.id) : [], shown = await shownNames([...duties.map(d => d.login), ...admins.map(a => a.name)]), live = runners.filter(core.online), stuck = !live.length && Number(queue!.n) > 0, dutyOf = new Map(joined.map(l => [l.login, l.duty]))
+  await frame(c, '', html`<div class="split"><div>
+      ${done ? '' : html`<p class="what-for">你负责三件事：请各院系的负责人，答复还没有负责人的院系递来的申请，办全校的征题和比赛。院系里面的事由各院系自己处理。</p>`}
+      ${done ? '' : html`<section class="manage-top"><h2>${takenOver(n.in, list.length)}</h2>${meter((Object.keys(STATE) as (keyof typeof STATE)[]).map(k => [STATE[k][0], n[k], `/admin/units?state=${k}`]))}${n.none ? html`<p class="acts" style="margin-top:18px"><a class="btn primary" href="/admin/units?state=none">请院系负责人</a></p>` : ''}</section>`}
+      ${fresh ? html`<section><div class="bar"><h2>把写好的 ${fresh} 条邀请发出去</h2></div><p class="meta" style="margin-bottom:12px">链接刚写好，要您自己发。导出表格，和这段话一起发到科研秘书的群里，请各单位认领自己那一行。</p>${sendOut(c, 'unit', asked.length)}</section>` : ''}
+      <section><div class="bar"><h2>等学校答复${duties.length + teams.length ? html`<span class="count">${duties.length + teams.length}</span>` : ''}</h2>${Number(other!.n) ? html`<a class="more" href="/admin/asks">另有 ${Number(other!.n)} 件由院系负责人处理</a>` : ''}</div>${duties.map(d => dutyRow(d, shown))}${await teamRows(teams)}${duties.length + teams.length ? '' : none('没有等着的。院系还没有负责人时，申请和团队名称由学校答复；有了负责人，就由本院系自己处理。')}</section>
+      ${left_.length ? html`<section><div class="bar"><h2>交了成果，还没有人照看的问题<span class="count">${left_.length}</span></h2></div><p class="meta" style="margin-bottom:6px">这些题目是平台整理的，还没有老师接手。请一位熟悉的老师照看，由 TA 决定采不采纳。</p>${left_.map(q => html`<div class="row todo">${icon('planet', '', 20)}<div class="grow"><p><a class="t" href="/open/${q.repo}/results">${q.title}</a></p><p class="meta">${[unitName(q.unit), `${Number(q.n)} 份成果在等`].filter(Boolean).join(' · ')}</p></div><a class="btn sm" href="/open/${q.repo}/settings#keepers">请人照看</a></div>`)}</section>` : ''}
+      ${late.length ? html`<section><div class="bar"><h2>该提醒的</h2><a class="more" href="/admin/units?state=late">全部 ${late.length}</a></div>${late.slice(0, 5).map(r => html`<div class="row todo">${mark({ name: r.id, title: r.title, kind: 'unit', cover: '', mark: r.mark }, 34)}<div class="grow"><p><a class="t" href="/admin/units#${r.id}">${r.title}</a></p><p class="meta">${r.pass!.to_name ? `${r.pass!.to_name}，` : ''}${ago(r.pass!.created_at)}写好的邀请，${r.pass!.opened_at ? '打开过，还没确认' : '还没打开'}</p></div><button class="btn sm" type="button" data-copy="${words(c, r)}">${icon('bell', '', 14)}复制提醒</button></div>`)}</section>` : ''}
+      ${done ? '' : html`<section><div class="bar"><h2>院系书院</h2><p class="who-key"><span class="in">已有负责人</span><span class="sent">有邀请，还没来</span><span>还没有邀请</span></p></div><dl class="who-map">${SCHOOLS.map(([school, us]) => html`<div><dt>${school || '学校与书院'}</dt><dd>${us.map(x => { const r = at.get(x.id)!, k = stateOf(r); return html`<a class="${k === 'opened' ? 'sent' : k}" href="/admin/units#${x.id}" title="${x.name}，${STATE[k][0]}">${x.short}</a>` })}</dd></div>`)}</dl></section>`}</div>
+    <aside class="aside">${call ? html`<div><h3>${callEnds(left)}</h3><p class="big-line"><b>${sent.reduce((a, r) => a + Number(r.n), 0)}</b> 道题，来自 <b>${sent.filter(r => r.unit).length}</b> 个院系</p>${sent.filter(r => r.unit).slice(0, 5).map(r => html`<p class="pair"><a href="/${r.unit}">${unitName(r.unit)}</a><span>${Number(r.n)}</span></p>`)}<p style="margin-top:10px"><a class="act" href="/activities/${call.id}?tab=sent">看收到的题${icon('arrow-right', '', 14)}</a></p></div>` : ''}
+      ${stuck ? html`<div><h3>检验停住了</h3><p class="meta">${Number(queue!.n)} 项检验在排队，没有机器在线。${core.isRoot(me) ? html`<a class="link" href="/admin/run">去接一台</a>` : '请告诉照看机器的同事。'}</p></div>` : ''}
+      <div><h3>校级管理员</h3>${admins.map(a => html`<div class="lead-row"><a href="/${a.name}">${avatar(a.name, 32)}</a><div class="grow"><a class="t" href="/${a.name}">${shown(a.name)}</a>${dutyOf.get(a.name) ? html`<small>${dutyOf.get(a.name)}</small>` : ''}</div>${core.isRoot(a) ? '' : html`<form method="post" action="/admin/drop" data-confirm="${a.id === me.id ? '不再担任校级管理员？' : `请${shown(a.name)}退出校级管理员？`}"><button class="act" name="login" value="${a.name}">${a.id === me.id ? '退出' : '去掉'}</button></form>`}</div>`)}</div>
+      ${askLead(c, whole, passes)}<p class="meta"><a class="link" href="/guide/school">校级管理员要做哪几件事</a><br><a class="link" href="/about">向别人介绍这个平台</a></p></aside></div>`, { quiet: !done })
+}
+async function unitsPage(c: Ctx, why = '', status = 200) {
+  admin(c)
+  const q = c.url.searchParams, kind = q.get('kind') === 'sast' ? 'sast' as const : 'unit' as const, want = q.get('state') ?? '', find = (q.get('q') ?? '').trim().slice(0, 40), list = await rows(kind), hit = new Set(unitsLike(find).map(x => x.id)), made = q.get('made') ?? '', shown = await shownNames(list.flatMap(r => r.leads)), n = (k: string) => list.filter(r => stateOf(r) === k).length, is = (k: string) => k === want || (want === 'late' && (k === 'sent' || k === 'opened')), by = Map.groupBy(list.filter(r => (!want || is(stateOf(r))) && (!find || hit.has(r.unit) || r.pass?.to_name.includes(find) || r.leads.some(l => shown(l).includes(find)))), r => UNITS.find(x => x.id === r.unit)!.school)
+  const to = (k: string, s: string) => `/admin/units?kind=${k}${s ? `&state=${s}` : ''}`
+  await frame(c, 'units', html`<div class="split"><div><form class="filter" action="/admin/units"><input type="hidden" name="kind" value="${kind}"><input type="search" name="q" value="${find}" placeholder="找院系，或者找人" aria-label="找院系，或者找人"></form><nav class="chips" aria-label="状态"><a href="${to(kind, '')}"${want ? '' : raw(' aria-current="page"')}>全部 ${list.length}</a>${Object.entries(STATE).map(([k, [l]]) => html`<a href="${to(kind, k)}"${is(k) ? raw(' aria-current="page"') : ''}>${l} ${n(k)}</a>`)}</nav>
+      ${[...by].map(([school, l]) => html`<section class="gap-top"><h3 class="meta" style="font:500 13px var(--sans)">${school || '学校与书院'}</h3>${l.map(r => html`<div class="row" id="${r.id}">${mark({ name: r.id, title: r.title, kind: kind === 'unit' ? 'unit' : 'team', cover: '', mark: r.mark }, 34)}<div class="grow"><a class="t" href="/${r.id}">${r.title}</a><p class="metas">${r.leads.length ? html`<span>${r.leads.map(shown).join('、')}</span>` : html`<span class="tag ${STATE[stateOf(r)][1]}">${STATE[stateOf(r)][0]}</span>`}${r.pass?.to_name ? html`<span>${r.pass.to_name}</span>` : ''}${r.people ? html`<span>${r.people} 人</span>` : ''}${kind === 'unit' && r.problems ? html`<span>${r.problems} 个开放问题</span>` : ''}</p>${r.pass && !r.leads.length ? html`<div class="linkbox${made === r.id ? ' made' : ''}" style="margin-top:7px;max-width:470px"><span>${c.origin.replace(/^https?:\/\//, '')}/in/${r.pass.code}</span><button class="btn sm" type="button" data-copy="${words(c, r)}">${isNew(r) ? html`${icon('copy', '', 14)}复制邀请` : html`${icon('bell', '', 14)}复制提醒`}</button></div>` : ''}</div>
+        ${r.leads.length ? html`<details class="menu"><summary class="btn sm">换人</summary><form class="menu-pop stack tight" style="padding:14px;width:260px" method="post" action="/admin/drop"><input type="hidden" name="space" value="${r.id}"><p class="meta">先请现在的负责人退下来，TA 还是成员。这一行会空出来，再给新的人写邀请。</p>${r.leads.map(l => html`<button class="btn" name="login" value="${l}">${shown(l)}不再负责</button>`)}</form></details>` : html`<details class="menu"><summary class="btn sm">${r.pass ? '重新邀请' : '邀请'}</summary><form class="menu-pop stack tight" style="padding:14px" method="post" action="/admin/invite"><input type="hidden" name="kind" value="${kind}"><input type="hidden" name="unit" value="${r.unit}"><label class="f">请谁<input name="to_name" value="${r.pass?.to_name}" placeholder="例如 王老师" maxlength="30"></label><label class="f">职责<input name="duty" value="${r.pass?.duty}" placeholder="${kind === 'unit' ? '教务、科研秘书' : '主席'}" maxlength="20"></label><button class="btn primary">生成邀请</button></form></details>`}</div>`)}</section>`)}${by.size ? '' : blankslate('search', '没有找到', find ? '换个说法试试，写简称、拼音首字母都行。' : '这一类现在没有。')}</div>
+    <aside class="aside"><div><h3>一次请所有${kind === 'unit' ? '院系' : '科协'}</h3><ol class="plain do"><li${n('none') ? '' : raw(' class="done"')}>给还没有邀请的每个${kind === 'unit' ? '院系书院' : '科协'}写好一条链接。60 天有效，各用一次。${n('none') ? html`<form method="post" action="/admin/invite-all"><input type="hidden" name="kind" value="${kind}"><button class="btn${n('none') > n('sent') ? ' primary' : ''} full">写好 ${n('none')} 条邀请</button></form>` : ''}</li><li>导出表格，一行一个${kind === 'unit' ? '院系' : '科协'}，每行有链接和可以直接发的话。${n('sent') + n('opened') ? html`<a class="btn${n('none') > n('sent') ? '' : ' primary'} full" href="/admin/invites.csv?kind=${kind}">${icon('download', '', 15)}导出 ${n('sent') + n('opened')} 条</a>` : ''}</li><li>${kind === 'unit' ? '把表格和这段话发到科研秘书的群里，请各单位认领自己那一行。' : '把表格和这段话发到科协骨干的群里，请各院系认领自己那一行。'}<button class="btn full" type="button" data-copy="${toAll(kind)}">${icon('copy', '', 15)}复制群通知</button></li></ol></div>
+      ${kind === 'unit' ? html`<div><h3>这 ${list.length} 个是哪些</h3><p class="meta">学院、系、书院、研究院和中心，各有一个主页。一位老师可以接好几个，链接分开点就行。</p></div>` : ''}<div><h3>邀请以后会发生什么</h3><ol class="plain"><li>对方打开链接，看到本${kind === 'unit' ? '院系' : '科协'}已有的主页。</li><li>用清华邮箱登录，确认职责。</li><li>之后由负责人自己邀请同事、转发征集，平台不用再经手。</li></ol></div></aside></div>`, { why, status, acts: html`<nav class="chips" aria-label="看哪一类"><a href="${to('unit', '')}"${kind === 'unit' ? raw(' aria-current="page"') : ''}>院系书院</a><a href="${to('sast', '')}"${kind === 'sast' ? raw(' aria-current="page"') : ''}>学生科协</a></nav>` })
+}
+const toAll = (kind: 'unit' | 'sast') => kind === 'unit' ? `各位老师好！水木研智是清华大学科学智能平台，老师和同学在这里提出科学问题，和智能体一起研究。每个院系书院的主页已经建好，想请各单位一位老师来负责。\n\n要做的事不多：确认主页上的介绍，把征集科学问题的通知转给本单位的老师，看谁提了、走到哪一步。不用审题，也不用懂代码。\n\n附件表格里一行是一个单位，请点开本单位那一行的链接，用清华邮箱登录就能确认，大约两分钟。不由您负责的话，麻烦转给本单位的科研秘书或教务老师。`
+  : `各位同学好！水木研智是清华大学科学智能平台，老师和同学在这里提出科学问题，和智能体一起研究。每个院系的学生科协都有一个主页，想请现任的负责人认领。\n\n认领以后可以发活动、收报名、带同学开项目，换届时交给下一任。\n\n附件表格里一行是一个科协，请点开自己那一行的链接，用清华邮箱登录就能确认，大约两分钟。`
+const words = (c: Ctx, r: Row) => passWords(c, r.pass!, isNew(r) ? 'new' : 'again')
+const sendOut = (c: Ctx, kind: 'unit' | 'sast', n: number) => html`<p class="acts"><a class="btn primary" href="/admin/invites.csv?kind=${kind}">${icon('download', '', 15)}导出 ${n} 条</a><button class="btn" type="button" data-copy="${toAll(kind)}">${icon('copy', '', 15)}复制群通知</button></p>`
+const invite = (u: User, kind: string, unit: string, to_name = '', duty = '') => { if (!UNITS.some(x => x.id === unit)) fail(404, '没有这个院系。'); return sendPass(u, { name: kind === 'sast' ? sastOf(unit) : unit, to_name, duty }) }
+
+async function asksPage(c: Ctx) {
+  admin(c)
+  const [duties, names] = await Promise.all([dutyAsks('TRUE'), spaces(`WHERE ${uncheckedTeams('s')} ORDER BY s.created_at`)]), shown = await shownNames(duties.map(d => d.login))
+  await frame(c, '', html`<div class="thread-head"><h1>由院系负责人处理的</h1></div><div class="split"><div><section><div class="bar"><h2>申请负责院系<span class="count">${duties.length}</span></h2></div>${duties.map(d => dutyRow(d, shown))}${duties.length ? '' : none('没有待处理的申请。')}</section>
+    <section><div class="bar"><h2>名称待核对<span class="count">${names.length}</span></h2></div>${await teamRows(names)}${names.length ? '' : none('都核对过了。')}</section></div>
+    <aside class="aside"><div><h3>怎样判断</h3><p class="meta">校内邮箱只说明是校内的人，不等于能代表院系。拿不准时，用院系公开的电话或邮箱问一句再同意。</p></div><div><h3>核对只管名称</h3><p class="meta">没核对的团队照常使用，只是名字旁边有标记。所在院系的负责人也能核对。</p></div></aside></div>`, { back: '/admin' })
+}
+
+async function peoplePage(c: Ctx, why = '', status = 200) {
+  admin(c)
+  const q = (c.url.searchParams.get('q') ?? '').trim().slice(0, 60), like = `%${q}%`, n = (await one<Record<'people' | 'campus' | 'agents' | 'week', number>>("SELECT (SELECT COUNT(*) FROM users WHERE kind = 'human' AND name <> ?) AS people, (SELECT COUNT(*) FROM campus_people) AS campus, (SELECT COUNT(*) FROM users WHERE kind = 'agent') AS agents, (SELECT COUNT(DISTINCT actor_id) FROM events WHERE created_at > ?) AS week", core.OPERATOR, Date.now() - 7 * 864e5))!
+  const list = await all<{ id: number; name: string; suspended: number; created_at: number; seen_at: number | null; units: string | null; role: string | null }>(`SELECT x.id, x.name, x.suspended, x.created_at, x.seen_at, (SELECT string_agg(unit, ',') FROM affiliations WHERE user_id = x.id) AS units, (SELECT role FROM affiliations WHERE user_id = x.id LIMIT 1) AS role FROM users x LEFT JOIN profiles f ON f.user_id = x.id WHERE x.kind = 'human' AND x.name <> ?${q ? ' AND (x.name::text ILIKE ? OR f.display_name ILIKE ?)' : ''} ORDER BY x.id DESC LIMIT 60`, core.OPERATOR, ...(q ? [like, like] : [])), shown = await shownNames(list.map(x => x.name)), admins = new Set((await core.admins()).map(a => a.name))
+  await frame(c, 'people', html`<p class="facts-line" style="margin-bottom:14px"><span><b>${Number(n.people)}</b> 人</span><span><b>${Number(n.campus)}</b> 人有校内身份</span><span><b>${Number(n.agents)}</b> 个智能体</span><span>一周内 <b>${Number(n.week)}</b> 个账号有动静</span></p><form class="filter" action="/admin/people"><input type="search" name="q" value="${q}" placeholder="按姓名或用户名找" aria-label="找账号"></form>
+    ${list.map(x => html`<div class="row">${avatar(x.name, 34)}<div class="grow"><a class="t" href="/${x.name}">${shown(x.name)}</a> <span class="meta">@${x.name}</span>${admins.has(x.name) ? html` <span class="tag brand">校级管理员</span>` : ''}${x.suspended ? html` <span class="tag bad">已停用</span>` : ''}<p class="metas"><span>${[...(x.units ?? '').split(',').filter(Boolean).map(unitName), x.role].filter(Boolean).join(' · ') || '没有院系归属'}</span><span>${ago(x.created_at)}注册</span></p></div>${admins.has(x.name) ? '' : html`<form class="inline" method="post" action="/admin/people" data-confirm="${x.suspended ? '恢复这个账号？' : '停用以后这个人和他的智能体都不能登录。确定？'}"><input type="hidden" name="login" value="${x.name}"><input name="why" maxlength="100" placeholder="原因" aria-label="原因" required style="width:150px;min-height:30px;padding:3px 11px;font-size:13px"><button class="btn sm${x.suspended ? '' : ' bad'}" name="on" value="${x.suspended ? '0' : '1'}">${x.suspended ? '恢复' : '停用'}</button></form>`}</div>`)}${list.length ? '' : blankslate('search', '没有找到')}`, { why, status })
+}
+
+// 私有项目的检验也由平台的机器跑；这里只说有一项，不说是谁的什么
+const NAMED = "CASE WHEN q.id IS NOT NULL THEN q.title WHEN r.private = 0 THEN COALESCE(s.title, o.name) END"
+const jobLink = (j: { id: number; name: string; owner: string; repo: string; title: string | null }) => (j.title ? html`<a class="t" href="/${j.owner}/${j.repo}/jobs/${j.id}">${j.name}</a>` : html`<b class="t">${j.name}</b>`)
+async function runPage(c: Ctx, token = '') {
+  root(c)
+  const [runners, waiting, failed] = await Promise.all([core.allRunners(), all<{ id: number; name: string; state: string; owner: string; repo: string; title: string | null; at: number }>(`SELECT j.id, j.name, j.state, o.name AS owner, r.name AS repo, ${NAMED} AS title, j.created_at AS at FROM jobs j JOIN repos r ON r.id = j.repo_id JOIN users o ON o.id = r.owner_id LEFT JOIN problems q ON q.repo_id = r.id LEFT JOIN spaces s ON s.org_id = r.owner_id WHERE j.state IN ('PENDING', 'RUNNING') ORDER BY j.id LIMIT 30`),
+    all<{ id: number; name: string; state: string; reason: string | null; owner: string; repo: string; title: string | null; at: number }>(`SELECT j.id, j.name, j.state, j.reason, o.name AS owner, r.name AS repo, ${NAMED} AS title, j.finished_at AS at FROM jobs j JOIN repos r ON r.id = j.repo_id JOIN users o ON o.id = r.owner_id LEFT JOIN problems q ON q.repo_id = r.id LEFT JOIN spaces s ON s.org_id = r.owner_id WHERE j.state IN ('TIMEOUT', 'NODE_FAIL') AND j.finished_at > ? ORDER BY j.id DESC LIMIT 12`, Date.now() - 7 * 864e5)])
+  await frame(c, 'run', html`<div class="split"><div>${token ? html`<div class="note note-ok">${icon('check', '', 17)}<span class="grow">在跑检验的机器上运行下面这一行，密钥只显示这一次。<div class="copybox" style="margin-top:10px"><pre>node runner/runner.ts --server ${c.origin} --token ${token} --name judge-1 --batch 0</pre><footer><button class="btn sm primary" type="button" data-copy="node runner/runner.ts --server ${c.origin} --token ${token} --name judge-1 --batch 0">${icon('copy', '', 15)}复制</button></footer></div></span></div>` : ''}
+    <section><div class="bar"><h2>运行器<span class="count">${runners.length}</span></h2></div>${runners.map(rn => html`<div class="row"><i class="dot${core.online(rn) ? ' live' : ''}"></i><div class="grow"><b class="t">${rn.name}</b><p class="meta">${rn.owner === core.OPERATOR ? '平台的' : `${rn.owner} 的`} · ${rn.seen_at ? html`${ago(rn.seen_at)}来过` : '还没有连上'}</p></div></div>`)}${runners.length ? '' : none('还没有运行器。接上以后，问题自带的检验才会自动跑。')}</section>
+    <section><div class="bar"><h2>在排队和在跑的<span class="count">${waiting.length}</span></h2></div>${waiting.map(j => html`<div class="row"><div class="grow">${jobLink(j)}<p class="metas"><span>${j.title ?? '私有项目'}</span><span>${ago(j.at)}</span></p></div><span class="tag ${j.state === 'RUNNING' ? 'work' : ''}">${j.state === 'RUNNING' ? '在跑' : '在排队'}</span></div>`)}${waiting.length ? '' : none('没有。')}</section>
+    ${failed.length ? html`<section><div class="bar"><h2>一周内没跑完的</h2></div>${failed.map(j => html`<div class="row"><div class="grow">${jobLink(j)}<p class="meta">${j.title ?? '私有项目'} · ${j.reason || (j.state === 'TIMEOUT' ? '超时' : '机器断开')} · ${ago(j.at)}</p></div></div>`)}</section>` : ''}</div>
+    <aside class="aside"><div><h3>接一台平台的运行器</h3><p class="meta" style="margin-bottom:10px">它只跑各个问题自己声明的检验，在容器里、不联网。</p><form method="post" action="/admin/runner"><button class="btn primary full">生成密钥</button></form></div><div><h3>健康检查</h3><p class="meta"><a class="link" href="/healthz">/healthz</a> 说数据库、磁盘和 git 是不是正常。</p></div></aside></div>`)
+}
+
+export function adminRoutes(r: Router) {
+  r.on('GET', '/admin', overviewPage)
+  r.on('GET', '/admin/units', c => unitsPage(c))
+  r.on('GET', '/admin/asks', asksPage)
+  r.on('GET', '/admin/people', c => peoplePage(c))
+  r.on('GET', '/admin/run', c => runPage(c))
+  r.on('POST', '/admin/invite', async c => { const u = admin(c), f = await form(c), kind = f.get('kind') === 'sast' ? 'sast' : 'unit', unit = f.get('unit') ?? ''; await or(async () => { await invite(u, kind, unit, f.get('to_name') ?? '', f.get('duty') ?? ''); const id = kind === 'sast' ? sastOf(unit) : unit; said(c, '邀请写好了，还没有发。点「复制邀请」，贴给对方。'); redirect(c, `/admin/units?kind=${kind}&made=${id}#${id}`) }, (why, st) => unitsPage(c, why, st)) })
+  r.on('POST', '/admin/invite-all', async c => { const u = admin(c), kind = (await form(c)).get('kind') === 'sast' ? 'sast' as const : 'unit' as const, list = (await rows(kind)).filter(x => stateOf(x) === 'none'); for (const x of list) await invite(u, kind, x.unit); said(c, `${list.length} 条邀请写好了，还没有发。接着导出表格。`); redirect(c, `/admin/units?kind=${kind}`) })
+  // 请一位负责人退下来：校级管理员，或者某个院系、科协的（space）
+  r.on('POST', '/admin/drop', async c => { const u = admin(c), f = await form(c), p = await core.userByName(f.get('login') ?? '') ?? fail(404, '没有这个人。'), id = f.get('space') || SCHOOL, s = await spaceByName(id) ?? fail(404, '没有这个组织。'), whole = id === SCHOOL, name = p.id === u.id ? '你' : (await shownNames([p.name]))(p.name)
+    if (!whole && (s.kind === 'project' || !s.unit)) fail(404, 'Page not found.')
+    await stepDown(p, s, true)
+    if (p.id !== u.id) await tell([p.id], u, whole ? '请你退出了校级管理员' : `换了「${s.title}」的负责人，你还是成员`, whole ? '/' : `/${s.name}`)
+    said(c, whole ? `${name}不再是校级管理员。` : `${name}不再负责${s.title}。现在可以给新的人写邀请。`); redirect(c, whole ? (p.id === u.id ? '/' : '/admin') : `/admin/units?kind=${s.kind === 'unit' ? 'unit' : 'sast'}#${id}`) })
+  // 开头的字节序标记让 Excel 按 UTF-8 打开
+  r.on('GET', '/admin/invites.csv', async c => { admin(c); const kind = c.url.searchParams.get('kind') === 'sast' ? 'sast' as const : 'unit' as const, cell = (v: string) => `"${v.replace(/"/g, '""').replace(/^[=+\-@]/, "'$&")}"`
+    const list = (await rows(kind)).filter(x => x.pass), text = [['学院', '名称', '请谁', '状态', '邀请链接', '可以直接发的话'], ...list.map(x => [UNITS.find(y => y.id === x.unit)!.school, x.title, x.pass!.to_name, STATE[stateOf(x)][0], `${c.origin}/in/${x.pass!.code}`, words(c, x)])].map(l => l.map(cell).join(',')).join('\r\n')
+    send(c, 200, `\ufeff${text}\r\n`, 'text/csv; charset=utf-8', { 'content-disposition': `attachment; filename="invites-${kind}.csv"`, 'cache-control': 'private, no-store' }) })
+  r.on('POST', '/admin/people', async c => { const u = admin(c), f = await form(c); await or(async () => { await core.suspendPerson(await core.staffOf({ user: u, viaToken: false }, 'root'), f.get('login') ?? '', f.get('on') === '1', f.get('why') ?? ''); said(c, f.get('on') === '1' ? '账号停用了，TA 的智能体也一起停。' : '账号恢复了。'); redirect(c, '/admin/people') }, (why, st) => peoplePage(c, why, st)) })
+  r.on('POST', '/admin/runner', async c => { root(c); const { token } = await core.createRunner(await operator()); await judgeAll(); await runPage(c, token) })
+}

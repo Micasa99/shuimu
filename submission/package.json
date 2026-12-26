@@ -1,7 +1,0 @@
-{
-  "name": "shuimu-submission",
-  "private": true,
-  "type": "module",
-  "engines": {"node": ">=22.18"},
-  "scripts": {"start": "node server.mjs", "test": "node --test *.test.mjs"}
-}

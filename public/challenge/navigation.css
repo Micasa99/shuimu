@@ -1,0 +1,24 @@
+/* 全屏和有侧栏的同一套竞赛页。窄屏把跨页面入口收进菜单。 */
+.mast a.across{white-space:nowrap}
+.mast a.across:hover{text-decoration:underline;text-underline-offset:6px}
+.mast .tour-menu{display:none;position:relative}
+.mast .tour-menu summary{cursor:pointer;display:grid;place-items:center;list-style:none;width:36px;height:42px}
+.mast .tour-menu summary::-webkit-details-marker{display:none}
+/* 两页的常见问题也用 details，那边的下划线和箭头不带到菜单上 */
+.mast .tour-menu,.mast .tour-menu summary{padding:0;border:0}.mast .tour-menu summary::after{content:none}
+.tour-menu>div{position:absolute;right:0;top:calc(100% + 6px);min-width:178px;z-index:32;background:#fff;border:1px solid #19171d27;color:#26232a;border-radius:14px;padding:6px;box-shadow:0 12px 46px #0002}
+[data-theme=dark] .tour-menu>div{background:#222126;color:#f6f5f6;border-color:#ffffff2e}
+.tour-menu>div a{display:block;padding:11px 15px;font-size:14.5px;border-radius:9px;white-space:nowrap}
+.tour-menu>div a:is(:hover,:focus-visible){background:#9687a82b}
+@media (max-width:1180px){.mast nav>.across,.mast nav>.wide{display:none}.mast .tour-menu{display:block}}
+@media (max-width:760px){
+  .mast .home img{height:auto;width:clamp(112px,33vw,162px)}
+  .mast .home{flex:none}
+  .mast nav{gap:10px}
+  .mast .tour-menu summary{width:30px}
+  .mast nav .primary{display:none}
+  .mast nav>.icon{margin-inline:0;width:30px}
+}
+@media(min-width:761px) and (max-width:950px){.mast nav{gap:19px}.mast .home img{height:19px}}
+/* 在站内打开时，跨页的几项就在上面那排标签里 */
+.framed .mast nav>.across{display:none}

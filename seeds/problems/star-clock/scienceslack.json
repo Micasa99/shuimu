@@ -1,0 +1,11 @@
+{
+  "domain": "physics-astronomy",
+  "topics": ["celestial-mechanics"],
+  "kind": "question",
+  "verify": ["numerical"],
+  "checks": {
+    "reproduced": { "run": "report", "method": "另一个人独立重算", "by": "others", "parties": 1 },
+    "read": { "run": "report", "method": "懂行的人看过", "by": "maintainers", "parties": 1, "gate": false }
+  },
+  "approval": "maintainers"
+}

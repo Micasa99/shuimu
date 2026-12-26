@@ -1,0 +1,877 @@
+[
+{
+"id": "arch-school",
+"short": "建筑学院",
+"name": "建筑学院",
+"school": "建筑学院",
+"english": "School of Architecture"
+},
+{
+"id": "arch",
+"short": "建筑系",
+"name": "建筑系",
+"school": "建筑学院",
+"english": "Architecture"
+},
+{
+"id": "urban",
+"short": "规划系",
+"name": "城市规划系",
+"school": "建筑学院",
+"english": "Urban Planning"
+},
+{
+"id": "bldg-tech",
+"short": "建技系",
+"name": "建筑技术科学系",
+"school": "建筑学院",
+"english": "Building Science"
+},
+{
+"id": "landscape",
+"short": "景观系",
+"name": "景观学系",
+"school": "建筑学院",
+"english": "Landscape Architecture"
+},
+{
+"id": "civil-school",
+"short": "土水学院",
+"name": "土木水利学院",
+"school": "土木水利学院",
+"english": "School of Civil Engineering"
+},
+{
+"id": "civil",
+"short": "土木系",
+"name": "土木工程系",
+"school": "土木水利学院",
+"english": "Civil Engineering"
+},
+{
+"id": "hydraulic",
+"short": "水利系",
+"name": "水利水电工程系",
+"school": "土木水利学院",
+"english": "Hydraulic Engineering"
+},
+{
+"id": "construction",
+"short": "建管系",
+"name": "建设管理系",
+"school": "土木水利学院",
+"english": "Construction Management"
+},
+{
+"id": "ocean",
+"short": "海洋系",
+"name": "海洋工程系",
+"school": "土木水利学院",
+"english": "Ocean Engineering"
+},
+{
+"id": "transport",
+"short": "交通系",
+"name": "交通工程系",
+"school": "土木水利学院",
+"english": "Transportation Engineering"
+},
+{
+"id": "env-school",
+"short": "环境学院",
+"name": "环境学院",
+"school": "环境学院",
+"english": "School of Environment"
+},
+{
+"id": "env",
+"short": "环工系",
+"name": "环境工程系",
+"school": "环境学院",
+"english": "Environmental Engineering"
+},
+{
+"id": "env-health",
+"short": "环科系",
+"name": "环境科学与健康系",
+"school": "环境学院",
+"english": "Environmental Science and Health"
+},
+{
+"id": "env-mgmt",
+"short": "环管系",
+"name": "环境可持续系统管理系",
+"school": "环境学院",
+"english": "Environmental Systems Management"
+},
+{
+"id": "mech-school",
+"short": "机械学院",
+"name": "机械工程学院",
+"school": "机械工程学院",
+"english": "School of Mechanical Engineering"
+},
+{
+"id": "mech",
+"short": "机械系",
+"name": "机械工程系",
+"school": "机械工程学院",
+"english": "Mechanical Engineering"
+},
+{
+"id": "precision",
+"short": "精仪系",
+"name": "精密仪器系",
+"school": "机械工程学院",
+"english": "Precision Instrument"
+},
+{
+"id": "energy",
+"short": "能动系",
+"name": "能源与动力工程系",
+"school": "机械工程学院",
+"english": "Energy and Power Engineering"
+},
+{
+"id": "vehicle",
+"short": "车辆学院",
+"name": "车辆与运载学院",
+"school": "机械工程学院",
+"english": "Vehicle and Mobility"
+},
+{
+"id": "industrial",
+"short": "工业工程系",
+"name": "工业工程系",
+"school": "机械工程学院",
+"english": "Industrial Engineering"
+},
+{
+"id": "icenter",
+"short": "训练中心",
+"name": "基础工业训练中心",
+"school": "机械工程学院",
+"english": "iCenter"
+},
+{
+"id": "aero-school",
+"short": "航院",
+"name": "航天航空学院",
+"school": "航天航空学院",
+"english": "Aerospace Engineering"
+},
+{
+"id": "mechanics",
+"short": "力学系",
+"name": "工程力学系",
+"school": "航天航空学院",
+"english": "Engineering Mechanics"
+},
+{
+"id": "astronautics",
+"short": "宇航系",
+"name": "航空宇航工程系",
+"school": "航天航空学院",
+"english": "Aeronautics and Astronautics"
+},
+{
+"id": "info-school",
+"short": "信息学院",
+"name": "信息科学技术学院",
+"school": "信息科学技术学院",
+"english": "School of Information Science"
+},
+{
+"id": "ee",
+"short": "电子系",
+"name": "电子工程系",
+"school": "信息科学技术学院",
+"english": "Electronic Engineering"
+},
+{
+"id": "cs",
+"short": "计算机系",
+"name": "计算机科学与技术系",
+"school": "信息科学技术学院",
+"english": "Computer Science"
+},
+{
+"id": "automation",
+"short": "自动化系",
+"name": "自动化系",
+"school": "信息科学技术学院",
+"english": "Automation"
+},
+{
+"id": "ic",
+"short": "集成电路学院",
+"name": "集成电路学院",
+"school": "信息科学技术学院",
+"english": "Integrated Circuits"
+},
+{
+"id": "network",
+"short": "网研院",
+"name": "网络科学与网络空间研究院",
+"school": "信息科学技术学院",
+"english": "Network Sciences and Cyberspace"
+},
+{
+"id": "software",
+"short": "软件学院",
+"name": "软件学院",
+"school": "信息科学技术学院",
+"english": "Software"
+},
+{
+"id": "bnrist",
+"short": "信息国研中心",
+"name": "信息国家研究中心",
+"school": "信息科学技术学院",
+"english": "BNRist"
+},
+{
+"id": "ai",
+"short": "人工智能学院",
+"name": "人工智能学院",
+"school": "信息科学技术学院",
+"english": "College of AI"
+},
+{
+"id": "materials",
+"short": "材料学院",
+"name": "材料学院",
+"school": "材料与能源",
+"english": "Materials Science"
+},
+{
+"id": "electrical",
+"short": "电机系",
+"name": "电机工程与应用电子技术系",
+"school": "材料与能源",
+"english": "Electrical Engineering"
+},
+{
+"id": "engphys",
+"short": "工物系",
+"name": "工程物理系",
+"school": "材料与能源",
+"english": "Engineering Physics"
+},
+{
+"id": "chemeng",
+"short": "化工系",
+"name": "化学工程系",
+"school": "材料与能源",
+"english": "Chemical Engineering"
+},
+{
+"id": "inet",
+"short": "核研院",
+"name": "核能与新能源技术研究院",
+"school": "材料与能源",
+"english": "Nuclear and New Energy Technology"
+},
+{
+"id": "safety",
+"short": "安全学院",
+"name": "安全科学学院",
+"school": "材料与能源",
+"english": "Safety Science"
+},
+{
+"id": "science-school",
+"short": "理学院",
+"name": "理学院",
+"school": "理学院",
+"english": "School of Sciences"
+},
+{
+"id": "math",
+"short": "数学系",
+"name": "数学科学系",
+"school": "理学院",
+"english": "Mathematics"
+},
+{
+"id": "physics",
+"short": "物理系",
+"name": "物理系",
+"school": "理学院",
+"english": "Physics"
+},
+{
+"id": "chemistry",
+"short": "化学系",
+"name": "化学系",
+"school": "理学院",
+"english": "Chemistry"
+},
+{
+"id": "earth",
+"short": "地学系",
+"name": "地球系统科学系",
+"school": "理学院",
+"english": "Earth System Science"
+},
+{
+"id": "astronomy",
+"short": "天文系",
+"name": "天文系",
+"school": "理学院",
+"english": "Astronomy"
+},
+{
+"id": "ias",
+"short": "高研院",
+"name": "杨振宁高等研究院",
+"school": "理学院",
+"english": "Institute for Advanced Study"
+},
+{
+"id": "psychology",
+"short": "心理系",
+"name": "心理与认知科学系",
+"school": "理学院",
+"english": "Psychology"
+},
+{
+"id": "statistics",
+"short": "统计系",
+"name": "统计与数据科学系",
+"school": "理学院",
+"english": "Statistics and Data Science"
+},
+{
+"id": "life",
+"short": "生命学院",
+"name": "生命科学学院",
+"school": "生命与医学",
+"english": "Life Sciences"
+},
+{
+"id": "medicine",
+"short": "医学院",
+"name": "医学院",
+"school": "生命与医学",
+"english": "School of Medicine"
+},
+{
+"id": "basic-med",
+"short": "基础医学院",
+"name": "基础医学院",
+"school": "生命与医学",
+"english": "Basic Medical Sciences"
+},
+{
+"id": "pharmacy",
+"short": "药学院",
+"name": "药学院",
+"school": "生命与医学",
+"english": "Pharmaceutical Sciences"
+},
+{
+"id": "clinical",
+"short": "临床医学院",
+"name": "临床医学院",
+"school": "生命与医学",
+"english": "Clinical Medicine"
+},
+{
+"id": "bme",
+"short": "生医工学院",
+"name": "生物医学工程学院",
+"school": "生命与医学",
+"english": "Biomedical Engineering"
+},
+{
+"id": "health-mgmt",
+"short": "医管学院",
+"name": "医疗管理学院",
+"school": "生命与医学",
+"english": "Healthcare Management"
+},
+{
+"id": "public-health",
+"short": "公卫学院",
+"name": "万科公共卫生与健康学院",
+"school": "生命与医学",
+"english": "Public Health"
+},
+{
+"id": "iiis",
+"short": "交叉信息院",
+"name": "交叉信息研究院",
+"school": "研究院",
+"english": "IIIS"
+},
+{
+"id": "aeroengine",
+"short": "航发院",
+"name": "航空发动机研究院",
+"school": "研究院",
+"english": "Aero Engine"
+},
+{
+"id": "low-carbon",
+"short": "低碳院",
+"name": "低碳能源实验室",
+"school": "研究院",
+"english": "Low Carbon Energy"
+},
+{
+"id": "ymsc",
+"short": "数学中心",
+"name": "数学科学中心",
+"school": "研究院",
+"english": "Mathematical Sciences Center"
+},
+{
+"id": "biomed",
+"short": "生医交叉院",
+"name": "生物医学交叉研究院",
+"school": "研究院",
+"english": "Biomedical Institute"
+},
+{
+"id": "future-lab",
+"short": "未来实验室",
+"name": "未来实验室",
+"school": "研究院",
+"english": "Future Laboratory"
+},
+{
+"id": "air",
+"short": "智能产业院",
+"name": "智能产业研究院",
+"school": "研究院",
+"english": "AI Industry Research"
+},
+{
+"id": "carbon",
+"short": "碳中和院",
+"name": "碳中和研究院",
+"school": "研究院",
+"english": "Carbon Neutrality"
+},
+{
+"id": "area",
+"short": "地区研究院",
+"name": "国际与地区研究院",
+"school": "研究院",
+"english": "Area Studies"
+},
+{
+"id": "sem",
+"short": "经管学院",
+"name": "经济管理学院",
+"school": "经济管理学院",
+"english": "Economics and Management"
+},
+{
+"id": "accounting",
+"short": "会计系",
+"name": "会计系",
+"school": "经济管理学院",
+"english": "Accounting"
+},
+{
+"id": "economics",
+"short": "经济系",
+"name": "经济系",
+"school": "经济管理学院",
+"english": "Economics"
+},
+{
+"id": "finance",
+"short": "金融系",
+"name": "金融系",
+"school": "经济管理学院",
+"english": "Finance"
+},
+{
+"id": "venture",
+"short": "创业系",
+"name": "创新创业与战略系",
+"school": "经济管理学院",
+"english": "Innovation and Entrepreneurship"
+},
+{
+"id": "leadership",
+"short": "领导力系",
+"name": "领导力与组织管理系",
+"school": "经济管理学院",
+"english": "Leadership and Organization"
+},
+{
+"id": "mse",
+"short": "管科系",
+"name": "管理科学与工程系",
+"school": "经济管理学院",
+"english": "Management Science"
+},
+{
+"id": "marketing",
+"short": "市场系",
+"name": "市场营销系",
+"school": "经济管理学院",
+"english": "Marketing"
+},
+{
+"id": "sppm",
+"short": "公管学院",
+"name": "公共管理学院",
+"school": "人文社科",
+"english": "Public Policy and Management"
+},
+{
+"id": "marxism",
+"short": "马院",
+"name": "马克思主义学院",
+"school": "人文社科",
+"english": "Marxism"
+},
+{
+"id": "humanities",
+"short": "人文学院",
+"name": "人文学院",
+"school": "人文社科",
+"english": "School of Humanities"
+},
+{
+"id": "chinese",
+"short": "中文系",
+"name": "中国语言文学系",
+"school": "人文社科",
+"english": "Chinese Literature"
+},
+{
+"id": "history",
+"short": "历史系",
+"name": "历史系",
+"school": "人文社科",
+"english": "History"
+},
+{
+"id": "history-sci",
+"short": "科学史系",
+"name": "科学史系",
+"school": "人文社科",
+"english": "History of Science"
+},
+{
+"id": "philosophy",
+"short": "哲学系",
+"name": "哲学系",
+"school": "人文社科",
+"english": "Philosophy"
+},
+{
+"id": "foreign",
+"short": "外文系",
+"name": "外国语言文学系",
+"school": "人文社科",
+"english": "Foreign Languages"
+},
+{
+"id": "social-school",
+"short": "社科学院",
+"name": "社会科学学院",
+"school": "人文社科",
+"english": "School of Social Sciences"
+},
+{
+"id": "sociology",
+"short": "社会学系",
+"name": "社会学系",
+"school": "人文社科",
+"english": "Sociology"
+},
+{
+"id": "politics",
+"short": "政治学系",
+"name": "政治学系",
+"school": "人文社科",
+"english": "Political Science"
+},
+{
+"id": "ir",
+"short": "国关系",
+"name": "国际关系学系",
+"school": "人文社科",
+"english": "International Relations"
+},
+{
+"id": "econ-inst",
+"short": "经济所",
+"name": "经济学研究所",
+"school": "人文社科",
+"english": "Institute of Economics"
+},
+{
+"id": "law",
+"short": "法学院",
+"name": "法学院",
+"school": "人文社科",
+"english": "Law"
+},
+{
+"id": "journalism",
+"short": "新闻学院",
+"name": "新闻与传播学院",
+"school": "人文社科",
+"english": "Journalism and Communication"
+},
+{
+"id": "pbcsf",
+"short": "五道口",
+"name": "五道口金融学院",
+"school": "人文社科",
+"english": "PBC School of Finance"
+},
+{
+"id": "arts",
+"short": "美术学院",
+"name": "美术学院",
+"school": "美术学院",
+"english": "Arts and Design"
+},
+{
+"id": "art-history",
+"short": "史论系",
+"name": "艺术史论系",
+"school": "美术学院",
+"english": "Art History"
+},
+{
+"id": "industrial-design",
+"short": "工设系",
+"name": "工业设计系",
+"school": "美术学院",
+"english": "Industrial Design"
+},
+{
+"id": "env-art",
+"short": "环艺系",
+"name": "环境艺术设计系",
+"school": "美术学院",
+"english": "Environmental Art Design"
+},
+{
+"id": "ceramics",
+"short": "陶瓷系",
+"name": "陶瓷艺术设计系",
+"school": "美术学院",
+"english": "Ceramic Design"
+},
+{
+"id": "visual",
+"short": "视传系",
+"name": "视觉传达设计系",
+"school": "美术学院",
+"english": "Visual Communication"
+},
+{
+"id": "textile",
+"short": "染服系",
+"name": "染织服装艺术设计系",
+"school": "美术学院",
+"english": "Textile and Fashion"
+},
+{
+"id": "info-art",
+"short": "信艺系",
+"name": "信息艺术设计系",
+"school": "美术学院",
+"english": "Information Art and Design"
+},
+{
+"id": "crafts",
+"short": "工艺系",
+"name": "工艺美术系",
+"school": "美术学院",
+"english": "Arts and Crafts"
+},
+{
+"id": "painting",
+"short": "绘画系",
+"name": "绘画系",
+"school": "美术学院",
+"english": "Painting"
+},
+{
+"id": "sculpture",
+"short": "雕塑系",
+"name": "雕塑系",
+"school": "美术学院",
+"english": "Sculpture"
+},
+{
+"id": "education",
+"short": "教育学院",
+"name": "教育学院",
+"school": "人文社科",
+"english": "Education"
+},
+{
+"id": "sigs",
+"short": "深研院",
+"name": "深圳国际研究生院",
+"school": "其他单位",
+"english": "Shenzhen Graduate School"
+},
+{
+"id": "schwarzman",
+"short": "苏世民书院",
+"name": "苏世民书院",
+"school": "书院",
+"english": "Schwarzman College"
+},
+{
+"id": "xinya",
+"short": "新雅书院",
+"name": "新雅书院",
+"school": "书院",
+"english": "Xinya College"
+},
+{
+"id": "zhili",
+"short": "致理书院",
+"name": "致理书院",
+"school": "书院",
+"english": "Zhili College"
+},
+{
+"id": "rixin",
+"short": "日新书院",
+"name": "日新书院",
+"school": "书院",
+"english": "Rixin College"
+},
+{
+"id": "weiyang",
+"short": "未央书院",
+"name": "未央书院",
+"school": "书院",
+"english": "Weiyang College"
+},
+{
+"id": "tanwei",
+"short": "探微书院",
+"name": "探微书院",
+"school": "书院",
+"english": "Tanwei College"
+},
+{
+"id": "xingjian",
+"short": "行健书院",
+"name": "行健书院",
+"school": "书院",
+"english": "Xingjian College"
+},
+{
+"id": "qiuzhen",
+"short": "求真书院",
+"name": "求真书院",
+"school": "书院",
+"english": "Qiuzhen College"
+},
+{
+"id": "weixian",
+"short": "为先书院",
+"name": "为先书院",
+"school": "书院",
+"english": "Weixian College"
+},
+{
+"id": "xiuzhong",
+"short": "秀钟书院",
+"name": "秀钟书院",
+"school": "书院",
+"english": "Xiuzhong College"
+},
+{
+"id": "dushi",
+"short": "笃实书院",
+"name": "笃实书院",
+"school": "书院",
+"english": "Dushi College"
+},
+{
+"id": "zhishan",
+"short": "至善书院",
+"name": "至善书院",
+"school": "书院",
+"english": "Zhishan College"
+},
+{
+"id": "wuqiong",
+"short": "无穹书院",
+"name": "无穹书院",
+"school": "书院",
+"english": "Wuqiong College"
+},
+{
+"id": "zijing",
+"short": "紫荆书院",
+"name": "紫荆书院",
+"school": "书院",
+"english": "Zijing College"
+},
+{
+"id": "ziqiang",
+"short": "自强书院",
+"name": "自强书院",
+"school": "书院",
+"english": "Ziqiang College"
+},
+{
+"id": "shuimu-college",
+"short": "水木书院",
+"name": "水木书院",
+"school": "书院",
+"english": "Shuimu College"
+},
+{
+"id": "gix",
+"short": "全球创新学院",
+"name": "全球创新学院",
+"school": "其他单位",
+"english": "Global Innovation Exchange"
+},
+{
+"id": "engineer",
+"short": "卓工学院",
+"name": "国家卓越工程师学院",
+"school": "其他单位",
+"english": "Graduate School for Engineers"
+},
+{
+"id": "sports",
+"short": "体育部",
+"name": "体育部",
+"school": "其他单位",
+"english": "Physical Education"
+},
+{
+"id": "art-edu",
+"short": "艺教中心",
+"name": "艺术教育中心",
+"school": "其他单位",
+"english": "Arts Education Center"
+},
+{
+"id": "math-teaching",
+"short": "数学教学中心",
+"name": "数学基础教学中心",
+"school": "其他单位",
+"english": "Mathematics Teaching Center"
+},
+{
+"id": "excavated",
+"short": "出土文献中心",
+"name": "出土文献研究与保护中心",
+"school": "其他单位",
+"english": "Excavated Texts Center"
+}
+]

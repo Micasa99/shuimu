@@ -1,0 +1,15 @@
+{
+  "domain": "computer-science",
+  "topics": ["integer-programming", "vehicle-routing"],
+  "type": "algorithm",
+  "structure": "leaderboard",
+  "verify": ["certificate"],
+  "metric": { "name": "箱数得分", "better": "lower" },
+  "image": "python:3.12-slim",
+  "partitions": { "main": { "max_time": "00:20:00", "default_time": "00:05:00", "max_cpus": 2, "max_mem": "4G" } },
+  "checks": {
+    "verify": { "path": "checks/verify.sbatch", "metrics": "metrics.json", "method": "逐件核对", "paths": ["routes/**/packing.json"] },
+    "reproduced": { "run": "report", "method": "另一个人复现", "by": "others", "parties": 1, "gate": false }
+  },
+  "approval": "none"
+}

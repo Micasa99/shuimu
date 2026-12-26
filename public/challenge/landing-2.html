@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>这一次，出题人也在等答案 · 首届科学智能开放挑战赛</title>
+  <meta name="description" content="四条赛道，约 10 道还没有答案的题。正在征题，写下一句话就是开始。">
+  <meta property="og:title" content="这一次，出题人也在等答案。">
+  <meta property="og:description" content="首届科学智能开放挑战赛正在征题。">
+  <link rel="icon" href="./assets/favicon.svg">
+  <link rel="preload" href="./fonts/l2-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./landing-2.css">
+  <link rel="stylesheet" href="./navigation.css">
+  <script src="./theme.js"></script>
+</head>
+<body class="hall on-dark">
+<a class="skip" href="#plan">跳到日程和规则</a>
+<header class="mast">
+  <a class="home" href="/" aria-label="回到水木研智" target="_top"><img class="day" src="./assets/lockup-tsinghua.svg" alt="水木研智 × 清华大学"><img class="night" src="./assets/lockup-tsinghua-reverse.svg" alt="水木研智 × 清华大学"></a>
+  <nav aria-label="本页">
+    <a class="wide" href="#t1" data-go="t1">四条赛道</a><a class="wide" href="#how" data-go="how">赛制</a><a class="wide" href="#plan">日程和规则</a><a class="across" href="/activities/ai4s-2027?tab=call" target="_top">院系征题</a><a class="across" href="/activities/ai4s-2027?tab=work" target="_top">参赛工作台</a>
+    <button id="motion" class="icon" aria-pressed="true" aria-label="动态效果" title="动态效果"><svg viewBox="0 0 24 24"><path class="run" d="M3 8c3-3 6-3 9 0s6 3 9 0M3 16c3-3 6-3 9 0s6 3 9 0"/><path class="stop" d="M3 8h18M3 16h18"/></svg></button>
+    <button id="theme" class="icon" aria-label="切换明暗" title="切换明暗"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path fill="currentColor" stroke="none" d="M12 2.75a9.25 9.25 0 0 1 0 18.5Z"/></svg></button>
+    <a class="act primary" href="#write" data-go="write">提出一个问题</a>
+    <details class="tour-menu"><summary aria-label="竞赛导航"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+      <div><a href="/activities/ai4s-2027?tab=call" target="_top">院系征题</a><a href="#t1" data-go="t1">四条赛道</a><a href="#how" data-go="how">雪山赛制</a><a href="#plan">日程和规则</a><a href="/activities/ai4s-2027?tab=work" target="_top">参赛工作台</a><a href="/activities/ai4s-2027?tab=teams" target="_top">找队友</a></div>
+    </details>
+  </nav>
+</header>
+
+<main id="top">
+<section class="stage" aria-label="四条赛道，十六个场景，和一座讲赛制的山">
+  <div class="pin">
+    <div class="still" aria-hidden="true"></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <ul class="slats"></ul>
+    <div class="lead">
+      <p class="edition">清华大学首届科学智能开放挑战赛</p>
+      <h1>这一次，<wbr>出题人也在等答案。</h1>
+      <div class="acts"><a class="act primary" href="#write" data-go="write">提出一个问题</a><button class="act quiet" data-go="t1">看四条赛道<svg viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button><p class="due"></p></div>
+    </div>
+
+    <div class="chapters"></div>
+    <div class="beats"></div>
+
+    <form class="write" id="write" action="/problems/new?from=challenge" method="post" target="_top">
+      <input type="hidden" name="prepare" value="1">
+      <h2>下一道题，写你的。</h2>
+      <label><span class="off">你的科学问题</span><textarea name="title" rows="1" maxlength="120" enterkeyhint="go" placeholder="一句话，写下你卡住的那个问题"></textarea></label>
+      <div class="acts"><button class="act primary">接着写</button><a class="act quiet" href="/open/bridge-video/statement" target="_blank" rel="noopener">看一份完整的示例</a></div>
+      <p class="fine">可以先写。登录保存后，再选择是否送去参赛。</p>
+    </form>
+
+    <nav class="reel" aria-label="放映进度"><button class="play" aria-label="自动放映" title="自动放映"><svg viewBox="0 0 24 24"><path class="go" d="M8 5.5v13l10.5-6.5Z"/><path class="halt" d="M8.5 6v12M15.5 6v12"/></svg></button><ol></ol></nav>
+  </div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="plan-h">
+  <div class="sheet">
+    <h2 id="plan-h">日程</h2>
+    <ol class="days">
+      <li data-until="2026-12-31"><time>12 月 10 日 至 31 日</time><b>征题</b><p>全校师生都可以提。写清卡在哪里，怎样算有进展。</p></li>
+      <li data-until="2027-01-15"><time>1 月上中旬</time><b>公布赛题，组队</b><p>约 10 道。每队 1 至 6 名同学，指导教师 1 至 2 名，每人限报一队。</p></li>
+      <li data-until="2027-02-15"><time>寒假</time><b>做题</b><p>2 月上旬交进展说明，不超过一页。没有按期交，视为放弃。</p></li>
+      <li data-until="2027-02-28"><time>2 月下旬</time><b>提交</b><p>技术报告、代码与数据、演示材料。</p></li>
+      <li data-until="2027-03-20"><time>3 月</time><b>评审，颁奖</b><p>先看材料，再现场答辩，出题的老师参加评审。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rules" aria-labelledby="rules-h">
+  <div class="sheet two">
+    <div>
+      <h2 id="rules-h">规则</h2>
+      <dl>
+        <div><dt>选题</dt><dd>从公布的赛题里选一道，开一个项目来做。项目默认只有本队看得到。</dd></div>
+        <div><dt>智能体</dt><dd>不占名额，用哪家都行，但要写清它做了什么。</dd></div>
+        <div><dt>优先权</dt><dd>以第一次交出完整、能复核的证据的时间为准，核验通过以后生效。</dd></div>
+        <div><dt>更正</dt><dd>结论被推翻时写明失效的范围，原来的记录保留，纠错的人署名。</dd></div>
+        <div><dt>评审</dt><dd>先看材料，再现场答辩。科学进展和人机协作两项分开评，可以兼得，不合成一个总分。</dd></div>
+        <div><dt>奖项</dt><dd>科学问题贡献奖 8 至 10 名。每条赛道一等奖 1 名、二等奖 2 名、三等奖 3 名。另设优秀组织奖。</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>常被问到的</h2>
+      <details><summary>要写多长？</summary><p>一句问题就能开始。题面、现场和检验各写几句话，说清难在哪里、手上有什么、怎样算有进展。</p></details>
+      <details><summary>没写完的题，谁看得到？</summary><p>未登录时文字存在本机。登录保存后，你和共同撰写者可以看到草稿。送去参赛后，主办方也能看到。请不要放密钥、个人隐私和未获授权的材料。</p></details>
+      <details><summary>题目没有选中怎么办？</summary><p>没有选中的问题同样可以开放，有人愿意做就接着做。</p></details>
+      <details><summary>没解开算不算白做？</summary><p>不算。证明一条路走不通、复现别人的结果、找出一处错误，都算进展。</p></details>
+      <p class="more"><a href="/challenge/atlas#units" target="_top">看为 125 个院系和单位整理的拟案</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="sheet"><p><a href="/" target="_top">水木研智</a>　<a href="/activities/ai4s-2027?tab=work" target="_top">参赛工作台</a>　<a href="/problems" target="_top">科学问题</a>　<a href="/activities/ai4s-2027?tab=teams" target="_top">找队友</a></p>
+  <p>水木研智 · 清华大学首届科学智能开放挑战赛　主办：计算机系 CoAI 实验室</p>
+  <p>时间、奖项和赛制为拟定稿，以正式通知为准。十六道题是依据公开资料拟的示例，还没有院系认领。</p>
+  <p>玻璃厂、城市、海上风场、雪原、电池架、温室、射电阵和珊瑚八幕由 AI 生成，不是实拍；绕线、流场、凌日、孔板、点阵、晶圆、引力透镜、细胞图谱和雪山由浏览器现场算出来。题卡插图由 AI 生成。</p>
+  <p data-local>本页为本机预览，未对外开放。</p>
+</div></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p style="position:relative;z-index:30;padding:5rem 2rem 1rem"><a href="/problems/new" target="_top">直接写题</a>　<a href="/activities/ai4s-2027?tab=work" target="_top">参赛工作台</a></p><style>.stage{height:auto!important}.pin{position:static;height:auto}</style></noscript>
+<script type="module" src="./landing-2.js"></script>
+</body>
+</html>

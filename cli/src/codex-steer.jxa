@@ -1,0 +1,66 @@
+ObjC.import('AppKit')
+ObjC.import('ApplicationServices')
+
+function attr(e, key) {
+  const out = Ref()
+  if ($.AXUIElementCopyAttributeValue(e, $(key), out) !== 0) return null
+  return ObjC.castRefToObject(out[0])
+}
+function children(e, key) {
+  const v = attr(e, key || 'AXChildren'), list = []
+  if (v) for (let i = 0; i < v.count; i++) list.push(v.objectAtIndex(i))
+  return list
+}
+function value(e, key) { return ObjC.unwrap(attr(e, key)) || '' }
+function rowText(e, depth) {
+  if (value(e, 'AXRole') === 'AXStaticText') return value(e, 'AXValue')
+  return depth ? children(e).map(c => rowText(c, depth - 1)).join(' ') : ''
+}
+function uniqueTarget(rows, text) {
+  const normalize = s => s.replace(/\s+/g, ' ').trim()
+  const matched = rows.filter(r => normalize(r.text) === normalize(text) &&
+    /^(引导|Steer)$/.test(r.action) && /^(删除队列中第\s*\d+\s*条消息|Delete queued message \d+)$/i.test(r.remove))
+  return matched.length === 1 ? matched[0].target : null
+}
+function find(app, text) {
+  let left = 9000
+  const rows = []
+  function visit(e, level) {
+    if (--left < 0 || level > 80) return
+    const c = children(e)
+    if (c.length >= 3 && c.length <= 5 && value(c[1], 'AXRole') === 'AXButton' && value(c[2], 'AXRole') === 'AXButton') {
+      const action = value(c[1], 'AXTitle')
+      if (action === '引导' || action === 'Steer')
+        rows.push({ action, remove: value(c[2], 'AXTitle'), text: rowText(c[0], 6), target: e })
+    }
+    for (const child of c) visit(child, level + 1)
+  }
+  for (const window of children(app, 'AXWindows')) visit(window, 0)
+  return left >= 0 && uniqueTarget(rows, text)
+}
+function run(argv) {
+  if (!$.AXIsProcessTrusted()) return 'permission'
+  const apps = $.NSRunningApplication.runningApplicationsWithBundleIdentifier('com.openai.codex')
+  if (Number(apps.count) !== 1 || !/^[a-f0-9-]{36}$/.test(argv[0])) return 'unavailable'
+  const app = $.AXUIElementCreateApplication(apps.objectAtIndex(0).processIdentifier)
+  const data = $.NSFileHandle.fileHandleWithStandardInput.readDataToEndOfFile
+  const text = JSON.parse(ObjC.unwrap($.NSString.alloc.initWithDataEncoding(data, $.NSUTF8StringEncoding)))
+  if (!/ \[Shuimu [a-f0-9]{12}\]$/.test(text)) return 'unavailable'
+  for (let i = 0; i < 56; i++) {
+    const row = find(app, text)
+    if (row) {
+      const c = children(row)
+      if (c.length < 3) return 'unavailable'
+      const button = uniqueTarget([{ text: rowText(c[0], 6), action: value(c[1], 'AXTitle'), remove: value(c[2], 'AXTitle'), target: c[1] }], text)
+      return button && $.AXUIElementPerformAction(button, $('AXPress')) === 0 ? 'pressed' : 'unavailable'
+    }
+    if (i === 0 || i === 14) {
+      const task = $.NSTask.alloc.init
+      task.launchPath = '/usr/bin/open'
+      task.arguments = ['-g', '-b', 'com.openai.codex', 'codex://threads/' + argv[0]]
+      task.launch
+    }
+    delay(0.6)
+  }
+  return 'unavailable'
+}

@@ -1,5 +1,0 @@
-/* Written by scripts/columns.py: above 1260 px the page stops growing and stays centred. */
-.sb-col{max-width:1260px;margin:0 auto}
-@media screen and (min-width:1261px){
-.gh h1{font-size:clamp(56px,68.0px,92px);line-height:1.18;letter-spacing:.015em;margin-top:56px}
-}
